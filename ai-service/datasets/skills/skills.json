@@ -1,0 +1,1522 @@
+[
+ {
+  "name": "Python",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "python3"
+  ],
+  "related": [
+   "Django",
+   "Flask",
+   "Pandas"
+  ],
+  "description": "Python (programming language skill)."
+ },
+ {
+  "name": "Java",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "core java"
+  ],
+  "related": [
+   "Spring Boot"
+  ],
+  "description": "Java (programming language skill)."
+ },
+ {
+  "name": "JavaScript",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "js",
+   "ecmascript",
+   "es6"
+  ],
+  "related": [
+   "TypeScript",
+   "React"
+  ],
+  "description": "JavaScript (programming language skill)."
+ },
+ {
+  "name": "TypeScript",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "ts"
+  ],
+  "related": [
+   "JavaScript"
+  ],
+  "description": "TypeScript (programming language skill)."
+ },
+ {
+  "name": "C++",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "cpp"
+  ],
+  "related": [
+   "Data Structures and Algorithms"
+  ],
+  "description": "C++ (programming language skill)."
+ },
+ {
+  "name": "C",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "c language",
+   "c programming"
+  ],
+  "related": [
+   "C++"
+  ],
+  "description": "C (programming language skill)."
+ },
+ {
+  "name": "Go",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "golang"
+  ],
+  "related": [
+   "Docker"
+  ],
+  "description": "Go (programming language skill)."
+ },
+ {
+  "name": "R",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "r programming"
+  ],
+  "related": [
+   "Statistics"
+  ],
+  "description": "R (programming language skill)."
+ },
+ {
+  "name": "SQL",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "structured query language"
+  ],
+  "related": [
+   "PostgreSQL",
+   "MySQL"
+  ],
+  "description": "SQL (database skill)."
+ },
+ {
+  "name": "MySQL",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "my sql"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "MySQL (database skill)."
+ },
+ {
+  "name": "PostgreSQL",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "postgres"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "PostgreSQL (database skill)."
+ },
+ {
+  "name": "MongoDB",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "mongo",
+   "mongoose"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "MongoDB (database skill)."
+ },
+ {
+  "name": "HTML",
+  "category": "Web",
+  "type": "technical",
+  "synonyms": [
+   "html5"
+  ],
+  "related": [
+   "CSS"
+  ],
+  "description": "HTML (web skill)."
+ },
+ {
+  "name": "CSS",
+  "category": "Web",
+  "type": "technical",
+  "synonyms": [
+   "css3"
+  ],
+  "related": [
+   "HTML",
+   "Tailwind CSS"
+  ],
+  "description": "CSS (web skill)."
+ },
+ {
+  "name": "Tailwind CSS",
+  "category": "Web",
+  "type": "technical",
+  "synonyms": [
+   "tailwind",
+   "tailwindcss"
+  ],
+  "related": [
+   "CSS"
+  ],
+  "description": "Tailwind CSS (web skill)."
+ },
+ {
+  "name": "React",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "react.js",
+   "reactjs"
+  ],
+  "related": [
+   "JavaScript",
+   "Next.js"
+  ],
+  "description": "React (web framework skill)."
+ },
+ {
+  "name": "Next.js",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "nextjs"
+  ],
+  "related": [
+   "React"
+  ],
+  "description": "Next.js (web framework skill)."
+ },
+ {
+  "name": "Angular",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "angularjs"
+  ],
+  "related": [
+   "TypeScript"
+  ],
+  "description": "Angular (web framework skill)."
+ },
+ {
+  "name": "Node.js",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "node",
+   "nodejs"
+  ],
+  "related": [
+   "Express.js",
+   "JavaScript"
+  ],
+  "description": "Node.js (web framework skill)."
+ },
+ {
+  "name": "Express.js",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "express",
+   "expressjs"
+  ],
+  "related": [
+   "Node.js"
+  ],
+  "description": "Express.js (web framework skill)."
+ },
+ {
+  "name": "Django",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "django rest framework"
+  ],
+  "related": [
+   "Python",
+   "Flask"
+  ],
+  "description": "Django (web framework skill)."
+ },
+ {
+  "name": "Flask",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Python",
+   "FastAPI"
+  ],
+  "description": "Flask (web framework skill)."
+ },
+ {
+  "name": "FastAPI",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "fast api"
+  ],
+  "related": [
+   "Python",
+   "Flask"
+  ],
+  "description": "FastAPI (web framework skill)."
+ },
+ {
+  "name": "Spring Boot",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "springboot",
+   "spring framework"
+  ],
+  "related": [
+   "Java"
+  ],
+  "description": "Spring Boot (web framework skill)."
+ },
+ {
+  "name": "REST APIs",
+  "category": "Web",
+  "type": "technical",
+  "synonyms": [
+   "rest api",
+   "restful api",
+   "restful apis",
+   "rest"
+  ],
+  "related": [
+   "Node.js"
+  ],
+  "description": "REST APIs (web skill)."
+ },
+ {
+  "name": "Git",
+  "category": "Tooling",
+  "type": "technical",
+  "synonyms": [
+   "github",
+   "gitlab",
+   "version control"
+  ],
+  "related": [
+   "CI/CD"
+  ],
+  "description": "Git (tooling skill)."
+ },
+ {
+  "name": "Linux",
+  "category": "Operating System",
+  "type": "technical",
+  "synonyms": [
+   "ubuntu",
+   "unix"
+  ],
+  "related": [
+   "Shell Scripting"
+  ],
+  "description": "Linux (operating system skill)."
+ },
+ {
+  "name": "Shell Scripting",
+  "category": "Tooling",
+  "type": "technical",
+  "synonyms": [
+   "bash",
+   "shell script"
+  ],
+  "related": [
+   "Linux"
+  ],
+  "description": "Shell Scripting (tooling skill)."
+ },
+ {
+  "name": "Docker",
+  "category": "DevOps",
+  "type": "technical",
+  "synonyms": [
+   "dockerfile",
+   "docker compose"
+  ],
+  "related": [
+   "Kubernetes"
+  ],
+  "description": "Docker (devops skill)."
+ },
+ {
+  "name": "Kubernetes",
+  "category": "DevOps",
+  "type": "technical",
+  "synonyms": [
+   "k8s"
+  ],
+  "related": [
+   "Docker"
+  ],
+  "description": "Kubernetes (devops skill)."
+ },
+ {
+  "name": "CI/CD",
+  "category": "DevOps",
+  "type": "technical",
+  "synonyms": [
+   "continuous integration",
+   "github actions",
+   "jenkins"
+  ],
+  "related": [
+   "Git"
+  ],
+  "description": "CI/CD (devops skill)."
+ },
+ {
+  "name": "Terraform",
+  "category": "DevOps",
+  "type": "technical",
+  "synonyms": [
+   "infrastructure as code"
+  ],
+  "related": [
+   "AWS"
+  ],
+  "description": "Terraform (devops skill)."
+ },
+ {
+  "name": "AWS",
+  "category": "Cloud",
+  "type": "technical",
+  "synonyms": [
+   "amazon web services"
+  ],
+  "related": [
+   "Azure"
+  ],
+  "description": "AWS (cloud skill)."
+ },
+ {
+  "name": "Azure",
+  "category": "Cloud",
+  "type": "technical",
+  "synonyms": [
+   "microsoft azure"
+  ],
+  "related": [
+   "AWS"
+  ],
+  "description": "Azure (cloud skill)."
+ },
+ {
+  "name": "Google Cloud",
+  "category": "Cloud",
+  "type": "technical",
+  "synonyms": [
+   "gcp",
+   "google cloud platform"
+  ],
+  "related": [
+   "AWS"
+  ],
+  "description": "Google Cloud (cloud skill)."
+ },
+ {
+  "name": "Computer Networking",
+  "category": "Systems",
+  "type": "technical",
+  "synonyms": [
+   "networking",
+   "tcp/ip"
+  ],
+  "related": [
+   "Network Security"
+  ],
+  "description": "Computer Networking (systems skill)."
+ },
+ {
+  "name": "Network Security",
+  "category": "Security",
+  "type": "technical",
+  "synonyms": [
+   "firewalls"
+  ],
+  "related": [
+   "Computer Networking"
+  ],
+  "description": "Network Security (security skill)."
+ },
+ {
+  "name": "Cybersecurity Fundamentals",
+  "category": "Security",
+  "type": "technical",
+  "synonyms": [
+   "cyber security",
+   "cybersecurity",
+   "information security"
+  ],
+  "related": [
+   "Network Security"
+  ],
+  "description": "Cybersecurity Fundamentals (security skill)."
+ },
+ {
+  "name": "Penetration Testing",
+  "category": "Security",
+  "type": "technical",
+  "synonyms": [
+   "pentesting",
+   "ethical hacking"
+  ],
+  "related": [
+   "Network Security"
+  ],
+  "description": "Penetration Testing (security skill)."
+ },
+ {
+  "name": "SIEM",
+  "category": "Security",
+  "type": "technical",
+  "synonyms": [
+   "splunk"
+  ],
+  "related": [
+   "Cybersecurity Fundamentals"
+  ],
+  "description": "SIEM (security skill)."
+ },
+ {
+  "name": "Statistics",
+  "category": "Mathematics",
+  "type": "technical",
+  "synonyms": [
+   "statistical analysis",
+   "probability"
+  ],
+  "related": [
+   "Machine Learning"
+  ],
+  "description": "Statistics (mathematics skill)."
+ },
+ {
+  "name": "Linear Algebra",
+  "category": "Mathematics",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Machine Learning"
+  ],
+  "description": "Linear Algebra (mathematics skill)."
+ },
+ {
+  "name": "Excel",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [
+   "ms excel",
+   "microsoft excel"
+  ],
+  "related": [
+   "Data Visualization"
+  ],
+  "description": "Excel (analytics skill)."
+ },
+ {
+  "name": "Power BI",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [
+   "powerbi"
+  ],
+  "related": [
+   "Data Visualization",
+   "Tableau"
+  ],
+  "description": "Power BI (analytics skill)."
+ },
+ {
+  "name": "Tableau",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Power BI"
+  ],
+  "description": "Tableau (analytics skill)."
+ },
+ {
+  "name": "Data Visualization",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [
+   "matplotlib",
+   "seaborn",
+   "plotly"
+  ],
+  "related": [
+   "Power BI"
+  ],
+  "description": "Data Visualization (analytics skill)."
+ },
+ {
+  "name": "Pandas",
+  "category": "Data Library",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "NumPy",
+   "Python"
+  ],
+  "description": "Pandas (data library skill)."
+ },
+ {
+  "name": "NumPy",
+  "category": "Data Library",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Pandas"
+  ],
+  "description": "NumPy (data library skill)."
+ },
+ {
+  "name": "Data Cleaning",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [
+   "data wrangling",
+   "data preprocessing"
+  ],
+  "related": [
+   "Pandas"
+  ],
+  "description": "Data Cleaning (analytics skill)."
+ },
+ {
+  "name": "Machine Learning",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Scikit-learn",
+   "Statistics"
+  ],
+  "description": "Machine Learning (ai skill)."
+ },
+ {
+  "name": "Scikit-learn",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "sklearn",
+   "scikit learn"
+  ],
+  "related": [
+   "Machine Learning"
+  ],
+  "description": "Scikit-learn (ai skill)."
+ },
+ {
+  "name": "Deep Learning",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "neural networks"
+  ],
+  "related": [
+   "TensorFlow",
+   "PyTorch"
+  ],
+  "description": "Deep Learning (ai skill)."
+ },
+ {
+  "name": "TensorFlow",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "keras"
+  ],
+  "related": [
+   "PyTorch",
+   "Deep Learning"
+  ],
+  "description": "TensorFlow (ai skill)."
+ },
+ {
+  "name": "PyTorch",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "torch"
+  ],
+  "related": [
+   "TensorFlow",
+   "Deep Learning"
+  ],
+  "description": "PyTorch (ai skill)."
+ },
+ {
+  "name": "Natural Language Processing",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "nlp",
+   "spacy"
+  ],
+  "related": [
+   "Large Language Models"
+  ],
+  "description": "Natural Language Processing (ai skill)."
+ },
+ {
+  "name": "Computer Vision",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "opencv"
+  ],
+  "related": [
+   "Deep Learning"
+  ],
+  "description": "Computer Vision (ai skill)."
+ },
+ {
+  "name": "Large Language Models",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "llm",
+   "llms",
+   "generative ai",
+   "langchain"
+  ],
+  "related": [
+   "Natural Language Processing"
+  ],
+  "description": "Large Language Models (ai skill)."
+ },
+ {
+  "name": "MLOps",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "mlflow",
+   "model deployment"
+  ],
+  "related": [
+   "CI/CD"
+  ],
+  "description": "MLOps (ai skill)."
+ },
+ {
+  "name": "Data Structures and Algorithms",
+  "category": "Computer Science",
+  "type": "technical",
+  "synonyms": [
+   "dsa",
+   "data structures",
+   "algorithms"
+  ],
+  "related": [
+   "C++",
+   "Java"
+  ],
+  "description": "Data Structures and Algorithms (computer science skill)."
+ },
+ {
+  "name": "Object-Oriented Programming",
+  "category": "Computer Science",
+  "type": "technical",
+  "synonyms": [
+   "oop",
+   "oops",
+   "object oriented programming"
+  ],
+  "related": [
+   "Java"
+  ],
+  "description": "Object-Oriented Programming (computer science skill)."
+ },
+ {
+  "name": "System Design",
+  "category": "Computer Science",
+  "type": "technical",
+  "synonyms": [
+   "software architecture"
+  ],
+  "related": [
+   "REST APIs"
+  ],
+  "description": "System Design (computer science skill)."
+ },
+ {
+  "name": "Software Testing",
+  "category": "Quality",
+  "type": "technical",
+  "synonyms": [
+   "unit testing",
+   "pytest",
+   "jest",
+   "junit"
+  ],
+  "related": [
+   "CI/CD"
+  ],
+  "description": "Software Testing (quality skill)."
+ },
+ {
+  "name": "Communication",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [
+   "communication skills"
+  ],
+  "related": [
+   "Presentation"
+  ],
+  "description": "Communication (soft skill skill)."
+ },
+ {
+  "name": "Teamwork",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [
+   "collaboration",
+   "team work"
+  ],
+  "related": [
+   "Leadership"
+  ],
+  "description": "Teamwork (soft skill skill)."
+ },
+ {
+  "name": "Problem Solving",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [
+   "problem-solving"
+  ],
+  "related": [
+   "Critical Thinking"
+  ],
+  "description": "Problem Solving (soft skill skill)."
+ },
+ {
+  "name": "Critical Thinking",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [
+   "analytical thinking"
+  ],
+  "related": [
+   "Problem Solving"
+  ],
+  "description": "Critical Thinking (soft skill skill)."
+ },
+ {
+  "name": "Leadership",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [
+   "team leadership"
+  ],
+  "related": [
+   "Teamwork"
+  ],
+  "description": "Leadership (soft skill skill)."
+ },
+ {
+  "name": "Presentation",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [
+   "public speaking",
+   "presentation skills"
+  ],
+  "related": [
+   "Communication"
+  ],
+  "description": "Presentation (soft skill skill)."
+ },
+ {
+  "name": "Time Management",
+  "category": "Soft Skill",
+  "type": "non-technical",
+  "synonyms": [],
+  "related": [
+   "Leadership"
+  ],
+  "description": "Time Management (soft skill skill)."
+ },
+ {
+  "name": "Exploratory Data Analysis",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [
+   "eda"
+  ],
+  "related": [
+   "Pandas"
+  ],
+  "description": "Exploratory Data Analysis (analytics skill)."
+ },
+ {
+  "name": "Feature Engineering",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Machine Learning"
+  ],
+  "description": "Feature Engineering (ai skill)."
+ },
+ {
+  "name": "XGBoost",
+  "category": "AI",
+  "type": "technical",
+  "synonyms": [
+   "lightgbm",
+   "gradient boosting"
+  ],
+  "related": [
+   "Scikit-learn"
+  ],
+  "description": "XGBoost (ai skill)."
+ },
+ {
+  "name": "DAX",
+  "category": "Analytics",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Power BI"
+  ],
+  "description": "DAX (analytics skill)."
+ },
+ {
+  "name": "ETL",
+  "category": "Data Engineering",
+  "type": "technical",
+  "synonyms": [
+   "etl pipelines",
+   "data pipelines"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "ETL (data engineering skill)."
+ },
+ {
+  "name": "Data Warehousing",
+  "category": "Data Engineering",
+  "type": "technical",
+  "synonyms": [
+   "data warehouse",
+   "snowflake",
+   "redshift",
+   "bigquery"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "Data Warehousing (data engineering skill)."
+ },
+ {
+  "name": "Apache Spark",
+  "category": "Data Engineering",
+  "type": "technical",
+  "synonyms": [
+   "pyspark",
+   "spark"
+  ],
+  "related": [
+   "Python"
+  ],
+  "description": "Apache Spark (data engineering skill)."
+ },
+ {
+  "name": "Apache Kafka",
+  "category": "Data Engineering",
+  "type": "technical",
+  "synonyms": [
+   "kafka"
+  ],
+  "related": [
+   "System Design"
+  ],
+  "description": "Apache Kafka (data engineering skill)."
+ },
+ {
+  "name": "Apache Airflow",
+  "category": "Data Engineering",
+  "type": "technical",
+  "synonyms": [
+   "airflow"
+  ],
+  "related": [
+   "ETL"
+  ],
+  "description": "Apache Airflow (data engineering skill)."
+ },
+ {
+  "name": "Redis",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "MongoDB"
+  ],
+  "description": "Redis (database skill)."
+ },
+ {
+  "name": "Oracle Database",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "oracle db",
+   "pl/sql",
+   "oracle"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "Oracle Database (database skill)."
+ },
+ {
+  "name": "DynamoDB",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "dynamo db"
+  ],
+  "related": [
+   "MongoDB"
+  ],
+  "description": "DynamoDB (database skill)."
+ },
+ {
+  "name": "Database Administration",
+  "category": "Database",
+  "type": "technical",
+  "synonyms": [
+   "dba",
+   "database management"
+  ],
+  "related": [
+   "SQL"
+  ],
+  "description": "Database Administration (database skill)."
+ },
+ {
+  "name": "AWS Lambda",
+  "category": "Cloud",
+  "type": "technical",
+  "synonyms": [
+   "lambda functions"
+  ],
+  "related": [
+   "AWS"
+  ],
+  "description": "AWS Lambda (cloud skill)."
+ },
+ {
+  "name": "Microservices",
+  "category": "Web",
+  "type": "technical",
+  "synonyms": [
+   "microservice architecture"
+  ],
+  "related": [
+   "System Design"
+  ],
+  "description": "Microservices (web skill)."
+ },
+ {
+  "name": "GraphQL",
+  "category": "Web",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "REST APIs"
+  ],
+  "description": "GraphQL (web skill)."
+ },
+ {
+  "name": "C#",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [
+   "csharp",
+   "c sharp"
+  ],
+  "related": [
+   ".NET"
+  ],
+  "description": "C# (programming language skill)."
+ },
+ {
+  "name": ".NET",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [
+   "dotnet",
+   "asp.net"
+  ],
+  "related": [
+   "C#"
+  ],
+  "description": ".NET (web framework skill)."
+ },
+ {
+  "name": "PHP",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Laravel"
+  ],
+  "description": "PHP (programming language skill)."
+ },
+ {
+  "name": "Laravel",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "PHP"
+  ],
+  "description": "Laravel (web framework skill)."
+ },
+ {
+  "name": "Kotlin",
+  "category": "Mobile",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Java",
+   "Android Development"
+  ],
+  "description": "Kotlin (mobile skill)."
+ },
+ {
+  "name": "Swift",
+  "category": "Mobile",
+  "type": "technical",
+  "synonyms": [
+   "swiftui"
+  ],
+  "related": [
+   "iOS Development"
+  ],
+  "description": "Swift (mobile skill)."
+ },
+ {
+  "name": "Android Development",
+  "category": "Mobile",
+  "type": "technical",
+  "synonyms": [
+   "android",
+   "android studio"
+  ],
+  "related": [
+   "Kotlin",
+   "Java"
+  ],
+  "description": "Android Development (mobile skill)."
+ },
+ {
+  "name": "iOS Development",
+  "category": "Mobile",
+  "type": "technical",
+  "synonyms": [
+   "ios app development"
+  ],
+  "related": [
+   "Swift"
+  ],
+  "description": "iOS Development (mobile skill)."
+ },
+ {
+  "name": "Flutter",
+  "category": "Mobile",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Dart"
+  ],
+  "description": "Flutter (mobile skill)."
+ },
+ {
+  "name": "Dart",
+  "category": "Programming Language",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Flutter"
+  ],
+  "description": "Dart (programming language skill)."
+ },
+ {
+  "name": "React Native",
+  "category": "Mobile",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "React"
+  ],
+  "description": "React Native (mobile skill)."
+ },
+ {
+  "name": "Figma",
+  "category": "Design",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "UI Design"
+  ],
+  "description": "Figma (design skill)."
+ },
+ {
+  "name": "UI Design",
+  "category": "Design",
+  "type": "technical",
+  "synonyms": [
+   "user interface design"
+  ],
+  "related": [
+   "Figma"
+  ],
+  "description": "UI Design (design skill)."
+ },
+ {
+  "name": "UX Research",
+  "category": "Design",
+  "type": "technical",
+  "synonyms": [
+   "user research",
+   "usability testing"
+  ],
+  "related": [
+   "UI Design"
+  ],
+  "description": "UX Research (design skill)."
+ },
+ {
+  "name": "Wireframing and Prototyping",
+  "category": "Design",
+  "type": "technical",
+  "synonyms": [
+   "wireframing",
+   "prototyping"
+  ],
+  "related": [
+   "Figma"
+  ],
+  "description": "Wireframing and Prototyping (design skill)."
+ },
+ {
+  "name": "Selenium",
+  "category": "Quality",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Test Automation"
+  ],
+  "description": "Selenium (quality skill)."
+ },
+ {
+  "name": "Test Automation",
+  "category": "Quality",
+  "type": "technical",
+  "synonyms": [
+   "automation testing",
+   "cypress",
+   "playwright"
+  ],
+  "related": [
+   "Software Testing"
+  ],
+  "description": "Test Automation (quality skill)."
+ },
+ {
+  "name": "Manual Testing",
+  "category": "Quality",
+  "type": "technical",
+  "synonyms": [
+   "test case design"
+  ],
+  "related": [
+   "Software Testing"
+  ],
+  "description": "Manual Testing (quality skill)."
+ },
+ {
+  "name": "Monitoring and Observability",
+  "category": "DevOps",
+  "type": "technical",
+  "synonyms": [
+   "prometheus",
+   "grafana",
+   "observability"
+  ],
+  "related": [
+   "Linux"
+  ],
+  "description": "Monitoring and Observability (devops skill)."
+ },
+ {
+  "name": "Windows Server Administration",
+  "category": "Systems",
+  "type": "technical",
+  "synonyms": [
+   "active directory",
+   "windows server"
+  ],
+  "related": [
+   "Linux"
+  ],
+  "description": "Windows Server Administration (systems skill)."
+ },
+ {
+  "name": "Cryptography",
+  "category": "Security",
+  "type": "technical",
+  "synonyms": [
+   "encryption"
+  ],
+  "related": [
+   "Network Security"
+  ],
+  "description": "Cryptography (security skill)."
+ },
+ {
+  "name": "Application Security",
+  "category": "Security",
+  "type": "technical",
+  "synonyms": [
+   "owasp",
+   "appsec"
+  ],
+  "related": [
+   "Cybersecurity Fundamentals"
+  ],
+  "description": "Application Security (security skill)."
+ },
+ {
+  "name": "Blockchain",
+  "category": "Blockchain",
+  "type": "technical",
+  "synonyms": [
+   "web3"
+  ],
+  "related": [
+   "Solidity"
+  ],
+  "description": "Blockchain (blockchain skill)."
+ },
+ {
+  "name": "Solidity",
+  "category": "Blockchain",
+  "type": "technical",
+  "synonyms": [
+   "smart contracts"
+  ],
+  "related": [
+   "Blockchain"
+  ],
+  "description": "Solidity (blockchain skill)."
+ },
+ {
+  "name": "Unity",
+  "category": "Game Development",
+  "type": "technical",
+  "synonyms": [
+   "unity3d",
+   "unity engine"
+  ],
+  "related": [
+   "C#"
+  ],
+  "description": "Unity (game development skill)."
+ },
+ {
+  "name": "Unreal Engine",
+  "category": "Game Development",
+  "type": "technical",
+  "synonyms": [
+   "unreal"
+  ],
+  "related": [
+   "C++"
+  ],
+  "description": "Unreal Engine (game development skill)."
+ },
+ {
+  "name": "Embedded C",
+  "category": "Embedded",
+  "type": "technical",
+  "synonyms": [
+   "embedded systems programming"
+  ],
+  "related": [
+   "C"
+  ],
+  "description": "Embedded C (embedded skill)."
+ },
+ {
+  "name": "Microcontrollers",
+  "category": "Embedded",
+  "type": "technical",
+  "synonyms": [
+   "arduino",
+   "stm32",
+   "esp32",
+   "raspberry pi"
+  ],
+  "related": [
+   "Embedded C"
+  ],
+  "description": "Microcontrollers (embedded skill)."
+ },
+ {
+  "name": "RTOS",
+  "category": "Embedded",
+  "type": "technical",
+  "synonyms": [
+   "freertos",
+   "real-time operating systems"
+  ],
+  "related": [
+   "Embedded C"
+  ],
+  "description": "RTOS (embedded skill)."
+ },
+ {
+  "name": "IoT",
+  "category": "Embedded",
+  "type": "technical",
+  "synonyms": [
+   "internet of things",
+   "mqtt"
+  ],
+  "related": [
+   "Microcontrollers"
+  ],
+  "description": "IoT (embedded skill)."
+ },
+ {
+  "name": "Requirements Analysis",
+  "category": "Business",
+  "type": "technical",
+  "synonyms": [
+   "requirement gathering",
+   "business requirements"
+  ],
+  "related": [
+   "Communication"
+  ],
+  "description": "Requirements Analysis (business skill)."
+ },
+ {
+  "name": "Agile",
+  "category": "Business",
+  "type": "technical",
+  "synonyms": [
+   "scrum",
+   "agile methodology",
+   "jira"
+  ],
+  "related": [
+   "Project Management"
+  ],
+  "description": "Agile (business skill)."
+ },
+ {
+  "name": "Project Management",
+  "category": "Business",
+  "type": "non-technical",
+  "synonyms": [
+   "project planning"
+  ],
+  "related": [
+   "Leadership"
+  ],
+  "description": "Project Management (business skill)."
+ },
+ {
+  "name": "Product Management",
+  "category": "Business",
+  "type": "non-technical",
+  "synonyms": [
+   "product strategy",
+   "product roadmap"
+  ],
+  "related": [
+   "Project Management"
+  ],
+  "description": "Product Management (business skill)."
+ },
+ {
+  "name": "Technical Writing",
+  "category": "Writing",
+  "type": "non-technical",
+  "synonyms": [
+   "api documentation"
+  ],
+  "related": [
+   "Communication"
+  ],
+  "description": "Technical Writing (writing skill)."
+ },
+ {
+  "name": "SEO",
+  "category": "Marketing",
+  "type": "technical",
+  "synonyms": [
+   "search engine optimization"
+  ],
+  "related": [
+   "Digital Marketing"
+  ],
+  "description": "SEO (marketing skill)."
+ },
+ {
+  "name": "Digital Marketing",
+  "category": "Marketing",
+  "type": "technical",
+  "synonyms": [
+   "google analytics",
+   "social media marketing"
+  ],
+  "related": [
+   "SEO"
+  ],
+  "description": "Digital Marketing (marketing skill)."
+ }
+]

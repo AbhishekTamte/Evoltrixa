@@ -1,0 +1,2658 @@
+[
+ {
+  "role": "Data Analyst",
+  "skills": [
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Excel",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Data Visualization",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Statistics",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Data Cleaning",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 3,
+    "level": 3
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Power BI",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Tableau",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Pandas",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Data Scientist",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Statistics",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Machine Learning",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Pandas",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Scikit-learn",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Data Visualization",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Linear Algebra",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Communication",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "NumPy",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Machine Learning Engineer",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Machine Learning",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Scikit-learn",
+    "kind": "required",
+    "importance": 3,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "MLOps",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "PyTorch",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "TensorFlow",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "FastAPI",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "AI Engineer",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Natural Language Processing",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Large Language Models",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "PyTorch",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Computer Vision",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "FastAPI",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "MLOps",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Python Developer",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Django",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Flask",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "FastAPI",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Backend Developer",
+  "skills": [
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Node.js",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "System Design",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Java",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Express.js",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Spring Boot",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "MongoDB",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "PostgreSQL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Full Stack Developer",
+  "skills": [
+   {
+    "skill": "JavaScript",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "HTML",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "CSS",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "React",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Node.js",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "TypeScript",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "MongoDB",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Express.js",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Next.js",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Frontend Developer",
+  "skills": [
+   {
+    "skill": "JavaScript",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "HTML",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "CSS",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "React",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "TypeScript",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Tailwind CSS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Next.js",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Cloud Engineer",
+  "skills": [
+   {
+    "skill": "AWS",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Terraform",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Azure",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Google Cloud",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Kubernetes",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "DevOps Engineer",
+  "skills": [
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Docker",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "CI/CD",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Kubernetes",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Terraform",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Cybersecurity Analyst",
+  "skills": [
+   {
+    "skill": "Cybersecurity Fundamentals",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Network Security",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Critical Thinking",
+    "kind": "required",
+    "importance": 3,
+    "level": 3
+   },
+   {
+    "skill": "SIEM",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Penetration Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Software Engineer",
+  "skills": [
+   {
+    "skill": "Data Structures and Algorithms",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Problem Solving",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Java",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "C++",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "System Design",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Business Analyst",
+  "skills": [
+   {
+    "skill": "Requirements Analysis",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Excel",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Critical Thinking",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Power BI",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Tableau",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Agile",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Presentation",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Business Intelligence Developer",
+  "skills": [
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Power BI",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Data Warehousing",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Data Visualization",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "DAX",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Tableau",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "ETL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Excel",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Data Engineer",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "ETL",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Data Warehousing",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Apache Spark",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Apache Airflow",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Apache Kafka",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "NLP Engineer",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Natural Language Processing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Machine Learning",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Large Language Models",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "PyTorch",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Scikit-learn",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "FastAPI",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Computer Vision Engineer",
+  "skills": [
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Computer Vision",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Linear Algebra",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "PyTorch",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "TensorFlow",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "C++",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "MLOps Engineer",
+  "skills": [
+   {
+    "skill": "MLOps",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Docker",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "CI/CD",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Kubernetes",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Machine Learning",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Monitoring and Observability",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Terraform",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Java Developer",
+  "skills": [
+   {
+    "skill": "Java",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Spring Boot",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Microservices",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "C++ Developer",
+  "skills": [
+   {
+    "skill": "C++",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "System Design",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "C",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": ".NET Developer",
+  "skills": [
+   {
+    "skill": "C#",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": ".NET",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Azure",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Microservices",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "PHP Developer",
+  "skills": [
+   {
+    "skill": "PHP",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "MySQL",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "HTML",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "CSS",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Laravel",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "JavaScript",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "MERN Stack Developer",
+  "skills": [
+   {
+    "skill": "MongoDB",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Express.js",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "React",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Node.js",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "JavaScript",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "TypeScript",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Tailwind CSS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Android Developer",
+  "skills": [
+   {
+    "skill": "Android Development",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Kotlin",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Java",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "UI Design",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "iOS Developer",
+  "skills": [
+   {
+    "skill": "Swift",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "iOS Development",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "UI Design",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Mobile App Developer",
+  "skills": [
+   {
+    "skill": "Flutter",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Dart",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "React Native",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Android Development",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "iOS Development",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "UI Design",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "JavaScript",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "UI/UX Designer",
+  "skills": [
+   {
+    "skill": "Figma",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "UI Design",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "UX Research",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Wireframing and Prototyping",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "HTML",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "CSS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Presentation",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Problem Solving",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "QA Engineer",
+  "skills": [
+   {
+    "skill": "Software Testing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Manual Testing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Agile",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Critical Thinking",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Selenium",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "SQL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Test Automation",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Communication",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Automation Test Engineer",
+  "skills": [
+   {
+    "skill": "Test Automation",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Selenium",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Java",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "CI/CD",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "JavaScript",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Database Administrator",
+  "skills": [
+   {
+    "skill": "Database Administration",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Oracle Database",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "MySQL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "PostgreSQL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "MongoDB",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Network Engineer",
+  "skills": [
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Network Security",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Problem Solving",
+    "kind": "required",
+    "importance": 3,
+    "level": 3
+   },
+   {
+    "skill": "Windows Server Administration",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Monitoring and Observability",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "System Administrator",
+  "skills": [
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Windows Server Administration",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Monitoring and Observability",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Network Security",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Site Reliability Engineer",
+  "skills": [
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Monitoring and Observability",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Kubernetes",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "System Design",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Go",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Terraform",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "CI/CD",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Cloud Architect",
+  "skills": [
+   {
+    "skill": "AWS",
+    "kind": "required",
+    "importance": 5,
+    "level": 4
+   },
+   {
+    "skill": "System Design",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Microservices",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Azure",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Google Cloud",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Terraform",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Kubernetes",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Communication",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Security Engineer",
+  "skills": [
+   {
+    "skill": "Application Security",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Network Security",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Cryptography",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Penetration Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "SIEM",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Docker",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Penetration Tester",
+  "skills": [
+   {
+    "skill": "Penetration Testing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Network Security",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Linux",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Application Security",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Python",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Shell Scripting",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Cryptography",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Technical Writing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Blockchain Developer",
+  "skills": [
+   {
+    "skill": "Blockchain",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Solidity",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "JavaScript",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Cryptography",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Node.js",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "React",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Go",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Software Testing",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Game Developer",
+  "skills": [
+   {
+    "skill": "Unity",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "C#",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Problem Solving",
+    "kind": "required",
+    "importance": 3,
+    "level": 3
+   },
+   {
+    "skill": "Unreal Engine",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "C++",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Linear Algebra",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Embedded Systems Engineer",
+  "skills": [
+   {
+    "skill": "Embedded C",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Microcontrollers",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "C",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "RTOS",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "C++",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "IoT",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Linux",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Git",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "IoT Engineer",
+  "skills": [
+   {
+    "skill": "IoT",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Microcontrollers",
+    "kind": "required",
+    "importance": 4,
+    "level": 2
+   },
+   {
+    "skill": "Python",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Computer Networking",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Embedded C",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "AWS",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Network Security",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Product Manager",
+  "skills": [
+   {
+    "skill": "Product Management",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Requirements Analysis",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Leadership",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Agile",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "UX Research",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "SQL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Presentation",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Excel",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Project Manager",
+  "skills": [
+   {
+    "skill": "Project Management",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Agile",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Leadership",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Time Management",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Presentation",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Excel",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Technical Writer",
+  "skills": [
+   {
+    "skill": "Technical Writing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "Git",
+    "kind": "required",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "HTML",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "REST APIs",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Teamwork",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "UX Research",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ },
+ {
+  "role": "Digital Marketing Analyst",
+  "skills": [
+   {
+    "skill": "Digital Marketing",
+    "kind": "required",
+    "importance": 5,
+    "level": 3
+   },
+   {
+    "skill": "SEO",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "Excel",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Data Visualization",
+    "kind": "required",
+    "importance": 3,
+    "level": 2
+   },
+   {
+    "skill": "Communication",
+    "kind": "required",
+    "importance": 4,
+    "level": 3
+   },
+   {
+    "skill": "SQL",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "Presentation",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   },
+   {
+    "skill": "HTML",
+    "kind": "preferred",
+    "importance": 2,
+    "level": 2
+   }
+  ]
+ }
+]

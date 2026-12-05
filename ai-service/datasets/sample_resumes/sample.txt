@@ -1,0 +1,22 @@
+Asha Verma
+asha.verma@example.com | +91 98765 43210 | github.com/example-asha
+Location: Pune
+
+Summary
+Computer engineering student interested in data.
+
+Technical Skills
+Languages: Python, SQL
+Tools: Git, Excel, pandas
+
+Education
+Example Institute of Technology
+B.Tech Computer Engineering
+2023 - 2027  CGPA: 8.4/10
+
+Projects
+Sales Dashboard
+- Built a dashboard with Python and Power BI
+
+Certifications
+Introduction to Databases (fictional)

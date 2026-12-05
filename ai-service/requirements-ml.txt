@@ -1,0 +1,2 @@
+# Optional: semantic matching with all-MiniLM-L6-v2 (large download, includes PyTorch).
+sentence-transformers

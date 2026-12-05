@@ -1,0 +1,1057 @@
+[
+ {
+  "name": "Data Analyst",
+  "description": "Turns business data into reports, dashboards and decisions.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "economics",
+   "data",
+   "commerce"
+  ],
+  "projectTypes": [
+   "Sales dashboard",
+   "Exploratory data analysis"
+  ],
+  "relatedRoles": [
+   "Data Scientist"
+  ],
+  "relatedCategories": [
+   "Analytics",
+   "Data Library",
+   "Database",
+   "Mathematics",
+   "Programming Language",
+   "Soft Skill"
+  ]
+ },
+ {
+  "name": "Data Scientist",
+  "description": "Builds statistical and machine learning models to answer questions with data.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "data",
+   "physics"
+  ],
+  "projectTypes": [
+   "Prediction model",
+   "Customer segmentation"
+  ],
+  "relatedRoles": [
+   "Data Analyst",
+   "Machine Learning Engineer"
+  ],
+  "relatedCategories": [
+   "AI",
+   "Analytics",
+   "Data Library",
+   "Database",
+   "Mathematics",
+   "Programming Language",
+   "Soft Skill"
+  ]
+ },
+ {
+  "name": "Machine Learning Engineer",
+  "description": "Takes machine learning models into reliable production systems.",
+  "education": [
+   "computer",
+   "mathematics",
+   "data",
+   "electronics",
+   "artificial intelligence"
+  ],
+  "projectTypes": [
+   "Model serving API",
+   "Recommendation system"
+  ],
+  "relatedRoles": [
+   "Data Scientist",
+   "AI Engineer"
+  ],
+  "relatedCategories": [
+   "AI",
+   "Cloud",
+   "Computer Science",
+   "DevOps",
+   "Programming Language",
+   "Tooling",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "AI Engineer",
+  "description": "Builds applications on top of modern AI models.",
+  "education": [
+   "computer",
+   "artificial intelligence",
+   "data",
+   "electronics"
+  ],
+  "projectTypes": [
+   "Document question answering",
+   "Chat assistant"
+  ],
+  "relatedRoles": [
+   "Machine Learning Engineer"
+  ],
+  "relatedCategories": [
+   "AI",
+   "DevOps",
+   "Programming Language",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Python Developer",
+  "description": "Develops applications, services and automation in Python.",
+  "education": [
+   "computer",
+   "information technology"
+  ],
+  "projectTypes": [
+   "Automation tool",
+   "Web API"
+  ],
+  "relatedRoles": [
+   "Backend Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Database",
+   "DevOps",
+   "Operating System",
+   "Programming Language",
+   "Quality",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Backend Developer",
+  "description": "Designs the server-side logic, APIs and data storage of applications.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Authentication service",
+   "Inventory API"
+  ],
+  "relatedRoles": [
+   "Full Stack Developer",
+   "Python Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Database",
+   "DevOps",
+   "Programming Language",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Full Stack Developer",
+  "description": "Builds both the user interface and the server side of web applications.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "E-commerce app",
+   "Social platform"
+  ],
+  "relatedRoles": [
+   "Frontend Developer",
+   "Backend Developer"
+  ],
+  "relatedCategories": [
+   "Database",
+   "DevOps",
+   "Programming Language",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Frontend Developer",
+  "description": "Builds accessible, responsive web interfaces.",
+  "education": [
+   "computer",
+   "information technology",
+   "software",
+   "design"
+  ],
+  "projectTypes": [
+   "Portfolio site",
+   "Dashboard UI"
+  ],
+  "relatedRoles": [
+   "Full Stack Developer"
+  ],
+  "relatedCategories": [
+   "Programming Language",
+   "Quality",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Cloud Engineer",
+  "description": "Designs and operates infrastructure on cloud platforms.",
+  "education": [
+   "computer",
+   "information technology",
+   "electronics"
+  ],
+  "projectTypes": [
+   "Static site on cloud",
+   "Infrastructure as code setup"
+  ],
+  "relatedRoles": [
+   "DevOps Engineer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "DevOps",
+   "Operating System",
+   "Programming Language",
+   "Systems",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "DevOps Engineer",
+  "description": "Automates building, releasing and operating software.",
+  "education": [
+   "computer",
+   "information technology",
+   "electronics"
+  ],
+  "projectTypes": [
+   "Deployment pipeline",
+   "Container orchestration"
+  ],
+  "relatedRoles": [
+   "Cloud Engineer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "DevOps",
+   "Operating System",
+   "Programming Language",
+   "Systems",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "Cybersecurity Analyst",
+  "description": "Monitors, investigates and reduces security risk.",
+  "education": [
+   "computer",
+   "information technology",
+   "security",
+   "electronics"
+  ],
+  "projectTypes": [
+   "Home lab monitoring",
+   "Vulnerability assessment report"
+  ],
+  "relatedRoles": [
+   "Cloud Engineer"
+  ],
+  "relatedCategories": [
+   "Operating System",
+   "Programming Language",
+   "Security",
+   "Soft Skill",
+   "Systems",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "Software Engineer",
+  "description": "Designs, builds and maintains software systems.",
+  "education": [
+   "computer",
+   "information technology",
+   "software",
+   "electronics"
+  ],
+  "projectTypes": [
+   "Library system",
+   "Command line tool"
+  ],
+  "relatedRoles": [
+   "Backend Developer",
+   "Full Stack Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Database",
+   "Programming Language",
+   "Quality",
+   "Soft Skill",
+   "Tooling",
+   "Web"
+  ]
+ },
+ {
+  "name": "Business Analyst",
+  "description": "Connects business needs with data and technology solutions.",
+  "education": [
+   "business",
+   "computer",
+   "commerce",
+   "management",
+   "information technology"
+  ],
+  "projectTypes": [
+   "Requirement specification",
+   "KPI dashboard"
+  ],
+  "relatedRoles": [
+   "Data Analyst",
+   "Product Manager"
+  ],
+  "relatedCategories": [
+   "Analytics",
+   "Business",
+   "Database",
+   "Soft Skill"
+  ]
+ },
+ {
+  "name": "Business Intelligence Developer",
+  "description": "Builds reporting models and dashboards for decision makers.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "data",
+   "information technology"
+  ],
+  "projectTypes": [
+   "BI dashboard",
+   "Data model"
+  ],
+  "relatedRoles": [
+   "Data Analyst",
+   "Data Engineer"
+  ],
+  "relatedCategories": [
+   "Analytics",
+   "Data Engineering",
+   "Database",
+   "Programming Language"
+  ]
+ },
+ {
+  "name": "Data Engineer",
+  "description": "Builds the pipelines and stores that deliver reliable data.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "data",
+   "information technology"
+  ],
+  "projectTypes": [
+   "ETL pipeline",
+   "Streaming ingestion"
+  ],
+  "relatedRoles": [
+   "Data Scientist",
+   "Backend Developer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "Data Engineering",
+   "Database",
+   "DevOps",
+   "Operating System",
+   "Programming Language",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "NLP Engineer",
+  "description": "Builds systems that process and understand language.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "data",
+   "information technology",
+   "artificial intelligence"
+  ],
+  "projectTypes": [
+   "Text classifier",
+   "Semantic search"
+  ],
+  "relatedRoles": [
+   "AI Engineer"
+  ],
+  "relatedCategories": [
+   "AI",
+   "Programming Language",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Computer Vision Engineer",
+  "description": "Builds systems that interpret images and video.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "data",
+   "information technology",
+   "electronics",
+   "artificial intelligence"
+  ],
+  "projectTypes": [
+   "Object detection",
+   "Image classifier"
+  ],
+  "relatedRoles": [
+   "Machine Learning Engineer"
+  ],
+  "relatedCategories": [
+   "AI",
+   "DevOps",
+   "Mathematics",
+   "Programming Language"
+  ]
+ },
+ {
+  "name": "MLOps Engineer",
+  "description": "Operates the lifecycle of machine learning models.",
+  "education": [
+   "computer",
+   "statistics",
+   "mathematics",
+   "data",
+   "information technology"
+  ],
+  "projectTypes": [
+   "Model deployment pipeline"
+  ],
+  "relatedRoles": [
+   "DevOps Engineer",
+   "Machine Learning Engineer"
+  ],
+  "relatedCategories": [
+   "AI",
+   "Cloud",
+   "DevOps",
+   "Operating System",
+   "Programming Language"
+  ]
+ },
+ {
+  "name": "Java Developer",
+  "description": "Develops services and applications in Java.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Banking API",
+   "Inventory system"
+  ],
+  "relatedRoles": [
+   "Backend Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Database",
+   "Programming Language",
+   "Quality",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "C++ Developer",
+  "description": "Builds performance-sensitive software in C++.",
+  "education": [
+   "computer",
+   "information technology",
+   "software",
+   "electronics"
+  ],
+  "projectTypes": [
+   "Systems utility",
+   "Game engine component"
+  ],
+  "relatedRoles": [
+   "Software Engineer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Operating System",
+   "Programming Language",
+   "Quality",
+   "Tooling"
+  ]
+ },
+ {
+  "name": ".NET Developer",
+  "description": "Builds applications on the Microsoft .NET platform.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Business web application"
+  ],
+  "relatedRoles": [
+   "Backend Developer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "Computer Science",
+   "Database",
+   "Programming Language",
+   "Quality",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "PHP Developer",
+  "description": "Builds server-side web applications in PHP.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Content management site"
+  ],
+  "relatedRoles": [
+   "Full Stack Developer"
+  ],
+  "relatedCategories": [
+   "Database",
+   "Operating System",
+   "Programming Language",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "MERN Stack Developer",
+  "description": "Builds web applications with MongoDB, Express, React and Node.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Full stack web app"
+  ],
+  "relatedRoles": [
+   "Full Stack Developer"
+  ],
+  "relatedCategories": [
+   "Database",
+   "DevOps",
+   "Programming Language",
+   "Tooling",
+   "Web",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Android Developer",
+  "description": "Builds native Android applications.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Android app"
+  ],
+  "relatedRoles": [
+   "Mobile App Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Design",
+   "Mobile",
+   "Programming Language",
+   "Quality",
+   "Tooling",
+   "Web"
+  ]
+ },
+ {
+  "name": "iOS Developer",
+  "description": "Builds applications for Apple devices.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "iOS app"
+  ],
+  "relatedRoles": [
+   "Mobile App Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Design",
+   "Mobile",
+   "Quality",
+   "Tooling",
+   "Web"
+  ]
+ },
+ {
+  "name": "Mobile App Developer",
+  "description": "Builds cross-platform mobile applications.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Cross-platform app"
+  ],
+  "relatedRoles": [
+   "Android Developer"
+  ],
+  "relatedCategories": [
+   "Design",
+   "Mobile",
+   "Programming Language",
+   "Tooling",
+   "Web"
+  ]
+ },
+ {
+  "name": "UI/UX Designer",
+  "description": "Designs usable and clear digital experiences.",
+  "education": [
+   "design",
+   "computer",
+   "information technology"
+  ],
+  "projectTypes": [
+   "App redesign case study"
+  ],
+  "relatedRoles": [
+   "Frontend Developer"
+  ],
+  "relatedCategories": [
+   "Design",
+   "Soft Skill",
+   "Web"
+  ]
+ },
+ {
+  "name": "QA Engineer",
+  "description": "Verifies software quality and finds defects.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Test plan",
+   "Defect report"
+  ],
+  "relatedRoles": [
+   "Automation Test Engineer"
+  ],
+  "relatedCategories": [
+   "Business",
+   "Database",
+   "Quality",
+   "Soft Skill"
+  ]
+ },
+ {
+  "name": "Automation Test Engineer",
+  "description": "Automates testing of software.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Automated test suite"
+  ],
+  "relatedRoles": [
+   "QA Engineer"
+  ],
+  "relatedCategories": [
+   "DevOps",
+   "Programming Language",
+   "Quality",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "Database Administrator",
+  "description": "Keeps databases secure, fast and recoverable.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Backup and tuning project"
+  ],
+  "relatedRoles": [
+   "Data Engineer"
+  ],
+  "relatedCategories": [
+   "Database",
+   "Operating System",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "Network Engineer",
+  "description": "Designs and maintains computer networks.",
+  "education": [
+   "electronics",
+   "computer",
+   "electrical",
+   "instrumentation"
+  ],
+  "projectTypes": [
+   "Network lab design"
+  ],
+  "relatedRoles": [
+   "System Administrator"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "DevOps",
+   "Operating System",
+   "Security",
+   "Soft Skill",
+   "Systems",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "System Administrator",
+  "description": "Maintains servers, accounts and operating systems.",
+  "education": [
+   "electronics",
+   "computer",
+   "electrical",
+   "instrumentation"
+  ],
+  "projectTypes": [
+   "Server automation"
+  ],
+  "relatedRoles": [
+   "DevOps Engineer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "DevOps",
+   "Operating System",
+   "Security",
+   "Systems",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "Site Reliability Engineer",
+  "description": "Keeps production services reliable using engineering.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Service monitoring setup"
+  ],
+  "relatedRoles": [
+   "DevOps Engineer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "Computer Science",
+   "DevOps",
+   "Operating System",
+   "Programming Language"
+  ]
+ },
+ {
+  "name": "Cloud Architect",
+  "description": "Designs cloud systems at an organization level; usually a senior role.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Reference architecture"
+  ],
+  "relatedRoles": [
+   "Cloud Engineer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "Computer Science",
+   "DevOps",
+   "Soft Skill",
+   "Systems",
+   "Web"
+  ]
+ },
+ {
+  "name": "Security Engineer",
+  "description": "Builds security controls into systems.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Security hardening"
+  ],
+  "relatedRoles": [
+   "Cybersecurity Analyst"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "DevOps",
+   "Operating System",
+   "Programming Language",
+   "Security"
+  ]
+ },
+ {
+  "name": "Penetration Tester",
+  "description": "Tests authorised systems for security weaknesses.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Lab assessment report"
+  ],
+  "relatedRoles": [
+   "Security Engineer"
+  ],
+  "relatedCategories": [
+   "Operating System",
+   "Programming Language",
+   "Security",
+   "Systems",
+   "Tooling",
+   "Writing"
+  ]
+ },
+ {
+  "name": "Blockchain Developer",
+  "description": "Builds decentralised applications and smart contracts.",
+  "education": [
+   "computer",
+   "information technology",
+   "software"
+  ],
+  "projectTypes": [
+   "Smart contract"
+  ],
+  "relatedRoles": [
+   "Backend Developer"
+  ],
+  "relatedCategories": [
+   "Blockchain",
+   "Programming Language",
+   "Quality",
+   "Security",
+   "Web Framework"
+  ]
+ },
+ {
+  "name": "Game Developer",
+  "description": "Builds interactive games.",
+  "education": [
+   "computer",
+   "information technology",
+   "software",
+   "game"
+  ],
+  "projectTypes": [
+   "2D or 3D game"
+  ],
+  "relatedRoles": [
+   "C++ Developer"
+  ],
+  "relatedCategories": [
+   "Computer Science",
+   "Game Development",
+   "Mathematics",
+   "Programming Language",
+   "Soft Skill",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "Embedded Systems Engineer",
+  "description": "Writes software for dedicated hardware.",
+  "education": [
+   "electronics",
+   "computer",
+   "electrical",
+   "instrumentation"
+  ],
+  "projectTypes": [
+   "Firmware project"
+  ],
+  "relatedRoles": [
+   "IoT Engineer"
+  ],
+  "relatedCategories": [
+   "Embedded",
+   "Operating System",
+   "Programming Language",
+   "Tooling"
+  ]
+ },
+ {
+  "name": "IoT Engineer",
+  "description": "Connects devices to software systems.",
+  "education": [
+   "electronics",
+   "computer",
+   "electrical",
+   "instrumentation"
+  ],
+  "projectTypes": [
+   "Sensor monitoring system"
+  ],
+  "relatedRoles": [
+   "Embedded Systems Engineer"
+  ],
+  "relatedCategories": [
+   "Cloud",
+   "Embedded",
+   "Programming Language",
+   "Security",
+   "Systems",
+   "Web"
+  ]
+ },
+ {
+  "name": "Product Manager",
+  "description": "Decides what to build and why.",
+  "education": [
+   "business",
+   "management",
+   "computer",
+   "information technology"
+  ],
+  "projectTypes": [
+   "Product requirement document"
+  ],
+  "relatedRoles": [
+   "Business Analyst"
+  ],
+  "relatedCategories": [
+   "Analytics",
+   "Business",
+   "Database",
+   "Design",
+   "Soft Skill"
+  ]
+ },
+ {
+  "name": "Project Manager",
+  "description": "Plans and delivers projects with a team.",
+  "education": [
+   "business",
+   "management",
+   "computer",
+   "engineering"
+  ],
+  "projectTypes": [
+   "Project plan"
+  ],
+  "relatedRoles": [
+   "Product Manager"
+  ],
+  "relatedCategories": [
+   "Analytics",
+   "Business",
+   "Soft Skill"
+  ]
+ },
+ {
+  "name": "Technical Writer",
+  "description": "Writes clear documentation for technical products.",
+  "education": [
+   "english",
+   "computer",
+   "information technology",
+   "communication"
+  ],
+  "projectTypes": [
+   "Developer guide"
+  ],
+  "relatedRoles": [
+   "Business Analyst"
+  ],
+  "relatedCategories": [
+   "Design",
+   "Soft Skill",
+   "Tooling",
+   "Web",
+   "Writing"
+  ]
+ },
+ {
+  "name": "Digital Marketing Analyst",
+  "description": "Measures and improves online marketing.",
+  "education": [
+   "marketing",
+   "business",
+   "commerce",
+   "management"
+  ],
+  "projectTypes": [
+   "Campaign analysis"
+  ],
+  "relatedRoles": [
+   "Business Analyst"
+  ],
+  "relatedCategories": [
+   "Analytics",
+   "Database",
+   "Marketing",
+   "Soft Skill",
+   "Web"
+  ]
+ }
+]
