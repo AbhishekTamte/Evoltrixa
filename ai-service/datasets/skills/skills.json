@@ -415,7 +415,13 @@
   "category": "Cloud",
   "type": "technical",
   "synonyms": [
-   "amazon web services"
+   "amazon web services",
+   "ec2",
+   "s3",
+   "rds",
+   "boto3",
+   "api gateway",
+   "amazon sns"
   ],
   "related": [
    "Azure"
@@ -622,7 +628,14 @@
   "name": "Machine Learning",
   "category": "AI",
   "type": "technical",
-  "synonyms": [],
+  "synonyms": [
+   "regression",
+   "classification",
+   "model evaluation",
+   "smote",
+   "supervised learning",
+   "predictive modeling"
+  ],
   "related": [
    "Scikit-learn",
    "Statistics"
@@ -687,7 +700,9 @@
   "type": "technical",
   "synonyms": [
    "nlp",
-   "spacy"
+   "spacy",
+   "tf-idf",
+   "nltk"
   ],
   "related": [
    "Large Language Models"
@@ -1493,6 +1508,42 @@
    "Communication"
   ],
   "description": "Technical Writing (writing skill)."
+ },
+ {
+  "name": "Streamlit",
+  "category": "Web Framework",
+  "type": "technical",
+  "synonyms": [],
+  "related": [
+   "Python"
+  ],
+  "description": "Streamlit (web framework skill)."
+ },
+ {
+  "name": "Jupyter Notebook",
+  "category": "Tooling",
+  "type": "technical",
+  "synonyms": [
+   "jupyter",
+   "google colab"
+  ],
+  "related": [
+   "Python"
+  ],
+  "description": "Jupyter Notebook (tooling skill)."
+ },
+ {
+  "name": "VS Code",
+  "category": "Tooling",
+  "type": "technical",
+  "synonyms": [
+   "visual studio code",
+   "vscode"
+  ],
+  "related": [
+   "Git"
+  ],
+  "description": "VS Code (tooling skill)."
  },
  {
   "name": "SEO",

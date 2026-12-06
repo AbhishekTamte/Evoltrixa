@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Circle, Eye, Pencil, Plus, Trash2, Upload } from "lucide-react";
+import { CheckCircle2, Circle, Eye, Plus, Trash2, Upload } from "lucide-react";
 import { api, errorMessage } from "../../services/api";
 import { Card, Empty, PageSkeleton } from "../../components/common";
 import { EntryField, ListInput } from "./inputs";
-import { ProfilePreview } from "./ProfilePreview";
-import { clean, SECTIONS, TEXT_KEYS, toDraft, type Item, type ProfileDraft, type ProfileResponse, type Skill, type TextKey } from "./model";
+import { PhotoEditor } from "./PhotoEditor";
+import { clean, DOMAINS, SECTIONS, TEXT_KEYS, toDraft, type Item, type ProfileDraft, type ProfileResponse, type Skill, type TextKey } from "./model";
 
 interface Completion { percent: number; sections: { name: string; percent: number }[] }
-const LABELS: Record<TextKey, string> = { phone: "Phone", location: "Location", linkedinUrl: "LinkedIn URL", githubUrl: "GitHub URL", portfolioUrl: "Portfolio URL", summary: "Professional summary" };
-const LIMITS: Record<TextKey, number> = { phone: 30, location: 200, linkedinUrl: 300, githubUrl: 300, portfolioUrl: 300, summary: 2000 };
+const LABELS: Record<TextKey, string> = { headline: "Headline (shown under your name; leave blank to generate it)", phone: "Phone", location: "Location", linkedinUrl: "LinkedIn URL", githubUrl: "GitHub URL", portfolioUrl: "Portfolio URL", summary: "Professional summary" };
+const LIMITS: Record<TextKey, number> = { headline: 160, phone: 30, location: 200, linkedinUrl: 300, githubUrl: 300, portfolioUrl: 300, summary: 2000 };
 
 export function useProfile() {
   // Not cached after leaving the page, so the editor always starts from saved data.
@@ -28,11 +28,10 @@ function Editor({ initial, email }: { initial: ProfileDraft; email: string }) {
   const client = useQueryClient();
   const [draft, setDraft] = useState(initial);
   const [dirty, setDirty] = useState(false);
-  const [preview, setPreview] = useState(false);
   const completion = useQuery({ queryKey: ["completion"], queryFn: async () => (await api.get<Completion>("/profile/completion")).data });
   const save = useMutation({
     mutationFn: (value: ProfileDraft) => api.put("/profile", value),
-    onSuccess: async () => { setDirty(false); await Promise.all([client.invalidateQueries({ queryKey: ["completion"] }), client.invalidateQueries({ queryKey: ["overview"] }), client.invalidateQueries({ queryKey: ["me"] })]); },
+    onSuccess: async () => { setDirty(false); await Promise.all([client.invalidateQueries({ queryKey: ["completion"] }), client.invalidateQueries({ queryKey: ["overview"] }), client.invalidateQueries({ queryKey: ["me"] }), client.invalidateQueries({ queryKey: ["skill-groups"] })]); },
   });
   const update = (changes: Partial<ProfileDraft>) => { setDraft((d) => ({ ...d, ...changes })); setDirty(true); save.reset(); };
   const submit = () => { const next = clean(draft); setDraft(next); save.mutate(next); };
@@ -41,17 +40,18 @@ function Editor({ initial, email }: { initial: ProfileDraft; email: string }) {
   return (
     <div className="space-y-4 pb-24">
       <div className="flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-2xl font-bold">My Profile</h1>
-        <button className="btn-secondary" onClick={() => setPreview(!preview)}>{preview ? <><Pencil size={16} />Edit</> : <><Eye size={16} />Preview</>}</button>
+        <h1 className="mr-auto text-2xl font-bold">Edit profile</h1>
+        {!dirty && <Link to="/profile" className="btn-secondary"><Eye size={16} />View profile</Link>}
         {dirty ? <span className="text-sm text-amber-700">Save your changes before importing a resume.</span>
-          : <Link to="/profile/import" className="btn-primary"><Upload size={16} />Auto-fill from resume</Link>}
+          : <Link to="/profile/import" className="btn-primary"><Upload size={16} />Fetch from resume</Link>}
       </div>
+      <PhotoEditor name={draft.fullName} />
       {completion.data && (
         <Card title={`Saved profile: ${completion.data.percent}% complete`}>
           <div className="flex flex-wrap gap-2">{completion.data.sections.map((s) => <span key={s.name} className="flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs capitalize">{s.percent === 100 ? <CheckCircle2 size={14} className="text-emerald-600" /> : <Circle size={14} />}{s.name} {s.percent}%</span>)}</div>
         </Card>
       )}
-      {preview ? <ProfilePreview draft={draft} email={email} /> : (<>
+      <>
         <Card title="Personal information">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-sm font-medium">Full name<input className="input mt-1" maxLength={100} value={draft.fullName} onChange={(e) => update({ fullName: e.target.value })} /></label>
@@ -65,7 +65,9 @@ function Editor({ initial, email }: { initial: ProfileDraft; email: string }) {
             {draft.skills.map((s, i) => (
               <div key={i} className="grid gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-[2fr_1.5fr_1.5fr_1fr_auto]">
                 <input className="input" aria-label="Skill name" placeholder="Skill" maxLength={80} value={s.name} onChange={(e) => setSkill(i, { name: e.target.value })} />
-                <input className="input" aria-label="Category" placeholder="Category" maxLength={200} list="categories" value={s.category} onChange={(e) => setSkill(i, { category: e.target.value })} />
+                <select className="input" aria-label="Skill group" value={DOMAINS.includes(s.category) ? s.category : ""} onChange={(e) => setSkill(i, { category: e.target.value })}>
+                  <option value="">Group: automatic</option>{DOMAINS.map((d) => <option key={d}>{d}</option>)}
+                </select>
                 <select className="input" aria-label="Proficiency" value={s.level ?? ""} onChange={(e) => setSkill(i, { level: e.target.value ? Number(e.target.value) : null })}>
                   <option value="">Level not stated</option><option value="1">Beginner</option><option value="2">Intermediate</option><option value="3">Advanced</option><option value="4">Expert</option>
                 </select>
@@ -73,7 +75,6 @@ function Editor({ initial, email }: { initial: ProfileDraft; email: string }) {
                 <button className="btn-secondary px-3" aria-label={`Remove ${s.name || "skill"}`} onClick={() => update({ skills: draft.skills.filter((_, n) => n !== i) })}><Trash2 size={16} /></button>
               </div>
             ))}
-            <datalist id="categories"><option value="Technical" /><option value="Non-technical" /></datalist>
             <button className="btn-secondary" onClick={() => update({ skills: [...draft.skills, { name: "", category: "", level: null, years: null }] })}><Plus size={16} />Add skill</button>
           </div>
         </Card>
@@ -101,7 +102,7 @@ function Editor({ initial, email }: { initial: ProfileDraft; email: string }) {
             </Card>
           );
         })}
-      </>)}
+      </>
       <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-end gap-3 border-t border-slate-200 bg-white p-3 lg:left-72">
         <p role="status" className={`min-w-0 flex-1 text-sm ${save.isError ? "text-red-600" : "text-slate-500"}`}>{save.isError ? errorMessage(save.error) : save.isSuccess ? "Profile saved." : dirty ? "Unsaved changes" : ""}</p>
         <button className="btn-primary" disabled={!dirty || save.isPending} onClick={submit}>{save.isPending ? "Saving" : "Save profile"}</button>

@@ -67,7 +67,7 @@ function Importer({ current }: { current: ProfileDraft }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2"><h1 className="mr-auto text-2xl font-bold">Resume auto-fill</h1><Link className="btn-secondary" to="/profile">Back to profile</Link></div>
+      <div className="flex flex-wrap items-center gap-2"><h1 className="mr-auto text-2xl font-bold">Resume auto-fill</h1><Link className="btn-secondary" to="/profile/edit">Back to editing</Link></div>
       <Card title="Upload your resume">
         <p className="mb-3 text-sm text-slate-600">PDF or DOCX, up to 5 MB. Nothing is added to your profile until you approve it.</p>
         <input type="file" accept=".pdf,.docx" aria-label="Resume file" className="block w-full text-sm" disabled={extract.isPending} onChange={choose} />

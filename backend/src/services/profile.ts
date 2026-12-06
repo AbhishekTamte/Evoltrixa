@@ -3,8 +3,8 @@ import { Profile, User } from "../models";
 
 type Text = string | null | undefined;
 export interface ProfileData {
-  phone?: Text; location?: Text; summary?: Text; linkedinUrl?: Text; githubUrl?: Text; portfolioUrl?: Text;
-  skills?: { name: string; level?: number | null }[];
+  headline?: Text; phone?: Text; location?: Text; summary?: Text; linkedinUrl?: Text; githubUrl?: Text; portfolioUrl?: Text;
+  skills?: { name: string; level?: number | null; category?: Text }[];
   interests?: string[]; preferredDomains?: string[];
   education?: { institution?: Text; degree?: Text; branch?: Text; graduationYear?: Text; score?: Text; coursework?: string[] }[];
   experience?: { company?: Text; role?: Text; duration?: Text; description?: Text; responsibilities?: string[] }[];
@@ -26,9 +26,9 @@ export async function aiProfile(userId: string) {
   const s = (v: Text) => v ?? "";
   const join = (...v: Text[]) => v.filter(Boolean).join(" - ");
   return {
-    full_name: user.fullName, email: user.email, phone: s(p.phone), location: s(p.location), summary: s(p.summary),
+    full_name: user.fullName, headline: s(p.headline), email: user.email, phone: s(p.phone), location: s(p.location), summary: s(p.summary),
     links: [p.linkedinUrl, p.githubUrl, p.portfolioUrl].filter((v): v is string => Boolean(v)),
-    skills: (p.skills ?? []).map((k) => ({ name: k.name, level: k.level ?? null })),
+    skills: (p.skills ?? []).map((k) => ({ name: k.name, level: k.level ?? null, category: s(k.category) })),
     interests: p.interests ?? [], preferred_domains: p.preferredDomains ?? [],
     education: (p.education ?? []).map((e) => ({ institution: s(e.institution), degree: s(e.degree), branch: s(e.branch),
       graduation_year: s(e.graduationYear), score: s(e.score), coursework: e.coursework ?? [] })),

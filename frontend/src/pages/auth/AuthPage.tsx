@@ -1,11 +1,18 @@
 import { useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useAuth, type User } from "../../context/auth";
 import { api, errorMessage } from "../../services/api";
-import { Logo } from "../../components/common";
+import { AuthShell } from "./AuthShell";
+
+const GOOGLE_ERRORS: Record<string, string> = {
+  google_unavailable: "Google login is not set up on this server.", google_expired: "The Google sign-in took too long. Try again.",
+  google_cancelled: "Google sign-in was cancelled.", google_failed: "Google sign-in did not work. Try again.",
+  google_link_required: "An account with this email already exists. Log in with your password, then connect Google in Account settings.",
+};
 
 const email = z.string().trim().email("Enter a valid email");
 const loginSchema = z.object({ email, password: z.string().min(1, "Enter your password") });
@@ -21,7 +28,9 @@ const strength = (p: string) => [p.length >= 8, /[a-z]/.test(p) && /[A-Z]/.test(
 export function AuthPage({ mode }: { mode: "login" | "signup" }) {
   const signup = mode === "signup";
   const { user, signIn } = useAuth();
-  const [problem, setProblem] = useState("");
+  const [params] = useSearchParams();
+  const [problem, setProblem] = useState(GOOGLE_ERRORS[params.get("error") ?? ""] ?? "");
+  const providers = useQuery({ queryKey: ["providers"], queryFn: async () => (await api.get<{ google: boolean }>("/auth/providers")).data });
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<Values>({
     resolver: zodResolver(signup ? signupSchema : loginSchema),
     defaultValues: { fullName: "", email: "", password: "", confirmPassword: "", acceptTerms: false },
@@ -40,14 +49,13 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
   );
   const score = strength(watch("password"));
   return (
-    <div className="grid min-h-screen place-items-center p-4">
-      <div className="w-full max-w-md">
-        <div className="mb-6 flex justify-center"><Logo /></div>
+    <AuthShell>
         <form onSubmit={submit} noValidate className="card space-y-4 sm:p-8">
-          <h1 className="text-2xl font-bold">{signup ? "Create your account" : "Welcome back"}</h1>
+          <h1 className="gradient-text text-2xl font-bold">{signup ? "Create your account" : "Welcome back"}</h1>
           {signup && field("fullName", "Full name")}
           {field("email", "Email", "email")}
           {field("password", "Password", "password")}
+          {!signup && <p className="text-right text-sm"><Link className="font-medium text-brand-600" to="/forgot-password">Forgot password?</Link></p>}
           {signup && (<>
             <div aria-label={`Password strength ${score} of 4`} className="flex gap-1">{[1, 2, 3, 4].map((n) => <span key={n} className={`h-1.5 flex-1 rounded ${n <= score ? (score < 3 ? "bg-amber-400" : "bg-emerald-500") : "bg-slate-200"}`} />)}</div>
             {field("confirmPassword", "Confirm password", "password")}
@@ -56,9 +64,12 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
           </>)}
           {problem && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{problem}</p>}
           <button className="btn-primary w-full" disabled={isSubmitting}>{isSubmitting ? "Please wait" : signup ? "Sign up" : "Log in"}</button>
+          {providers.data?.google && (<>
+            <div className="flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" />or<span className="h-px flex-1 bg-slate-200" /></div>
+            <a className="btn-secondary w-full" href="/api/auth/google"><span aria-hidden className="gradient-text text-lg font-extrabold">G</span>Continue with Google</a>
+          </>)}
           <p className="text-center text-sm text-slate-500">{signup ? "Already registered? " : "New here? "}<Link className="font-semibold text-brand-600" to={signup ? "/login" : "/signup"}>{signup ? "Log in" : "Create an account"}</Link></p>
         </form>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

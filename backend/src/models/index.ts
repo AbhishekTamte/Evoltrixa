@@ -34,7 +34,7 @@ export const PasswordResetToken = model("PasswordResetToken", resetSchema, "pass
 export const Profile = model("Profile", new Schema({
   userId: { ...owner, unique: true },
   phone: text(30), location: text(), linkedinUrl: text(300), githubUrl: text(300), portfolioUrl: text(300),
-  summary: text(2000), pictureFile: text(),
+  headline: text(160), summary: text(2000), pictureFile: text(),
   skills: [{ name: { type: String, required: true }, category: text(), level: { type: Number, min: 1, max: 4 }, years: { type: Number, min: 0, max: 60 } }],
   interests: [String], preferredDomains: [String],
   education: [{ institution: text(), degree: text(), branch: text(), currentYear: text(20), graduationYear: text(10), score: text(30), coursework: [String] }],
@@ -46,6 +46,7 @@ export const Profile = model("Profile", new Schema({
 
 export const Resume = model("Resume", new Schema({
   userId: owner, originalName: text(255), storedFile: { type: String, required: true },
+  kind: { type: String, enum: ["uploaded", "generated"], default: "uploaded" }, size: Number,
   extraction: Schema.Types.Mixed, approvedAt: Date,
 }, opts));
 

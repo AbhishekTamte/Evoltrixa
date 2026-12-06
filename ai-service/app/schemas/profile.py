@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 class Skill(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     level: Optional[int] = Field(None, ge=1, le=4)  # 1 beginner .. 4 expert; None = not stated
+    category: str = Field("", max_length=200)
 
 class Education(BaseModel):
     institution: str = ""
@@ -27,6 +28,7 @@ class Project(BaseModel):
 
 class Profile(BaseModel):
     full_name: str = ""
+    headline: str = Field("", max_length=200)
     email: str = ""
     phone: str = ""
     location: str = ""

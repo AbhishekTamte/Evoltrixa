@@ -72,3 +72,34 @@ Pending: GitHub Evaluator and Resume Builder pages.
 44 roles, role browser, skill levels in resume review, collapsible sidebar, deeper GitHub analysis and its page.
 32 AI service tests pass. Sidebar and report tested in a browser with stand-in icons. Full frontend and backend builds not run here.
 Live GitHub and real Ollama calls untested. Pending: Resume Builder page, password reset, Google login, profile picture.
+
+## Update: security analysis, Resume Builder, visual redesign
+Security checks with CWE references and OSV.dev dependency lookup, Resume Builder page, gradient and animation styling.
+35 AI service tests pass. Home page rendered at desktop and mobile widths with stand-in icons and no animation library.
+Full frontend and backend builds and the 10 backend tests not run here. Live GitHub, OSV.dev and Ollama calls untested.
+Detailed fix recommendations are Coming Soon. Pending: password reset, Google login, profile picture, Swagger, single start command, frontend tests.
+
+## Update: realistic scoring, skill domains, profile page, resume drive, one-click start
+Role ranking weights specific skills and the profile's strongest field; missing defining skills cap scores. Skills are grouped
+with a curated catalogue plus a character n-gram logistic regression for unlisted names. Profile view page, photo upload, resume drive,
+image-based resume preview, start.bat. 39 AI service tests pass. start.mjs rehearsed on Linux with a stand-in npm; not run on Windows.
+Backend (11 tests) and full frontend builds not run here. Scores are a hand-designed rubric and were not validated against real hiring outcomes.
+Pending: password reset, Google login, Swagger, frontend tests, remaining root documents.
+
+## Update: personalized dashboard, tasks, headline, auto-fit resumes
+Dashboard next steps, progress, best-fit roles and skill mix; completion card hidden above 90%. Tasks with description, date and time,
+statuses and midnight reset (replaces the /dashboard/notifications routes; existing reminders are kept). Only the user's own repositories
+count toward readiness (weights 60/15/25). Editable headline. Extractive (TextRank) resume fitting per layout.
+40 AI service tests pass; task status and repository ownership logic checked. Backend tests (12) and full builds not run here.
+
+## Next plans
+1. Forgot/reset password and Google login
+2. Module 03 Adaptive Roadmap, built on skill gap priorities
+3. Module 04 Study Planner, built on the task list
+4. Module 06 Resume and Job Compatibility Analyzer
+5. Detailed security fix recommendations, Swagger docs, frontend tests, remaining documents, deployment
+
+## Update: account completion, GitHub limit, console and mobile fixes
+Forgot/reset/change password, Google login (authorization code with PKCE and state) and account linking, session endpoint,
+React Router future flags, mobile navigation menu, GitHub response cache and limit display.
+AI tests pass. Backend (15 tests) and full builds not run here. Real SMTP and Google sign-in not tested.

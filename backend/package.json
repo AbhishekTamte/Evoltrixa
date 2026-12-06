@@ -22,7 +22,8 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.0",
     "zod": "^3.23.8",
-    "multer": "^2.0.0"
+    "multer": "^2.0.0",
+    "nodemailer": "^10.6.3"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

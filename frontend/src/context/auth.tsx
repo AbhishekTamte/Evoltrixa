@@ -1,18 +1,24 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import axios from "axios";
 import { api } from "../services/api";
 
-export interface User { id: string; fullName: string; email: string }
+export interface User { id: string; fullName: string; email: string; google?: boolean }
+interface SessionInfo { user: User | null; canRefresh: boolean }
+
+async function currentUser(): Promise<User | null> {
+  const check = async () => (await api.get<SessionInfo>("/auth/session")).data;
+  const first = await check();
+  if (first.user || !first.canRefresh) return first.user;
+  // The short-lived login expired but can be renewed.
+  try { await api.post("/auth/refresh"); } catch { return null; }
+  return (await check()).user;
+}
 interface Auth { user: User | null; loading: boolean; failed: boolean; signIn(user: User): void; signOut(): Promise<void> }
 const Context = createContext<Auth | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient();
-  const me = useQuery({ queryKey: ["me"], retry: false, staleTime: Infinity, queryFn: async () => {
-    try { return (await api.get<{ user: User }>("/auth/me")).data.user; }
-    catch (error) { if (axios.isAxiosError(error) && error.response?.status === 401) return null; throw error; }
-  } });
+  const me = useQuery({ queryKey: ["me"], retry: false, staleTime: Infinity, queryFn: currentUser });
   const value: Auth = {
     user: me.data ?? null, loading: me.isPending, failed: me.isError,
     signIn: (user) => {

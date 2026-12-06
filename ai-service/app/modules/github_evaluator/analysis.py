@@ -1,8 +1,10 @@
 """Static analysis of repository files. Text is parsed, never executed."""
 import ast, json, re, warnings
 from collections import Counter
+from . import security
 
 ORDER = {"high": 0, "medium": 1, "low": 2}
+CATEGORY = {"secret": ("Secrets", "CWE-798"), "errors": ("Error handling", "CWE-396")}
 ENTRY = re.compile(r"(?i)(^|/)(main|app|index|server|manage|views|models|routes?|api)\.\w+$")
 TEST = re.compile(r"(?i)(^|/)(tests?|__tests__|spec)/|\.(test|spec)\.\w+$|(^|/)test_[^/]*$|Tests?\.java$")
 SECRET = [(r"(?i)(api[_-]?key|secret|password|passwd|token)\w*\s*[:=]\s*['\"](?!<|\$|\{|your|change|example|x{4})[^'\"\s]{10,}['\"]", "possible hard-coded credential"),
@@ -46,11 +48,16 @@ def complexity(node) -> int:
 def analyze_file(path: str, text: str) -> dict:
     lines, found = text.splitlines(), []
     def add(severity, kind, message, line=0):
-        found.append({"file": path, "line": line, "severity": severity, "kind": kind, "message": message})
+        category, cwe = CATEGORY.get(kind, ("Code quality", ""))
+        if kind == "security":
+            category, cwe = ("Injection", "CWE-89" if "SQL" in message else "CWE-78" if "shell" in message else "CWE-79" if "HTML" in message else "CWE-95")
+        found.append({"file": path, "line": line, "severity": severity, "kind": kind, "category": category, "cwe": cwe, "message": message})
     is_test = bool(TEST.search(path))
     for number, line in enumerate(lines, 1):
         for pattern, what in SECRET:
             if not is_test and re.search(pattern, line): add("high", "secret", f"Contains {what}", number)
+    if not is_test:
+        found += security.scan_text(path, text)
     comments = sum(bool(re.match(r"\s*(#|//|/\*|\*)", l)) for l in lines)
     long_lines = sum(len(l) > 120 for l in lines)
     if long_lines > 5: add("low", "style", f"{long_lines} lines are longer than 120 characters")
@@ -107,6 +114,21 @@ def quality_points(m: dict) -> int:
 
 def advice(findings: list[dict]) -> list[str]:
     return [ADVICE[f["kind"]] for f in findings]
+
+def duplicates(sources: dict[str, str], window: int = 8) -> list[dict]:
+    """Identical runs of meaningful lines appearing in more than one place."""
+    seen, out, reported = {}, [], set()
+    for path, text in sources.items():
+        rows = [(n, " ".join(l.split())) for n, l in enumerate(text.splitlines(), 1)]
+        rows = [(n, l) for n, l in rows if len(l) > 3 and not re.match(r"(import|from|#|//|\*|\}|\))", l)]
+        for i in range(len(rows) - window + 1):
+            key = "\n".join(l for _, l in rows[i:i + window])
+            first = seen.setdefault(key, (path, rows[i][0]))
+            pair = (first[0], path)
+            if first != (path, rows[i][0]) and pair not in reported:
+                reported.add(pair)
+                out.append({"first": f"{first[0]}:{first[1]}", "second": f"{path}:{rows[i][0]}"})
+    return out[:20]
 
 def technologies(manifests: dict[str, str], sources: dict[str, str]) -> list[str]:
     modules = set()

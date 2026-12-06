@@ -1,8 +1,80 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
 .env
-__pycache__/
-.pytest_cache/
+.env.*
+!.env.example
+
+# ==========================================
+# PYTHON / FASTAPI / MACHINE LEARNING
+# ==========================================
 .venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# NODE.JS / REACT / TYPESCRIPT
+# ==========================================
 node_modules/
-ai-service/models/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# BUILD OUTPUTS
+# ==========================================
+dist/
+build/
+.next/
+out/
+
+# ==========================================
+# MACHINE LEARNING GENERATED FILES
+# ==========================================
+# Keep curated JSON datasets and source code.
+# Add model-specific exclusions when you create
+# actual trained model artifacts.
+
+# ==========================================
+# USER UPLOADS / GENERATED STORAGE
+# ==========================================
 backend/storage/
-backend/dist/
+
+# ==========================================
+# QA GENERATED REPORTS
+# ==========================================
+qa/report/
+
+# ==========================================
+# LOGS / TEMPORARY FILES
+# ==========================================
+*.log
+*.tmp
+*.temp
+
+# ==========================================
+# ARCHIVES / LOCAL BACKUPS
+# ==========================================
+*.zip
+
+# ==========================================
+# GENERATED PROJECT INSPECTION FILES
+# ==========================================
+all-files.txt
+folder-structure.txt
+
+# ==========================================
+# EDITORS / OPERATING SYSTEM
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

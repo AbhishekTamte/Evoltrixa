@@ -1,5 +1,4 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Router } from "express";
 import multer from "multer";
@@ -7,11 +6,22 @@ import { z } from "zod";
 import { ApiError, asyncRoute } from "../middleware/errors";
 import { requireAuth } from "../middleware/session";
 import { ActivityLog, Profile, Resume, User } from "../models";
-import { aiFile } from "../services/ai";
-import { completion } from "../services/profile";
+import { aiFile, aiJson } from "../services/ai";
+import { discard, filePath, store } from "../services/files";
+import { aiProfile, completion } from "../services/profile";
 
-const storage = path.resolve(__dirname, "../../storage/resumes");
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1 } });
+const photo = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024, files: 1 } });
+const MAX_UPLOADS = 20;
+const TYPES = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" } as const;
+
+/** Detects the image type from its first bytes; the file name and declared type are not trusted. */
+function imageType(data: Buffer): keyof typeof TYPES | null {
+  if (data.subarray(0, 3).toString("hex") === "ffd8ff") return "jpg";
+  if (data.subarray(0, 8).toString("hex") === "89504e470d0a1a0a") return "png";
+  if (data.subarray(0, 4).toString() === "RIFF" && data.subarray(8, 12).toString() === "WEBP") return "webp";
+  return null;
+}
 
 const t = (max = 200) => z.string().trim().max(max).default("");
 const url = z.string().trim().max(300).refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), "must start with http:// or https://").default("");
@@ -19,7 +29,7 @@ const list = (max = 50) => z.array(z.string().trim().min(1).max(100)).max(max).d
 const many = <T extends z.ZodRawShape>(shape: T) => z.array(z.object(shape)).max(30).default([]);
 
 const profileSchema = z.object({
-  phone: t(30), location: t(), summary: t(2000), linkedinUrl: url, githubUrl: url, portfolioUrl: url,
+  headline: t(160), phone: t(30), location: t(), summary: t(2000), linkedinUrl: url, githubUrl: url, portfolioUrl: url,
   skills: z.array(z.object({ name: z.string().trim().min(1).max(80), category: t(), level: z.number().int().min(1).max(4).nullish(), years: z.number().min(0).max(60).nullish() })).max(200).default([]),
   interests: list(), preferredDomains: list(),
   education: many({ institution: t(), degree: t(), branch: t(), currentYear: t(20), graduationYear: t(10), score: t(30), coursework: list() }),
@@ -71,10 +81,10 @@ export function profileRouter(): Router {
     const isPdf = file.buffer.subarray(0, 5).toString() === "%PDF-";
     const isZip = file.buffer.subarray(0, 4).toString("hex") === "504b0304";
     if (!isPdf && !isZip) throw new ApiError(422, "invalid_resume", "Only PDF and DOCX files are supported.");
-    await mkdir(storage, { recursive: true });
-    const storedFile = `${randomUUID()}.${isPdf ? "pdf" : "docx"}`;
-    await writeFile(path.join(storage, storedFile), file.buffer);
-    const resume = await Resume.create({ userId: res.locals.userId, originalName: path.basename(file.originalname).slice(0, 255), storedFile });
+    if ((await Resume.countDocuments({ userId: res.locals.userId, kind: { $ne: "generated" } })) >= MAX_UPLOADS)
+      throw new ApiError(422, "drive_full", `You can keep ${MAX_UPLOADS} uploaded resumes. Delete one first.`);
+    const storedFile = await store("resumes", isPdf ? "pdf" : "docx", file.buffer);
+    const resume = await Resume.create({ userId: res.locals.userId, originalName: path.basename(file.originalname).slice(0, 255), storedFile, size: file.size });
     await ActivityLog.create({ userId: res.locals.userId, action: "resume_uploaded" });
     res.status(201).json({ resume: { id: String(resume._id), originalName: resume.originalName } });
   }));
@@ -82,19 +92,51 @@ export function profileRouter(): Router {
   // Returns suggestions only. The profile changes when the user saves approved values with PATCH.
   router.post("/resume-extract", asyncRoute(async (req, res) => {
     const resume = await ownResume(res.locals.userId, req.body?.resumeId);
-    const extraction = await aiFile<unknown>("/resume/extract", await readFile(path.join(storage, resume.storedFile)));
+    const extraction = await aiFile<unknown>("/resume/extract", await readFile(filePath("resumes", resume.storedFile)));
     resume.set({ extraction });
     await resume.save();
     res.json({ resumeId: String(resume._id), extraction });
   }));
 
   router.get("/resumes", asyncRoute(async (_req, res) => {
-    res.json({ resumes: await Resume.find({ userId: res.locals.userId }).select("originalName createdAt").sort({ createdAt: -1 }) });
+    res.json({ resumes: await Resume.find({ userId: res.locals.userId }).select("originalName kind size createdAt").sort({ createdAt: -1 }) });
   }));
   router.delete("/resumes/:id", asyncRoute(async (req, res) => {
     const resume = await ownResume(res.locals.userId, req.params.id);
-    await unlink(path.join(storage, resume.storedFile)).catch((e: NodeJS.ErrnoException) => { if (e.code !== "ENOENT") throw e; });
+    await discard("resumes", resume.storedFile);
     await resume.deleteOne();
+    res.status(204).end();
+  }));
+  router.get("/resumes/:id/file", asyncRoute(async (req, res) => {
+    const resume = await ownResume(res.locals.userId, req.params.id);
+    const data = await readFile(filePath("resumes", resume.storedFile)).catch(() => { throw new ApiError(404, "file_missing", "The file is no longer available."); });
+    res.attachment(resume.originalName || "resume.pdf").type(path.extname(resume.storedFile)).send(data);
+  }));
+
+  router.get("/skill-groups", asyncRoute(async (_req, res) => {
+    res.json(await aiJson<unknown>("/skills/categorize", { profile: await aiProfile(res.locals.userId) }));
+  }));
+
+  router.post("/picture", photo.single("picture"), asyncRoute(async (req, res) => {
+    const type = req.file && imageType(req.file.buffer);
+    if (!req.file || !type) throw new ApiError(422, "invalid_image", "Choose a JPG, PNG or WebP image.");
+    const name = await store("pictures", type, req.file.buffer);
+    const doc = (await Profile.findOne({ userId: res.locals.userId })) ?? new Profile({ userId: res.locals.userId });
+    const previous = doc.pictureFile;
+    doc.set({ pictureFile: name });
+    await doc.save();
+    if (previous) await discard("pictures", previous);
+    res.status(201).json({ ok: true });
+  }));
+  router.get("/picture", asyncRoute(async (_req, res) => {
+    const name = (await Profile.findOne({ userId: res.locals.userId }))?.pictureFile;
+    const data = name ? await readFile(filePath("pictures", name)).catch(() => null) : null;
+    if (!name || !data) { res.status(204).end(); return; }
+    res.set("cache-control", "private, no-store").type(path.extname(name)).send(data);
+  }));
+  router.delete("/picture", asyncRoute(async (_req, res) => {
+    const doc = await Profile.findOne({ userId: res.locals.userId });
+    if (doc?.pictureFile) { await discard("pictures", doc.pictureFile); doc.set({ pictureFile: "" }); await doc.save(); }
     res.status(204).end();
   }));
   return router;

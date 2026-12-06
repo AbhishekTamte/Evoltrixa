@@ -5,6 +5,8 @@ LEVELS = {1: "beginner", 2: "intermediate", 3: "advanced", 4: "expert"}
 def compare(spec: dict, have: dict) -> tuple[str, str]:
     name, target = spec["skill"], spec["level"]
     item = have.get(name)
+    if item and item["source"] == "implied":
+        return "partial", f"Implied by {item['where'][0]}. Add it to your skills with a level to confirm."
     if item and item["source"] == "inferred":
         return "partial", f"Inferred from {', '.join(item['where'])}; proficiency unverified."
     if item:
@@ -41,10 +43,35 @@ def analyze(profile, selected: list[str]) -> dict:
                 factor = (1.0 if status == "missing" else 0.5) * (1.0 if spec["kind"] == "required" else 0.6)
                 g["score"] += spec["importance"] * factor / (1 + 0.25 * rank)
                 g["roles"].append(name)
-        total = sum(r["importance"] for r in rows)
-        value = {"matched": 1.0, "partial": 0.5, "missing": 0.0}
-        reports.append({"role": name, "coverage": round(100 * sum(r["importance"] * value[r["status"]] for r in rows) / total, 1),
-                        "skills": rows})
+        role = known[name]
+        core_names = {c["skill"] for c in taxonomy.core_of(role)}
+        for r in rows:
+            r["core"] = r["skill"] in core_names
+        def covered(kind):
+            items = [r for r in rows if r["kind"] == kind]
+            total = sum(r["importance"] for r in items)
+            return sum(r["importance"] * taxonomy.credit(have.get(r["skill"]), r["level"]) for r in items) / total if total else 0.0
+        has_preferred = any(r["kind"] == "preferred" for r in rows)
+        base = 0.85 * covered("required") + 0.15 * covered("preferred") if has_preferred else covered("required")
+        core, missing = taxonomy.core_strength(role, have)
+        value = base * (0.2 + 0.8 * core)
+        signature = taxonomy.core_of(role)[0]["skill"]
+        if signature not in have:
+            value = min(value, 0.10)
+        percent = round(100 * value, 1)
+        if signature not in have:
+            verdict = f"Not ready: you show no {signature}, the defining skill of this role."
+        elif missing:
+            verdict = f"Major gap: core skill(s) {', '.join(missing)} not found."
+        elif percent >= 75:
+            verdict = "Strong match on the mapped skills."
+        elif percent >= 45:
+            verdict = "Developing: core skills present, with gaps to close."
+        else:
+            verdict = "Early stage: build depth in the core skills."
+        for skill in missing:
+            if skill in gaps: gaps[skill]["score"] += 3 / (1 + 0.25 * rank)
+        reports.append({"role": name, "coverage": percent, "verdict": verdict, "core_missing": missing, "skills": rows})
     priorities = []
     for skill, g in sorted(gaps.items(), key=lambda kv: (-kv[1]["score"], kv[0])):
         action = (f"Learn the basics of {skill}, then build a small project that uses it." if g["status"] == "missing"

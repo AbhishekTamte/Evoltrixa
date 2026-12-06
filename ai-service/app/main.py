@@ -12,9 +12,10 @@ from app.schemas.profile import Profile
 from app.shared import taxonomy
 from app.modules.career_discovery.engine import recommend
 from app.modules.skill_gap.engine import analyze
-from app.modules.github_evaluator.engine import GitHubError, evaluate
+from app.modules.github_evaluator.engine import GitHubError, evaluate, rate_status
 from app.modules.resume_extractor.engine import MAX_FILE, ResumeError, extract
-from app.modules.resume_generator.engine import TEMPLATES, generate
+from app.modules.resume_generator.engine import TEMPLATES, build, preview
+from app.shared import domains
 
 log = logging.getLogger("evoltrixa.ai")
 MAX_BODY = MAX_FILE + 100_000
@@ -27,13 +28,21 @@ class GapRequest(BaseModel):
     profile: Profile
     roles: list[str] = Field(max_length=12)
 
+class GitHubLimitRequest(BaseModel):
+    pass
+
 class GitHubRequest(BaseModel):
     url: str = Field(max_length=300)
+
+class SkillsRequest(BaseModel):
+    profile: Profile
 
 class ResumeRequest(BaseModel):
     profile: Profile
     template: str = "classic"
     sections: list[str] | None = None
+    auto_fit: bool = True
+    target_role: str = Field("", max_length=100)
 
 def error(status, code, message):
     return JSONResponse({"error": {"code": code, "message": message}}, status)
@@ -44,6 +53,13 @@ async def body(request) -> bytes:
         data += chunk
         if len(data) > MAX_BODY: raise HTTPException(413, "Request body is too large.")
     return bytes(data)
+
+def render(r):
+    return build(r.profile, r.template, r.sections, r.auto_fit, r.target_role)
+
+def preview_pages(r):
+    pdf, notes = render(r)
+    return {"pages": preview(pdf), "notes": notes}
 
 def endpoint(model, fn):
     async def handler(request):
@@ -61,7 +77,7 @@ async def health(_):
         counts = {"skills": len(taxonomy.skills()), "roles": len(taxonomy.roles())}
     except taxonomy.DatasetError as e:
         return error(503, "dataset_unavailable", str(e))
-    return JSONResponse({"status": "ok", "extractor": "layout-2", "analyzer": 2, **counts, "templates": list(TEMPLATES)})
+    return JSONResponse({"status": "ok", "extractor": "layout-2", "analyzer": 3, "scoring": 2, "tailoring": 1, "github_token": bool(os.getenv("GITHUB_TOKEN")), **counts, "templates": list(TEMPLATES)})
 
 class Auth(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
@@ -96,9 +112,12 @@ async def crashed(_, exc):
 app = Starlette(
     routes=[Route("/health", health),
             Route("/resume/extract", extract_route, methods=["POST"]),
-            Route("/resume/generate", endpoint(ResumeRequest, lambda r: Response(generate(r.profile, r.template, r.sections), media_type="application/pdf")), methods=["POST"]),
+            Route("/resume/generate", endpoint(ResumeRequest, lambda r: Response(render(r)[0], media_type="application/pdf")), methods=["POST"]),
+            Route("/resume/preview", endpoint(ResumeRequest, preview_pages), methods=["POST"]),
+            Route("/skills/categorize", endpoint(SkillsRequest, lambda r: {"domains": domains.DOMAINS, "groups": domains.group(r.profile.skills)}), methods=["POST"]),
             Route("/career/recommend", endpoint(CareerRequest, lambda r: recommend(r.profile, r.limit)), methods=["POST"]),
             Route("/skill-gap/analyze", endpoint(GapRequest, lambda r: analyze(r.profile, r.roles)), methods=["POST"]),
+            Route("/github/limit", endpoint(GitHubLimitRequest, lambda r: rate_status()), methods=["POST"]),
             Route("/github/evaluate", endpoint(GitHubRequest, lambda r: evaluate(r.url)), methods=["POST"])],
     middleware=[Middleware(Auth)],
     exception_handlers=dict([(ValidationError, invalid), (GitHubError, github_failed), (HTTPException, http_failed),

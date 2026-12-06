@@ -222,3 +222,93 @@ def test_ai_review_is_grounded(monkeypatch):
 
 def test_new_roles_have_skills():
     assert len(taxonomy.roles()) >= 40 and all(any(s["kind"] == "required" for s in r["skills"]) for r in taxonomy.roles())
+
+def test_security_rules_and_dependencies():
+    from app.modules.github_evaluator import security
+    found = security.scan_text("a.py", "import yaml\nyaml.load(x)\nrequests.get(u, verify=False)\n# verify=False\nyaml.load(x, Loader=yaml.SafeLoader)\n")
+    assert [f["line"] for f in found] == [2, 3]
+    assert [f["file"] for f in security.scan_paths([".env", ".env.example", "k/server.pem", "src/a.py"])] == [".env", "k/server.pem"]
+    assert any("root" in f["message"] for f in security.scan_text("Dockerfile", "FROM python\n"))
+    manifests = {"requirements.txt": "flask==0.12\nrequests>=2\n"}
+    r = security.dependencies(manifests, lambda p: [["GHSA-test"]])
+    assert r["checked"] == 1 and r["vulnerable"][0]["name"] == "flask" and security.score([], r) == 90
+    def down(_): raise OSError("offline")
+    assert security.dependencies(manifests, down)["status"] == "unavailable"
+
+def test_report_has_security_section():
+    r = evaluate("https://github.com/o/r", fake, lambda p: [[] for _ in p])
+    assert r["dimensions"]["security"]["score"] == 100 and r["security"]["issues"] == 0 and r["activity"]["commits_sampled"] == 0
+
+def test_duplicates():
+    from app.modules.github_evaluator.analysis import duplicates
+    block = "".join(f"value_{i} = compute({i})\n" for i in range(10))
+    assert len(duplicates({"a.py": block, "b.py": block})) == 1
+
+def ml_student():
+    names = ["Python", "SQL", "MySQL", "JavaScript", "HTML", "CSS", "Pandas", "NumPy", "Data Cleaning", "EDA", "Feature Engineering",
+             "Data Visualization", "Scikit-learn", "XGBoost", "Regression", "Classification", "Natural Language Processing", "TF-IDF", "SMOTE",
+             "Power BI", "Tableau", "DAX", "AWS Lambda", "DynamoDB", "S3", "Django", "REST APIs", "Git", "Jupyter Notebook",
+             "Data Structures and Algorithms", "Object-Oriented Programming"]
+    return Profile(full_name="Test Student", skills=[Skill(name=n) for n in names], projects=[
+        Project(name="Traffic prediction", description="Engineered features and compared regression models", technologies=["Python", "scikit-learn", "Pandas", "Streamlit"]),
+        Project(name="Job fraud detection", description="NLP with TF-IDF and SMOTE", technologies=["Python", "XGBoost", "NLP"]),
+        Project(name="Inventory analytics", description="Dashboard over warehouse data", technologies=["Power BI", "DAX", "Data Visualization"])])
+
+def test_data_profile_ranks_data_and_ai_roles_first():
+    from app.modules.career_discovery.engine import FAMILIES
+    top = [r["role"] for r in recommend(ml_student(), 6)["recommendations"]]
+    assert set(top[:5]) <= set(FAMILIES["data and AI"]) | {"Python Developer"}, top
+    assert {"Data Scientist", "Machine Learning Engineer"} & set(top[:4]), top
+
+def test_missing_defining_skill_is_not_flattered():
+    r = analyze(ml_student(), ["C++ Developer", "iOS Developer", "Data Scientist"])["roles"]
+    assert r[0]["coverage"] <= 10 and "C++" in r[0]["core_missing"] and r[0]["verdict"].startswith("Not ready")
+    assert r[1]["coverage"] <= 10 and r[2]["coverage"] > 40
+
+def test_skill_domains():
+    from app.shared.domains import classify
+    expected = {"Python": "Programming Languages", "MySQL": "Databases", "Data Structures and Algorithms": "Core Computer Science",
+                "OOP": "Core Computer Science", "Git": "Tools and Platforms", "VS Code": "Tools and Platforms", "S3": "Cloud and DevOps"}
+    for name, domain in expected.items():
+        assert classify(name)["domain"] == domain, name
+    assert classify("zzqx")["domain"] == "Other" and classify("CNN")["domain"] == "AI and Machine Learning"
+
+def test_preview_pages():
+    from app.modules.resume_generator.engine import preview
+    pages = preview(generate(ml_student(), "modern"))
+    assert pages and pages[0].startswith("data:image/png;base64,")
+
+def long_profile():
+    p = ml_student()
+    p.headline = "Aspiring data scientist"
+    p.summary = ("Final year IT student focused on data science. I enjoy reading and learning many things in my free time. "
+                 "Built machine learning models in Python on 14881 records. I am hardworking and sincere. I like to work with people. "
+                 "I hope to join a good company where I can grow. My hobbies include travelling and music.") * 1
+    for i in range(6):
+        p.projects.append(Project(name=f"Extra {i}", description="Did some work. It was nice. We met often. Wrote notes. Cleaned files."))
+    p.activities = [f"Volunteer event {i}" for i in range(8)]
+    return p
+
+def test_layouts_trim_without_inventing():
+    from app.modules.resume_generator.tailor import fit, sentences
+    from app.modules.resume_generator.engine import build, page_count
+    p = long_profile()
+    short, notes = fit(p, "compact", "Data Scientist")
+    assert notes and len(short.projects) == 3 and not short.activities and len(short.skills) == 22
+    assert short.summary.startswith("Final year IT student") and len(short.summary.split()) <= 38 and "14881" in short.summary
+    assert set(sentences(short.summary)) <= set(sentences(p.summary))
+    assert {x.name for x in short.projects} <= {x.name for x in p.projects} and "Traffic prediction" in {x.name for x in short.projects}
+    assert len(p.projects) == 9  # the original is untouched
+    assert page_count(build(p, "compact", target_role="Data Scientist")[0]) == 1
+    assert build(p, "classic", auto_fit=False)[1] == []
+
+def test_github_cache_and_limit_message(monkeypatch):
+    from app.modules.github_evaluator import engine
+    calls = []
+    monkeypatch.setattr(engine, "request_github", lambda p: calls.append(p) or {"n": len(calls)})
+    engine._cache.clear()
+    assert engine.http_fetch("/repos/a/b") == engine.http_fetch("/repos/a/b") and len(calls) == 1
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    message = engine.limit_message({"x-ratelimit-reset": str(int(time.time()) + 600)})
+    assert "minute" in message and "GITHUB_TOKEN" in message
+    engine._cache.clear()

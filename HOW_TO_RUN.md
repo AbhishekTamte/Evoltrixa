@@ -2,6 +2,19 @@
 
 Project folder used below: `D:\BE PROJECT\Evoltrixa\evoltrixa`. Change the path if yours differs.
 
+## Account features
+GitHub token, password reset email and Google login are explained in `ACCOUNT_SETUP.md`.
+
+## Quick start (one window)
+1. Close any Evoltrixa windows that are already running.
+2. Double-click **`start.bat`** in the project folder.
+3. It checks packages, starts MongoDB if needed, updates the database, starts all three services and opens http://localhost:5173.
+4. Keep the window open. Press **Ctrl+C** (or close it) to stop everything.
+
+The first run can take several minutes and needs internet. If MongoDB cannot be started, right-click `start.bat` and choose **Run as administrator**.
+Optional AI service settings (sections 6 to 7b) can be put in `ai-service\.env`, one `NAME=value` per line; `start.bat` loads them.
+The sections below describe the manual way and are only needed for troubleshooting.
+
 ## 1. Requirements
 
 | Software | Needed for | Check with |
@@ -69,7 +82,7 @@ To stop, press **Ctrl+C** in each window.
 
 | Address | Expected |
 |---|---|
-| http://localhost:8000/health | `"status":"ok"` and `"extractor":"layout-2"`, `"analyzer":2` |
+| http://localhost:8000/health | `"status":"ok"` and `"extractor":"layout-2"`, `"analyzer":3`, `"scoring":2`, `"tailoring":1` |
 | http://localhost:5000/api/health | `"database":"connected"` |
 | http://localhost:5173/api/health | Same as above (website can reach backend) |
 
@@ -129,6 +142,13 @@ set GITHUB_LLM_MODEL=qwen2.5:7b
 A token raises the GitHub request limit and lets the analyzer read up to 40 files instead of 15.
 `GITHUB_LLM_MODEL` adds a local AI review (needs Ollama). If unset, `RESUME_LLM_MODEL` is used.
 
+## 7b. Security checks
+The GitHub Evaluator sends the names and versions of a repository's dependencies to https://api.osv.dev to look up known vulnerabilities. Repository code is never executed. To turn the lookup off, before starting the AI service:
+```bat
+set OSV_DISABLED=1
+```
+These are automated static checks, not a full security audit. This lookup has not been tested against the live service.
+
 ## 8. Configuration
 
 | Setting | Where | Purpose |
@@ -141,7 +161,7 @@ A token raises the GitHub request limit and lets the analyzer read up to 40 file
 | `GITHUB_TOKEN` | AI service window (`set GITHUB_TOKEN=...`) | Optional; raises GitHub rate limits |
 | `TESSERACT_CMD`, `RESUME_LLM_MODEL`, `OLLAMA_URL`, `RESUME_LLM_TIMEOUT` | AI service window (`set ...`) | Sections 6 and 7 |
 
-The AI service does not read `.env` files. `set` lasts only for that window.
+Run by hand, the AI service does not read `.env` files (`start.bat` loads `ai-service\.env`). `set` lasts only for that window.
 
 ## 9. Troubleshooting
 
@@ -158,8 +178,8 @@ The AI service does not read `.env` files. `set` lasts only for that window.
 
 ## 10. Current status
 
-**Working pages:** home, signup, login, logout, dashboard, profile, resume auto-fill, Career Role Discovery, Skill Gap Analyzer, GitHub Evaluator, account settings, Coming Soon pages (by address: `/roadmap`, `/planner`, `/compatibility`).
+**Working pages:** home, signup, login, logout, dashboard, profile view and editor (photo, resume drive), resume auto-fill, Career Role Discovery, Skill Gap Analyzer, GitHub Evaluator (with security checks), Resume Builder, account settings, Coming Soon pages (by address: `/roadmap`, `/planner`, `/compatibility`).
 
-**Backend and AI ready, pages not built yet:** Resume Builder.
+**Coming Soon:** detailed fix recommendations for security findings.
 
-**Not built yet:** Google login, forgot/reset password, profile picture, account menu, Swagger documentation, single start command.
+**Not built yet:** Swagger documentation.

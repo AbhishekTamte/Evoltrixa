@@ -59,10 +59,10 @@ function Discovery({ saved }: { saved: Saved }) {
       <AllRoles selected={roles} onToggle={toggle} />
       {recommend.isPending ? <div role="status" aria-label="Finding roles" className="grid gap-4 lg:grid-cols-2">{[1, 2, 3, 4].map((n) => <Skeleton key={n} className="h-80" />)}</div>
         : !result ? <Empty text="No recommendations yet. Add skills or interests to your profile, then select Get recommendations." />
-        : !result.recommendations.length ? <div className="card"><p className="mb-3 text-sm">{result.message ?? "No matching roles yet. Add more skills or interests."}</p><Link className="btn-primary" to="/profile">Update profile</Link></div>
+        : !result.recommendations.length ? <div className="card"><p className="mb-3 text-sm">{result.message ?? "No matching roles yet. Add more skills or interests."}</p><Link className="btn-primary" to="/profile/edit">Update profile</Link></div>
         : <>
           <p className="text-xs text-slate-500">Scores are a project rubric, not a prediction. Text similarity method: {result.similarity_method}.</p>
-          <div className="grid items-start gap-4 lg:grid-cols-2">{result.recommendations.map((item) => <RoleCard key={item.role} item={item} rank={roles.indexOf(item.role) + 1} onToggle={() => toggle(item.role)} />)}</div>
+          <div className="grid gap-4 lg:grid-cols-2">{result.recommendations.map((item) => <RoleCard key={item.role} item={item} rank={roles.indexOf(item.role) + 1} onToggle={() => toggle(item.role)} />)}</div>
         </>}
     </div>
   );

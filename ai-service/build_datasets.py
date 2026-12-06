@@ -35,7 +35,7 @@ Docker|DevOps|technical|dockerfile;docker compose|Kubernetes
 Kubernetes|DevOps|technical|k8s|Docker
 CI/CD|DevOps|technical|continuous integration;github actions;jenkins|Git
 Terraform|DevOps|technical|infrastructure as code|AWS
-AWS|Cloud|technical|amazon web services|Azure
+AWS|Cloud|technical|amazon web services;ec2;s3;rds;boto3;api gateway;amazon sns|Azure
 Azure|Cloud|technical|microsoft azure|AWS
 Google Cloud|Cloud|technical|gcp;google cloud platform|AWS
 Computer Networking|Systems|technical|networking;tcp/ip|Network Security
@@ -52,12 +52,12 @@ Data Visualization|Analytics|technical|matplotlib;seaborn;plotly|Power BI
 Pandas|Data Library|technical||NumPy;Python
 NumPy|Data Library|technical||Pandas
 Data Cleaning|Analytics|technical|data wrangling;data preprocessing|Pandas
-Machine Learning|AI|technical||Scikit-learn;Statistics
+Machine Learning|AI|technical|regression;classification;model evaluation;smote;supervised learning;predictive modeling|Scikit-learn;Statistics
 Scikit-learn|AI|technical|sklearn;scikit learn|Machine Learning
 Deep Learning|AI|technical|neural networks|TensorFlow;PyTorch
 TensorFlow|AI|technical|keras|PyTorch;Deep Learning
 PyTorch|AI|technical|torch|TensorFlow;Deep Learning
-Natural Language Processing|AI|technical|nlp;spacy|Large Language Models
+Natural Language Processing|AI|technical|nlp;spacy;tf-idf;nltk|Large Language Models
 Computer Vision|AI|technical|opencv|Deep Learning
 Large Language Models|AI|technical|llm;llms;generative ai;langchain|Natural Language Processing
 MLOps|AI|technical|mlflow;model deployment|CI/CD
@@ -123,6 +123,9 @@ Agile|Business|technical|scrum;agile methodology;jira|Project Management
 Project Management|Business|non-technical|project planning|Leadership
 Product Management|Business|non-technical|product strategy;product roadmap|Project Management
 Technical Writing|Writing|non-technical|api documentation|Communication
+Streamlit|Web Framework|technical||Python
+Jupyter Notebook|Tooling|technical|jupyter;google colab|Python
+VS Code|Tooling|technical|visual studio code;vscode|Git
 SEO|Marketing|technical|search engine optimization|Digital Marketing
 Digital Marketing|Marketing|technical|google analytics;social media marketing|SEO
 """

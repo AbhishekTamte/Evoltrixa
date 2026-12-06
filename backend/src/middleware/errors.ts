@@ -18,7 +18,7 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
   if (error instanceof mongoose.Error.MongooseServerSelectionError || error?.name === "MongoNetworkError")
     return send(503, "database_unavailable", "The database is unavailable. Try again shortly.");
   if (error?.name === "MulterError")
-    return error.code === "LIMIT_FILE_SIZE" ? send(413, "too_large", "The file is larger than 5 MB.") : send(422, "invalid_upload", "Upload one file in the 'resume' field.");
+    return error.code === "LIMIT_FILE_SIZE" ? send(413, "too_large", "The file is too large (resumes up to 5 MB, photos up to 2 MB).") : send(422, "invalid_upload", "Upload exactly one file.");
   // Log without request bodies, which may contain passwords.
   console.error(JSON.stringify({ level: "error", method: req.method, path: req.path, message: error?.message }));
   return send(500, "internal_error", "Something went wrong.");

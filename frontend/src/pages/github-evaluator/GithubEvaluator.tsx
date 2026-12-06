@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { api, errorMessage } from "../../services/api";
 import { Card, Empty, Skeleton } from "../../components/common";
 import { Report, type RepoReport } from "./Report";
+import { RateLimit } from "./RateLimit";
 
 interface Summary { _id: string; repository: string; overallScore: number; createdAt: string }
 interface Evaluation { _id: string; report: RepoReport }
@@ -19,6 +20,7 @@ export function GithubEvaluator() {
   const current = selected ?? history.data?.items[0]?._id ?? null;
   const detail = useQuery({ queryKey: ["github-report", current], enabled: Boolean(current), queryFn: async () => (await api.get<{ evaluation: Evaluation }>(`/github/${current}`)).data.evaluation });
   const evaluate = useMutation({ mutationFn: async (target: string) => (await api.post<{ evaluation: Evaluation }>("/github/evaluate", { url: target })).data.evaluation,
+    onSettled: () => client.invalidateQueries({ queryKey: ["github-limit"] }),
     onSuccess: async (e) => { client.setQueryData(["github-report", e._id], e); setSelected(e._id); setPage(1); await Promise.all([client.invalidateQueries({ queryKey: ["github"] }), client.invalidateQueries({ queryKey: ["overview"] })]); } });
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -34,6 +36,7 @@ export function GithubEvaluator() {
         <input className="input" type="url" aria-label="Repository URL" placeholder="https://github.com/owner/repository" value={url} onChange={(e) => setUrl(e.target.value)} />
         <button className="btn-primary shrink-0" disabled={evaluate.isPending}><Search size={16} />{evaluate.isPending ? "Analyzing" : "Evaluate"}</button>
       </form>
+      <RateLimit />
       {problem && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{problem}</p>}
       {evaluate.isPending || (current && detail.isPending) ? <div role="status" aria-label="Analyzing repository" className="space-y-3"><Skeleton className="h-40" /><Skeleton className="h-64" /><Skeleton className="h-40" /></div>
         : detail.isError ? <p role="alert" className="card text-sm text-red-600">{errorMessage(detail.error)}</p>

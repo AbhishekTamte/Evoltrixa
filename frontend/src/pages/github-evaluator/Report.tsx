@@ -1,4 +1,6 @@
-export interface Finding { file: string; line: number; severity: "high" | "medium" | "low"; message: string }
+import { FixGuidance, Security } from "./Security";
+
+export interface Finding { file: string; line: number; severity: "high" | "medium" | "low"; message: string; kind?: string; category?: string; cwe?: string }
 export interface RepoReport {
   repository: string; overall_score: number; description?: string; pushed_at?: string;
   dimensions: Record<string, { score: number | null; weight: number }>;
@@ -10,8 +12,13 @@ export interface RepoReport {
   ai_review?: { model: string; summary: string; discarded: number; points: { file: string; quote: string; comment: string; kind: string }[] } | null;
   inspected: { readme: boolean; file_tree_entries: number; manifests: string[]; source_files: string[]; source_files_total: number };
   coverage_note: string; notes: string[];
+  security?: { categories: Record<string, number>; areas_checked: string[]; limit: string };
+  dependencies?: { status: string; message: string; vulnerable: { name: string; version: string; ecosystem: string; manifest: string; advisories: string[] }[] };
+  activity?: { commits_sampled: number; more_exist: boolean; active_days: number; authors: number; first: string; last: string };
+  duplicates?: { first: string; second: string }[];
 }
 const NAMES: Record<string, [string, string]> = {
+  security: ["Security", "Pattern findings and known dependency advisories."],
   documentation: ["Documentation quality", "README content, setup and usage notes, licence."],
   organization: ["Code organization", "Source grouped into folders and ignore rules."],
   technology: ["Technology usage", "Number of technologies detected, up to four. It measures breadth, not skill."],
@@ -59,7 +66,12 @@ export function Report({ report: r }: { report: RepoReport }) {
         {total > 0 && <ul className="space-y-2">{Object.entries(r.languages).map(([name, bytes]) => <li key={name} className="grid grid-cols-[8rem_1fr_3.5rem] items-center gap-2 text-xs"><span className="truncate">{name}</span><span className="h-2 rounded-full bg-slate-100"><span className="block h-2 rounded-full bg-brand-500" style={{ width: `${(100 * bytes) / total}%` }} /></span><span className="text-right text-slate-500">{((100 * bytes) / total).toFixed(1)}%</span></li>)}</ul>}
       </section>
       <div className="grid gap-4 lg:grid-cols-3"><Points title="Strengths" items={r.strengths} empty="No strengths detected by the checks." /><Points title="Weaknesses" items={r.weaknesses} empty="No weaknesses detected by the checks." /><Points title="How to improve" items={r.recommendations} empty="No recommendations." /></div>
-      {r.findings && <section className="card"><h3 className="mb-1 font-semibold">Code findings</h3>
+      <FixGuidance />
+      <Security report={r} />
+      {r.activity && r.activity.commits_sampled > 0 && <section className="card"><h3 className="mb-2 font-semibold">Development activity</h3>
+        <p className="text-sm text-slate-700">{r.activity.commits_sampled}{r.activity.more_exist ? " or more" : ""} commits on {r.activity.active_days} different days by {r.activity.authors} author name(s), from {r.activity.first} to {r.activity.last}{r.activity.more_exist ? " (latest 100 commits)" : ""}. Not part of the score.</p></section>}
+      {r.duplicates && r.duplicates.length > 0 && <section className="card"><h3 className="mb-2 font-semibold">Repeated code blocks</h3><ul className="space-y-1 break-all text-xs text-slate-600">{r.duplicates.map((d, i) => <li key={i}>{d.first} repeats at {d.second}</li>)}</ul></section>}
+      {r.findings && <section className="card"><h3 className="mb-1 font-semibold">All code findings</h3>
         <p className="mb-3 text-xs text-slate-500">{m ? `${m.high} high, ${m.medium} medium, ${m.low} low. ` : ""}Automated checks can raise false alarms, so confirm each one.</p>
         {r.findings.length ? <ul className="max-h-96 divide-y divide-slate-100 overflow-y-auto">{r.findings.map((f, i) => <li key={i} className="flex gap-3 py-2 text-sm"><span className={`h-fit shrink-0 rounded-full px-2 text-xs font-semibold capitalize ${SEVERITY[f.severity]}`}>{f.severity}</span><span className="min-w-0"><span className="block">{f.message}</span><span className="block break-all text-xs text-slate-500">{f.file}{f.line ? `, line ${f.line}` : ""}</span></span></li>)}</ul> : <p className="text-sm text-slate-500">No issues found in the inspected files.</p>}
       </section>}

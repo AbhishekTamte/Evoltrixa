@@ -41,7 +41,7 @@ export function buildReview(x: Extraction, current: ProfileDraft): Review {
 
   const have = new Set(current.skills.map((s) => s.name.toLowerCase()));
   const skill = (s: FoundSkill, inferred: boolean): SkillChoice => ({ name: s.name.slice(0, 80), inferred, level: null, confidence: s.confidence,
-    category: s.type === "non-technical" ? "Non-technical" : s.type === "technical" ? "Technical" : "", use: !inferred && s.confidence >= 0.8 });
+    category: "", use: !inferred && s.confidence >= 0.8 });
   const skills = [...x.skills.map((s) => skill(s, false)), ...x.inferred_skills.map((s) => skill(s, true))].filter((s) => !have.has(s.name.toLowerCase()));
 
   const raw: Record<ListKey, Record<string, unknown>[]> = {

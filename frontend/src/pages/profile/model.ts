@@ -1,6 +1,6 @@
 export type Item = Record<string, string | string[]>;
 export interface Skill { name: string; category: string; level: number | null; years: number | null }
-export const TEXT_KEYS = ["phone", "location", "linkedinUrl", "githubUrl", "portfolioUrl", "summary"] as const;
+export const TEXT_KEYS = ["headline", "phone", "location", "linkedinUrl", "githubUrl", "portfolioUrl", "summary"] as const;
 export type TextKey = (typeof TEXT_KEYS)[number];
 export type ListKey = "education" | "experience" | "projects" | "certifications" | "activities";
 
@@ -33,7 +33,7 @@ export function toDraft(data: ProfileResponse): ProfileDraft {
     SECTIONS.find((s) => s.key === key)!.fields.map((x) => [x.key, x.kind === "list" || x.kind === "lines" ? texts(raw[x.key]) : text(raw[x.key])])));
   return {
     fullName: data.fullName,
-    phone: text(p.phone), location: text(p.location), linkedinUrl: text(p.linkedinUrl), githubUrl: text(p.githubUrl), portfolioUrl: text(p.portfolioUrl), summary: text(p.summary),
+    headline: text(p.headline), phone: text(p.phone), location: text(p.location), linkedinUrl: text(p.linkedinUrl), githubUrl: text(p.githubUrl), portfolioUrl: text(p.portfolioUrl), summary: text(p.summary),
     skills: (p.skills ?? []).map((s) => ({ name: s.name, category: text(s.category), level: s.level ?? null, years: s.years ?? null })),
     interests: p.interests ?? [], preferredDomains: p.preferredDomains ?? [],
     education: items("education"), experience: items("experience"), projects: items("projects"), certifications: items("certifications"), activities: items("activities"),
@@ -46,3 +46,8 @@ export function clean(d: ProfileDraft): ProfileDraft {
   return { ...d, skills: d.skills.filter((s) => s.name.trim()), education: d.education.filter(filled), experience: d.experience.filter(filled),
     projects: d.projects.filter(filled), certifications: d.certifications.filter(filled), activities: d.activities.filter(filled) };
 }
+
+/** Must match DOMAINS in the AI service (app/shared/domains.py). */
+export const DOMAINS = ["Programming Languages", "Web Development", "Databases", "AI and Machine Learning", "Data Analytics",
+  "Cloud and DevOps", "Core Computer Science", "Tools and Platforms", "Mobile Development",
+  "Security and Networking", "Embedded and IoT", "Design", "Business and Management", "Soft Skills", "Other"];

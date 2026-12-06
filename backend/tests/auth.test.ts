@@ -8,6 +8,9 @@ import mongoose from "mongoose";
 process.env.MONGODB_URI = "mongodb://127.0.0.1:27017/evoltrixa_test";
 process.env.JWT_SECRET = "test-secret-test-secret-test-secret-123";
 process.env.NODE_ENV = "test";
+process.env.SMTP_HOST = "";
+process.env.GOOGLE_CLIENT_ID = "test-client";
+process.env.GOOGLE_CLIENT_SECRET = "test-secret";
 
 let server: Server;
 let url: string;
@@ -71,4 +74,44 @@ test("a reused refresh token revokes the login", async () => {
 
 test("protected route requires login", async () => {
   assert.equal((await call("/me", undefined, "", "GET")).status, 401);
+});
+
+test("session check never errors for visitors", async () => {
+  const res = await call("/session", undefined, "", "GET");
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { user: null, canRefresh: false });
+});
+
+test("password reset link works once and signs out old sessions", async () => {
+  const { mailer } = await import("../src/services/mail");
+  const sent: string[] = [];
+  mailer.send = async (_to, _subject, text) => { sent.push(text); };
+  const old = cookies(await call("/login", { email: account.email, password: account.password }));
+  assert.equal((await call("/forgot-password", { email: "nobody@example.com" })).status, 200);
+  assert.equal((await call("/forgot-password", { email: account.email })).status, 200);
+  assert.equal(sent.length, 1);
+  assert.ok(!sent[0].includes(account.password));
+  const token = /#token=([\w-]+)/.exec(sent[0])![1];
+  const next = { token, password: "N3wPassword", confirmPassword: "N3wPassword" };
+  assert.equal((await call("/reset-password", next)).status, 204);
+  assert.equal((await call("/reset-password", next)).status, 400);
+  assert.equal((await call("/me", undefined, old, "GET")).status, 401);
+  assert.equal((await call("/login", { email: account.email, password: "N3wPassword" })).status, 200);
+});
+
+test("google sign-in checks state and never takes over a password account", async () => {
+  const { google } = await import("../src/services/google");
+  let email = "g.student@example.com";
+  google.exchange = async () => `x.${Buffer.from(JSON.stringify({ iss: "https://accounts.google.com", aud: "test-client", exp: Date.now() / 1000 + 60, email_verified: true, sub: email, email, name: "G Student" })).toString("base64url")}.y`;
+  const flow = async (tamper = false) => {
+    const start = await fetch(url + "/google", { redirect: "manual" });
+    const state = new URL(start.headers.get("location")!).searchParams.get("state")!;
+    return fetch(`${url}/google/callback?code=abc&state=${tamper ? "wrong" : state}`, { redirect: "manual", headers: { cookie: cookies(start) } });
+  };
+  assert.match((await flow(true)).headers.get("location")!, /google_cancelled/);
+  const ok = await flow();
+  assert.match(ok.headers.get("location")!, /\/dashboard$/);
+  assert.ok(cookies(ok).includes("access="));
+  email = account.email;
+  assert.match((await flow()).headers.get("location")!, /google_link_required/);
 });

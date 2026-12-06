@@ -11,6 +11,15 @@ const schema = z.object({
   AI_SERVICE_KEY: z.string().default(""),
   PORT: z.coerce.number().default(5000),
   FRONTEND_URL: z.string().url().default("http://localhost:5173"),
+  // Optional. Password reset email needs SMTP_HOST, SMTP_USER and SMTP_PASS.
+  SMTP_HOST: z.string().default(""),
+  SMTP_PORT: z.string().default(""),
+  SMTP_USER: z.string().default(""),
+  SMTP_PASS: z.string().default(""),
+  MAIL_FROM: z.string().default(""),
+  // Optional. Google login needs both.
+  GOOGLE_CLIENT_ID: z.string().default(""),
+  GOOGLE_CLIENT_SECRET: z.string().default(""),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
 

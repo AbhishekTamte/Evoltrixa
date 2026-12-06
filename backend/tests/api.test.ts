@@ -14,7 +14,8 @@ const fakeAi = createServer((req, res) => {
   req.resume();
   req.on("end", () => {
     res.setHeader("content-type", "application/json");
-    if (req.url === "/skill-gap/analyze") res.end(JSON.stringify({ roles: [{ role: "Data Analyst", coverage: 60 }], priorities: [] }));
+    if (req.url === "/resume/generate") { res.setHeader("content-type", "application/pdf"); res.end("%PDF-1.4 stand-in"); }
+    else if (req.url === "/skill-gap/analyze") res.end(JSON.stringify({ roles: [{ role: "Data Analyst", coverage: 60 }], priorities: [] }));
     else res.end(JSON.stringify({ status: "ok", recommendations: [] }));
   });
 });
@@ -80,6 +81,44 @@ test("roles, skill gap, dashboard and user isolation", async () => {
   const other = await signup("d@example.com");
   const latest = (await (await call("/skill-gap/latest", "GET", undefined, other)).json()) as { analysis: unknown };
   assert.equal(latest.analysis, null);
+});
+
+test("resume draft reflects the saved profile", async () => {
+  const jar = await signup("e@example.com");
+  await call("/profile", "PATCH", { summary: "Hello" }, jar);
+  const data = (await (await call("/resume/draft", "GET", undefined, jar)).json()) as { draft: { summary: string } };
+  assert.equal(data.draft.summary, "Hello");
+});
+
+test("profile photo and resume drive belong to their owner", async () => {
+  const jar = await signup("f@example.com");
+  assert.equal((await call("/profile/picture", "GET", undefined, jar)).status, 204);
+  const upload = (bytes: Uint8Array<ArrayBuffer>) => { const form = new FormData(); form.append("picture", new Blob([bytes]), "me.png");
+    return fetch(url + "/profile/picture", { method: "POST", headers: { cookie: jar }, body: form }); };
+  assert.equal((await upload(new TextEncoder().encode("not an image"))).status, 422);
+  assert.equal((await upload(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]))).status, 201);
+  assert.equal((await call("/profile/picture", "GET", undefined, jar)).headers.get("content-type"), "image/png");
+  assert.equal((await call("/profile/picture", "DELETE", undefined, jar)).status, 204);
+
+  assert.equal((await call("/resume/generate", "POST", {}, jar)).status, 200);
+  const list = (await (await call("/profile/resumes", "GET", undefined, jar)).json()) as { resumes: { _id: string; kind: string }[] };
+  assert.equal(list.resumes[0].kind, "generated");
+  const file = `/profile/resumes/${list.resumes[0]._id}/file`;
+  assert.equal((await call(file, "GET", undefined, jar)).status, 200);
+  assert.equal((await call(file, "GET", undefined, await signup("g@example.com"))).status, 404);
+  assert.equal((await call(`/profile/resumes/${list.resumes[0]._id}`, "DELETE", undefined, jar)).status, 204);
+});
+
+test("tasks can be completed, edited and deleted only by their owner", async () => {
+  const jar = await signup("t@example.com");
+  const made = (await (await call("/dashboard/tasks", "POST", { title: "Revise SQL", body: "joins", dueAt: new Date(Date.now() + 3600_000).toISOString() }, jar)).json()) as { item: { _id: string } };
+  const path = `/dashboard/tasks/${made.item._id}`;
+  assert.equal((await call(path, "PATCH", { done: true }, await signup("u@example.com"))).status, 404);
+  assert.equal((await call(path, "PATCH", { done: true }, jar)).status, 200);
+  const count = async (since: Date) => ((await (await call(`/dashboard/tasks?since=${since.toISOString()}`, "GET", undefined, jar)).json()) as { items: unknown[] }).items.length;
+  assert.equal(await count(new Date(Date.now() - 3600_000)), 1);
+  assert.equal(await count(new Date(Date.now() + 3600_000)), 0); // finished before the new day
+  assert.equal((await call(path, "DELETE", undefined, jar)).status, 204);
 });
 
 test("private routes need a login", async () => {

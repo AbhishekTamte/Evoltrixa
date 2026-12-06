@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 
 export const Logo = () => (
   <Link to="/" className="flex items-center gap-2 text-lg font-bold">
-    <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white"><Sparkles size={18} /></span>Evoltrixa
+    <span className="brand-gradient grid h-9 w-9 place-items-center rounded-xl text-white shadow-lg shadow-brand-500/30"><Sparkles size={18} /></span>Evoltrixa
   </Link>
 );
 export const Skeleton = ({ className = "" }: { className?: string }) => <div aria-hidden className={`skeleton ${className}`} />;

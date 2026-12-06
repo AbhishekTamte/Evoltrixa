@@ -14,7 +14,7 @@ const items: NavItem[] = [
   { label: "Career Role Discovery", icon: Compass, to: "/careers" },
   { label: "Skill Gap Analyzer", icon: Target, to: "/skill-gap" },
   { label: "GitHub & Project Evaluator", icon: Github, to: "/github" },
-  { label: "Resume Builder", icon: FileText, tag: "Next update" },
+  { label: "Resume Builder", icon: FileText, to: "/resume" },
   { label: "Adaptive Career Roadmap", icon: Map, tag: "Coming Soon" },
   { label: "Study Planner", icon: CalendarDays, tag: "Coming Soon" },
   { label: "Job Compatibility Analyzer", icon: FileCheck2, tag: "Coming Soon" },
@@ -35,7 +35,7 @@ export function AppLayout() {
   const shared = { items, userName: user?.fullName ?? "", email: user?.email ?? "", onLogout: () => { signOut().catch((e) => setProblem(errorMessage(e))); } };
   return (
     <div className={`min-h-screen transition-[padding] duration-200 ${collapsed ? "lg:pl-[4.5rem]" : "lg:pl-64"}`}>
-      <aside className={`fixed inset-y-0 left-0 z-30 hidden border-r border-slate-200 bg-white transition-[width] duration-200 lg:block ${collapsed ? "w-[4.5rem]" : "w-64"}`}>
+      <aside className={`fixed inset-y-0 left-0 z-30 hidden border-r border-brand-100 bg-gradient-to-b from-white via-white to-indigo-50 transition-[width] duration-200 lg:block ${collapsed ? "w-[4.5rem]" : "w-64"}`}>
         <Sidebar {...shared} collapsed={collapsed} onToggle={toggle} />
       </aside>
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-slate-200 bg-white/90 px-3 backdrop-blur lg:hidden">
