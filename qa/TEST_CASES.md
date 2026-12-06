@@ -19,7 +19,7 @@ Generated from qa/audit.py (`python qa/audit.py --list`).
 | SUITE-02 | high | Backend type check and build | npm run build exits 0 |
 | SUITE-03 | high | Backend tests | npm test exits 0 |
 | SUITE-04 | high | Frontend type check and build | npm run build exits 0 |
-| SUITE-05 | medium | Frontend has automated tests | at least one *.test.ts(x) file |
+| SUITE-05 | medium | Frontend automated tests | test files exist and npm test exits 0 |
 | SUITE-06 | high | Backend dependencies have no high advisories | npm audit: 0 high, 0 critical |
 | SUITE-07 | high | Frontend dependencies have no high advisories | npm audit: 0 high, 0 critical |
 
@@ -48,7 +48,7 @@ Generated from qa/audit.py (`python qa/audit.py --list`).
 | AI-03 | high | Fuzzing never produces a server error | 300 malformed requests return < 500 and the service survives |
 | AI-04 | high | Hostile documents are rejected quickly | zip bomb, fake PDF, oversize and empty files give 4xx within 20s |
 | AI-05 | high | Only real github.com repository URLs are fetched (SSRF) | lookalike, internal, file and credential URLs give 422 |
-| AI-06 | medium | AI service requires a shared key | AI_SERVICE_KEY is set for both services |
+| AI-06 | medium | AI service requires a shared key | matching 64-hex keys; missing/wrong key denied; correct key accepted |
 | AI-07 | medium | Large but valid profile stays responsive | a 200 KB profile renders in under 15s |
 
 ## Backend API
@@ -76,10 +76,10 @@ Generated from qa/audit.py (`python qa/audit.py --list`).
 |---|---|---|---|
 | SEC-01 | critical | No secrets in source files | no private keys, tokens or passwords committed |
 | SEC-02 | high | Browser code is safe | no localStorage tokens, dangerouslySetInnerHTML, eval, or direct calls to the AI service |
-| SEC-03 | medium | Email ownership is verified at signup | new password accounts confirm their address |
-| SEC-04 | medium | Users can delete their account and data | an account deletion route exists |
-| SEC-05 | medium | Files are protected at rest and scanned | uploads are encrypted or malware scanned |
-| SEC-06 | medium | Rate limits survive restarts and multiple servers | limiter uses a shared store |
+| SEC-03 | high | Email ownership is verified at signup | unverified login denied; token works once |
+| SEC-04 | high | Users can delete their account and data | authenticated deletion revokes session and removes account |
+| SEC-05 | high | Files are protected at rest and scanned | encrypted upload round trip; scanner rejects standard test signature |
+| SEC-06 | high | Rate limits survive restarts and multiple servers | account lockout persists after restart; shared store tests pass in backend suite |
 | SEC-07 | medium | Production configuration | proxy trust and HTTPS cookies are configured for deployment |
 
 ## Frontend

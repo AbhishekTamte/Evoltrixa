@@ -6,7 +6,7 @@ import { Card, Empty, Skeleton } from "../../components/common";
 import { statusOf, toInput, type Status, type Task } from "./taskStatus";
 import type { useTasks } from "./useTasks";
 
-const BADGE: Record<Status, [string, string]> = { overdue: ["Not done", "bg-red-100 text-red-800"], critical: ["Critical", "bg-orange-100 text-orange-800"], pending: ["Pending", "bg-indigo-50 text-indigo-700"], done: ["Done", "bg-emerald-100 text-emerald-800"] };
+const BADGE: Record<Status, [string, string]> = { overdue: ["Not done", "bg-red-100 text-red-800"], critical: ["Critical", "bg-amber-50 text-amber-800"], pending: ["Pending", "bg-brand-50 text-brand-700"], done: ["Done", "bg-emerald-100 text-emerald-800"] };
 const EMPTY = { title: "", body: "", due: "" };
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 

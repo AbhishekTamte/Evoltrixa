@@ -25,8 +25,6 @@ export function Dashboard() {
   return (
     <div className="space-y-4">
       <div className="banner">
-        <div className="blob -right-8 -top-20 h-60 w-60 bg-white/25" />
-        <div className="blob -bottom-24 right-1/3 h-52 w-52 bg-teal-200/30" style={{ animationDelay: "-4s" }} />
         <p className="relative text-xs font-bold uppercase tracking-widest text-white/80">Evoltrixa · Placement readiness platform</p>
         <h1 className="relative mt-2 text-2xl font-bold sm:text-3xl">{greeting(tasks.now.getHours())}, {d.user.fullName.split(" ")[0]}</h1>
         <p className="relative text-sm text-white/80">{d.careerRoles[0] ? `Your top target: ${d.careerRoles[0]}.` : "Pick a target role to personalize your preparation."}</p>
@@ -37,14 +35,14 @@ export function Dashboard() {
         <div className="mt-3 flex flex-wrap gap-2"><Link to="/profile/edit" className="btn-secondary">Edit profile</Link><Link to="/profile/import" className="btn-primary">Fetch from resume</Link></div>
       </Card>}
       {steps.length > 0 && <Card title="Your next steps"><ul className="grid gap-2 sm:grid-cols-2">{steps.map((s) => (
-        <li key={s.text} className="flex flex-col gap-2 rounded-xl border border-brand-100 bg-gradient-to-br from-white to-indigo-50 p-3 text-sm"><span>{s.text}</span>
+        <li key={s.text} className="flex flex-col gap-2 rounded-xl border border-brand-100 bg-canvas p-3 text-sm"><span>{s.text}</span>
           {s.to.startsWith("#") ? <a className="mt-auto flex items-center gap-1 font-semibold text-brand-600" href={s.to}>{s.action}<ArrowRight size={14} /></a>
             : <Link className="mt-auto flex items-center gap-1 font-semibold text-brand-600" to={s.to}>{s.action}<ArrowRight size={14} /></Link>}</li>))}</ul></Card>}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="Placement readiness">{d.readiness ? (<><p className="gradient-text text-4xl font-extrabold">{d.readiness.percent}%</p><p className="text-sm font-medium">{d.readiness.role}</p>{d.readiness.verdict && <p className="text-sm text-slate-600">{d.readiness.verdict}</p>}
+        <Card title="Placement readiness">{d.readiness ? (<><p className="text-brand-600 text-4xl font-bold">{d.readiness.percent}%</p><p className="text-sm font-medium">{d.readiness.role}</p>{d.readiness.verdict && <p className="text-sm text-slate-600">{d.readiness.verdict}</p>}
           <p className="mt-2 text-xs text-slate-500">Role coverage {d.readiness.basis.roleCoverage}% (weight 60), profile {d.readiness.basis.profileCompletion}% (15), your best project {d.readiness.basis.bestProjectScore} (25). An indicator, not a hiring prediction.</p></>) : <Empty text="Shown after your first skill gap analysis." />}</Card>
         <Card title="Progress on your top role">{d.trend.length > 1 ? (<>
-          <div className="flex h-28 items-end gap-1" role="img" aria-label={`Coverage over your last ${d.trend.length} analyses`}>{d.trend.map((p) => <div key={p.at} title={`${new Date(p.at).toLocaleDateString()}: ${p.coverage}%`} className="brand-gradient min-w-0 flex-1 rounded-t" style={{ height: `${Math.max(4, p.coverage)}%` }} />)}</div>
+          <div className="flex h-28 items-end gap-1" role="img" aria-label={`Coverage over your last ${d.trend.length} analyses`}>{d.trend.map((p) => <div key={p.at} title={`${new Date(p.at).toLocaleDateString()}: ${p.coverage}%`} className="bg-brand-500 min-w-0 flex-1 rounded-t" style={{ height: `${Math.max(4, p.coverage)}%` }} />)}</div>
           <p className="mt-2 text-sm text-slate-600">{change! > 0 ? `Up ${change} points` : change! < 0 ? `Down ${Math.abs(change!)} points` : "No change"} across your last {d.trend.length} analyses.</p></>) : <Empty text="Run the skill gap analysis again after improving your skills to see progress." />}</Card>
         <Card title="Best-fit roles">{d.matches.length ? <ul className="space-y-3">{d.matches.map((m) => <li key={m.role}><div className="mb-1 flex justify-between text-sm"><span>{m.role}</span><b>{m.score}</b></div><Bar value={m.score} /></li>)}</ul> : <><Empty text="No recommendations yet." /><Link className="btn-secondary mt-3" to="/careers">Get recommendations</Link></>}</Card>
         <div id="tasks" className="min-w-0 scroll-mt-20 md:col-span-2 [&>section]:h-full"><Tasks state={tasks} /></div>

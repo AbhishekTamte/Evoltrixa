@@ -21,6 +21,33 @@ RULES = [
     ((".js", ".ts"), r"\bexec(Sync)?\(\s*(`[^`]*\$\{|[^)]*\+)", "high", "Injection", "CWE-78", "Command built from variables"),
     ((".php",), r"\$_(GET|POST|REQUEST)\b.*\b(mysqli?_query|eval|system|exec)\b|\b(mysqli?_query|eval|system|exec)\b.*\$_(GET|POST|REQUEST)", "high", "Injection", "CWE-74", "Request data reaches a dangerous function"),
     ((".java",), r"MessageDigest\.getInstance\(\s*\"(MD5|SHA-?1)\"", "medium", "Weak cryptography", "CWE-327", "MD5 or SHA-1 is unsuitable for security purposes"),
+
+    # Path traversal: request-controlled filesystem paths.
+    (
+        (".js", ".ts", ".jsx", ".tsx"),
+        r"\b(?:fs(?:\.promises)?\.)?(?:readFile(?:Sync)?|writeFile(?:Sync)?|createReadStream|createWriteStream|unlink(?:Sync)?|readdir(?:Sync)?|stat(?:Sync)?)\s*\([^;\n]*?\b(?:req|request)\.(?:query|params|body)\b",
+        "high",
+        "Path traversal",
+        "CWE-22",
+        "Request-controlled filesystem path may allow access outside the intended directory"
+    ),
+    (
+        (".js", ".ts", ".jsx", ".tsx"),
+        r"\b(?:res|response)\.(?:sendFile|download)\s*\([^;\n]*?\b(?:req|request)\.(?:query|params|body)\b",
+        "high",
+        "Path traversal",
+        "CWE-22",
+        "Request-controlled file download path requires directory containment validation"
+    ),
+    (
+        (".py",),
+        r"\b(?:open|os\.remove|os\.unlink|os\.listdir|send_file|FileResponse)\s*\([^;\n]*?\brequest\.(?:args|form|values|query_params|path_params|GET|POST)\b",
+        "high",
+        "Path traversal",
+        "CWE-22",
+        "Untrusted request data is used in a filesystem path"
+    ),
+
 ]
 SENSITIVE = re.compile(r"(?i)(^|/)(\.env(\.(local|prod|production|development))?|id_rsa|id_ed25519|credentials\.json|serviceaccount[^/]*\.json|[^/]+\.(pem|p12|pfx|keystore|jks))$")
 

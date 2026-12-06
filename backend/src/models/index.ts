@@ -1,3 +1,4 @@
+
 import { Schema, model } from "mongoose";
 
 const opts = { timestamps: true };
@@ -9,6 +10,7 @@ export const User = model("User", new Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   passwordHash: { type: String, select: false },
   googleId: { type: String, unique: true, sparse: true },
+  emailVerified: { type: Boolean, default: true },
   termsAcceptedAt: Date,
 }, opts));
 
@@ -19,6 +21,7 @@ const sessionSchema = new Schema({
   expiresAt: { type: Date, required: true },
   revokedAt: { type: Date, default: null },
 }, opts);
+
 sessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 export const Session = model("Session", sessionSchema);
 
@@ -28,8 +31,31 @@ const resetSchema = new Schema({
   expiresAt: { type: Date, required: true },
   usedAt: { type: Date, default: null },
 }, opts);
+
 resetSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
-export const PasswordResetToken = model("PasswordResetToken", resetSchema, "passwordResetTokens");
+export const PasswordResetToken = model(
+  "PasswordResetToken",
+  resetSchema,
+  "passwordResetTokens"
+);
+
+const emailVerificationSchema = new Schema({
+  userId: owner,
+  tokenHash: { type: String, required: true, unique: true },
+  expiresAt: { type: Date, required: true },
+  usedAt: { type: Date, default: null },
+}, opts);
+
+emailVerificationSchema.index(
+  { expiresAt: 1 },
+  { expireAfterSeconds: 0 }
+);
+
+export const EmailVerificationToken = model(
+  "EmailVerificationToken",
+  emailVerificationSchema,
+  "emailVerificationTokens"
+);
 
 export const Profile = model("Profile", new Schema({
   userId: { ...owner, unique: true },
@@ -45,51 +71,177 @@ export const Profile = model("Profile", new Schema({
 }, opts));
 
 export const Resume = model("Resume", new Schema({
-  userId: owner, originalName: text(255), storedFile: { type: String, required: true },
-  kind: { type: String, enum: ["uploaded", "generated"], default: "uploaded" }, size: Number,
-  extraction: Schema.Types.Mixed, approvedAt: Date,
+  userId: owner,
+  originalName: text(255),
+  storedFile: { type: String, required: true },
+  kind: { type: String, enum: ["uploaded", "generated"], default: "uploaded" },
+  size: Number,
+  extraction: Schema.Types.Mixed,
+  approvedAt: Date,
 }, opts));
 
 export const SkillTaxonomy = model("SkillTaxonomy", new Schema({
-  name: { type: String, required: true, unique: true }, category: String, type: String,
-  synonyms: [String], related: [String], description: String,
+  name: { type: String, required: true, unique: true },
+  category: String,
+  type: String,
+  synonyms: [String],
+  related: [String],
+  description: String,
 }, opts), "skillTaxonomy");
 
 export const CareerRole = model("CareerRole", new Schema({
-  name: { type: String, required: true, unique: true }, description: String,
-  education: [String], projectTypes: [String], relatedRoles: [String], relatedCategories: [String],
+  name: { type: String, required: true, unique: true },
+  description: String,
+  education: [String],
+  projectTypes: [String],
+  relatedRoles: [String],
+  relatedCategories: [String],
 }, opts), "careerRoles");
 
 const roleSkillSchema = new Schema({
-  role: { type: String, required: true }, skill: { type: String, required: true },
-  kind: { type: String, enum: ["required", "preferred"] }, importance: Number, level: Number,
+  role: { type: String, required: true },
+  skill: { type: String, required: true },
+  kind: { type: String, enum: ["required", "preferred"] },
+  importance: Number,
+  level: Number,
 }, opts);
+
 roleSkillSchema.index({ role: 1, skill: 1 }, { unique: true });
-export const CareerRoleSkill = model("CareerRoleSkill", roleSkillSchema, "careerRoleSkills");
+export const CareerRoleSkill = model(
+  "CareerRoleSkill",
+  roleSkillSchema,
+  "careerRoleSkills"
+);
 
 export const UserCareerPreference = model("UserCareerPreference", new Schema({
-  userId: { ...owner, unique: true }, roles: [{ name: String, priority: Number }],
+  userId: { ...owner, unique: true },
+  roles: [{ name: String, priority: Number }],
 }, opts), "userCareerPreferences");
 
 export const CareerRecommendation = model("CareerRecommendation", new Schema({
-  userId: { ...owner, unique: true }, result: Schema.Types.Mixed,
+  userId: { ...owner, unique: true },
+  result: Schema.Types.Mixed,
 }, opts), "careerRecommendations");
 
 export const SkillGapAnalysis = model("SkillGapAnalysis", new Schema({
-  userId: owner, roles: [String], result: Schema.Types.Mixed,
+  userId: owner,
+  roles: [String],
+  result: Schema.Types.Mixed,
 }, opts), "skillGapAnalyses");
 
 export const GithubEvaluation = model("GithubEvaluation", new Schema({
-  userId: owner, repository: String, overallScore: Number, report: Schema.Types.Mixed,
+  userId: owner,
+  repository: String,
+  overallScore: Number,
+  report: Schema.Types.Mixed,
 }, opts), "githubEvaluations");
 
 export const Notification = model("Notification", new Schema({
-  userId: owner, title: text(), body: text(1000), dueAt: Date, readAt: Date,
+  userId: owner,
+  title: text(),
+  body: text(1000),
+  dueAt: Date,
+  readAt: Date,
 }, opts));
 
 export const ActivityLog = model("ActivityLog", new Schema({
-  userId: owner, action: { type: String, required: true }, detail: text(500),
+  userId: owner,
+  action: { type: String, required: true },
+  detail: text(500),
 }, opts), "activityLogs");
 
-export const allModels = [User, Session, PasswordResetToken, Profile, Resume, SkillTaxonomy, CareerRole,
-  CareerRoleSkill, UserCareerPreference, SkillGapAnalysis, GithubEvaluation, Notification, ActivityLog, CareerRecommendation];
+
+// Persistent request rate limiting.
+const rateLimitSchema = new Schema({
+  key: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+
+  totalHits: {
+    type: Number,
+    required: true,
+    default: 0,
+    min: 0,
+  },
+
+  resetAt: {
+    type: Date,
+    required: true,
+  },
+}, opts);
+
+rateLimitSchema.index(
+  { resetAt: 1 },
+  { expireAfterSeconds: 0 }
+);
+
+export const RateLimitCounter = model(
+  "RateLimitCounter",
+  rateLimitSchema,
+  "rateLimitCounters"
+);
+
+// Account-level brute-force protection.
+const loginAttemptSchema = new Schema({
+  accountKey: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+
+  failedAttempts: {
+    type: Number,
+    required: true,
+    default: 0,
+    min: 0,
+  },
+
+  firstFailedAt: {
+    type: Date,
+    required: true,
+  },
+
+  lockedUntil: {
+    type: Date,
+    default: null,
+  },
+
+  expiresAt: {
+    type: Date,
+    required: true,
+  },
+}, opts);
+
+loginAttemptSchema.index(
+  { expiresAt: 1 },
+  { expireAfterSeconds: 0 }
+);
+
+export const LoginAttempt = model(
+  "LoginAttempt",
+  loginAttemptSchema,
+  "loginAttempts"
+);
+
+
+export const allModels = [
+  User,
+  Session,
+  PasswordResetToken,
+  EmailVerificationToken,
+  Profile,
+  Resume,
+  SkillTaxonomy,
+  CareerRole,
+  CareerRoleSkill,
+  UserCareerPreference,
+  SkillGapAnalysis,
+  GithubEvaluation,
+  Notification,
+  ActivityLog,
+  CareerRecommendation,
+  RateLimitCounter,
+  LoginAttempt,
+];

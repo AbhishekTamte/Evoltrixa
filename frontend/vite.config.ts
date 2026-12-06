@@ -1,8 +1,26 @@
-import { defineConfig } from "vite";
+
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-// The API is proxied so the browser sees one origin and the HttpOnly cookies work.
 export default defineConfig({
   plugins: [react()],
-  server: { port: 5173, strictPort: true, proxy: { "/api": "http://127.0.0.1:5000" } },
+
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: {
+      "/api": "http://127.0.0.1:5000",
+    },
+  },
+
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./src/tests/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
+    clearMocks: true,
+    restoreMocks: true,
+    mockReset: true,
+    testTimeout: 10000,
+  },
 });

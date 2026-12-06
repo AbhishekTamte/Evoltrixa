@@ -7,6 +7,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate
 from app.shared.domains import group
 from app.modules.resume_generator.tailor import LIMITS, fit
+from app.shared.pdfium_lock import PDFIUM_LOCK
 
 # All layouts are single column so applicant tracking systems read them in order.
 TEMPLATES = {"classic": ("Times-Roman", "Times-Bold", "#000000", 10.5, 54),
@@ -19,11 +20,12 @@ def points(text: str) -> list[str]:
     return [p.strip(" \u2022-") for p in re.split(r"\n+|(?<=[.!?])\s+(?=[A-Z])", text) if p.strip(" \u2022-")]
 
 def page_count(pdf: bytes) -> int:
-    doc = pypdfium2.PdfDocument(pdf)
-    try:
-        return len(doc)
-    finally:
-        doc.close()
+    with PDFIUM_LOCK:
+        doc = pypdfium2.PdfDocument(pdf)
+        try:
+            return len(doc)
+        finally:
+            doc.close()
 
 def build(profile, template: str = "classic", include: list[str] | None = None, auto_fit: bool = True, target_role: str = ""):
     """Returns (pdf, notes). With auto_fit the content is selected to suit the layout; compact is tightened toward one page."""
@@ -70,14 +72,22 @@ def generate(profile, template: str = "classic", include: list[str] | None = Non
     return out.getvalue()
 
 def preview(pdf: bytes) -> list[str]:
-    """Each page as a PNG data URL, so any browser (including phones) can scroll and zoom it."""
-    doc = pypdfium2.PdfDocument(pdf)
-    try:
-        pages = []
-        for i in range(min(len(doc), 6)):
-            out = io.BytesIO()
-            doc[i].render(scale=2.2).to_pil().convert("RGB").save(out, "PNG", optimize=True)
-            pages.append("data:image/png;base64," + base64.b64encode(out.getvalue()).decode())
-        return pages
-    finally:
-        doc.close()
+    """Each page as a PNG data URL, so any browser (including phones) can scroll and zoom."""
+    with PDFIUM_LOCK:
+        doc = pypdfium2.PdfDocument(pdf)
+        try:
+            pages = []
+
+            for i in range(min(len(doc), 6)):
+                out = io.BytesIO()
+                doc[i].render(scale=2.2).to_pil().convert("RGB").save(
+                    out, "PNG", optimize=True
+                )
+                pages.append(
+                    "data:image/png;base64,"
+                    + base64.b64encode(out.getvalue()).decode()
+                )
+
+            return pages
+        finally:
+            doc.close()

@@ -4,7 +4,7 @@ How to install, run, test and troubleshoot Evoltrixa on Windows (Command Prompt)
 
 Get the project first by cloning the repository or downloading it as a zip and extracting it. You can place it in any folder.
 
-Last updated: December 2026
+Last updated: 6 December 2026
 
 ## 1. Requirements
 
@@ -34,10 +34,10 @@ If Node.js is missing, `start.bat` stops with a message. Install it from https:/
 Put your own values in the env files before using the optional features. Never share or commit real `.env` files.
 
 - `backend\.env`: database address, secret and optional account settings. If it is missing, run `npm run env:init` inside `backend` (it creates the file with a random secret and never overwrites an existing one). You can also copy `.env.example` and rename it.
-- `frontend\.env`: backend address and the public Google client ID.
+- `frontend\.env`: public settings only if used by the checked-out code; the Axios client uses relative `/api`.
 - `ai-service\.env`: optional AI service settings, one `NAME=value` per line. `start.bat` loads this file.
 
-The app runs without the optional values. Google login, password reset emails and a higher GitHub rate limit need them. GitHub token, password reset email and Google login are explained step by step in `ACCOUNT_SETUP.md`. See ENVIRONMENT_VARIABLES.md for the full list.
+Development can run without optional external credentials; verification and password reset use console links if SMTP is absent. Production registration needs real mail delivery. Google login and higher GitHub limits need optional credentials. Configure encryption and matching AI service keys before startup. GitHub token, password reset email and Google login are explained step by step in `ACCOUNT_SETUP.md`. See ENVIRONMENT_VARIABLES.md for the full list.
 
 ## 4. Running manually (for troubleshooting)
 
@@ -134,12 +134,15 @@ Frontend
 ```bat
 cd frontend
 npm run build
+npm test
 ```
 
 - Backend tests need MongoDB running. They use separate test databases.
 - Without Tesseract, the scanned-PDF test is skipped.
-- The frontend has no automated tests yet.
-- Record your real test results in `qa/report`.
+- The frontend has 76 passing Vitest tests across 8 files in the recorded run.
+- Record your real test results in `qa/report` (or the output directory configured in `qa/audit.py`).
+
+For a full project audit, from the project root run `ai-service\.venv\Scripts\python.exe qa\audit.py` with the required dependencies and database available. Use `--list` to inspect checks; quick/offline modes may skip checks. Review the generated report and results JSON. The last complete run passed 58/58 checks; see Development Status for scope and timing.
 
 ## 7. Optional: scanned resumes (Tesseract)
 
@@ -201,10 +204,12 @@ These are automated static checks, not a full security audit. The live OSV.dev l
 | `JWT_SECRET` | `backend\.env` | Created by `env:init` |
 | `PORT`, `FRONTEND_URL` | `backend\.env` | Defaults: 5000 and http://localhost:5173 |
 | `AI_SERVICE_URL` | `backend\.env` | Default: http://127.0.0.1:8000 |
-| `AI_SERVICE_KEY` | `backend\.env` and the AI service | Optional. Must match in both |
+| `AI_SERVICE_KEY` | `backend\.env` and the AI service | Configure a matching random 64-hex key in both services |
 | `GITHUB_TOKEN` | `ai-service\.env` or `set` in the AI service window | Optional. Raises GitHub rate limits |
 | `TESSERACT_CMD`, `RESUME_LLM_MODEL`, `OLLAMA_URL`, `RESUME_LLM_TIMEOUT` | `ai-service\.env` or `set` | Sections 7 and 8 |
 | `GITHUB_LLM_MODEL`, `OSV_DISABLED` | `ai-service\.env` or `set` | Sections 9 and 10 |
+
+Configure `FILE_ENCRYPTION_KEY` using `env:init`, and `CLAMAV_ENABLED`, `CLAMAV_REQUIRED`, `CLAMAV_HOST`, `CLAMAV_PORT`, `CLAMAV_TIMEOUT_MS` as described in [Environment Variables](ENVIRONMENT_VARIABLES.md). Production requires malware scanning and HTTPS. Do not replace the key for previously encrypted files.
 
 When the AI service is run by hand, it does not read `.env` files (only `start.bat` loads `ai-service\.env`). A `set` command lasts only for that window.
 
@@ -226,7 +231,7 @@ When the AI service is run by hand, it does not read `.env` files (only `start.b
 
 ## 13. Current status
 
-Working pages: home, signup, login, logout, dashboard, profile view and editor (photo, resume drive), resume auto-fill, Career Role Discovery, Skill Gap Analyzer, GitHub Evaluator (with security checks), Resume Builder, account settings, and the Coming Soon pages (`/roadmap`, `/planner`, `/compatibility`).
+Working pages: home, signup, email verification/resend, login, logout, password recovery, dashboard, profile view and editor (photo, resume drive), resume auto-fill, Career Role Discovery, Skill Gap Analyzer, GitHub Evaluator (with security checks), Resume Builder, account settings, and the Coming Soon pages (`/roadmap`, `/planner`, `/compatibility`).
 
 Coming Soon: detailed fix recommendations for security findings.
 

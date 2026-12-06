@@ -2,9 +2,9 @@
 
 This document explains how the analysis in Evoltrixa works, what data it uses and what its limits are. The AI service lives in ai-service/ and is called only by the Node backend.
 
-Last updated: December 2026
+Last updated: 6 December 2026
 
-Important: the exact numbers (weights, thresholds) belong to the code. Where this document gives them they come from the project status notes. Before final submission, confirm each against the source files named in the section.
+This reference combines the original module documentation, supplied classifier and training data, dashboard source and recorded QA metrics. Exact implementation details not visible in supplied source remain subject to code verification.
 
 ## 1. Approach in one paragraph
 
@@ -24,7 +24,26 @@ This is a hand-curated dataset created for this project. It is not a claim of in
 
 ## 3. Skill grouping
 
-Skills are grouped into domains (module: app/shared/domains.py and taxonomy.py). Listed skills use a curated catalogue. For skill names that are not in the catalogue, a character n-gram logistic regression model (scikit-learn) predicts the likely domain. These groups are used to find the profile's strongest field.
+Skills are grouped into domains (module: app/shared/domains.py and taxonomy.py). Listed skills use a curated catalogue. For skill names that are not in the catalogue, a combined word and character TF-IDF logistic regression model (scikit-learn) predicts the likely domain. These groups are used to find the profile's strongest field.
+
+### Domain classifier evaluation (6 December 2026)
+
+The supplemental dataset at `ai-service/datasets/skill_domains/dataset.json` contains 7,000 training records (500 per domain across 14 domains). Its metadata identifies 2,769 base records and 4,231 generated phrase records. These are curated and augmented examples, not independently collected production observations. Catalogue matching and high-confidence rules precede a combined word TF-IDF (1–2 grams) and character TF-IDF (2–5 grams) logistic-regression classifier. The provided classifier uses a 0.40 confidence threshold; low-confidence and unknown inputs are grouped under `Other`.
+
+| Metric | Recorded result |
+|---|---:|
+| Known catalogue accuracy | 100% |
+| V3 development benchmark | 224 examples, 16 per domain; none excluded |
+| Overall accuracy (includes abstentions) | 135/224 = 60.3% |
+| Predictions other than Other | 158/224 = 70.5% coverage |
+| Correct among answered predictions | 135/158 = 85.4% |
+| Returned Other | 66/224 |
+| Confidently wrong | 23/224 |
+| ML-only subset accuracy | 59.3% (216 examples) |
+| Rule subset accuracy | 87.5% (8 examples) |
+| Unknown rejection | 11/12 = 91.7% |
+
+The V3 benchmark was checked for exact training/catalogue overlap, but it was used during development. The previous recorded overall accuracy on this benchmark was 49.6%. The current results do not establish independent generalization, calibration or hiring accuracy. A new independently prepared holdout and real-world examples are needed before making broader claims.
 
 ## 4. Career Role Discovery
 
@@ -96,11 +115,11 @@ PDF resumes are generated from the saved profile in 3 layouts, including an ATS-
 
 Profile completion: calculated from the filled sections of the profile (personal, skills, education, projects, experience, certifications, activities). The dashboard shows an overall percentage and a percentage per section, and hides the completion card above 90%. Confirm the exact section weights in backend/src/services/profile.ts and write them here.
 
-Placement readiness: calculated in backend/src/services/readiness.ts from role coverage, profile completeness and the best project score, using weights of 60, 15 and 25 as recorded in the status notes. Only the user's own repositories count toward the project part. Confirm which weight belongs to which part and write it here. The dashboard describes it as a project indicator, not a hiring prediction.
+Placement readiness: calculated in backend/src/services/readiness.ts from role coverage, profile completeness and the best project score, using weights of 60, 15 and 25 as recorded in the status notes. Only the user's own repositories count toward the project part. The supplied dashboard states role coverage 60%, profile completion 15%, best project score 25%. The dashboard describes it as a project indicator, not a hiring prediction.
 
 ## 10. Testing
 
-The AI service has 40 passing tests as of the last recorded update (pytest, run inside ai-service). They cover reference data, recommendations, skill gaps, resume extraction and generation, GitHub logic against a fake API, HTTP validation and error handling.
+The AI service has 63 passing tests as of the 6 December 2026 full audit (pytest, run inside ai-service). They cover reference data, recommendations, skill gaps, resume extraction and generation, GitHub logic against a fake API, HTTP validation and error handling.
 
 ## 11. Limits
 
@@ -108,4 +127,4 @@ See docs/06-quality/KNOWN_LIMITATIONS.md. The most important: scores come from a
 
 ## 12. Planned changes
 
-Swap in FastAPI, spaCy, Sentence Transformers and PyMuPDF as proposed in the project spec, and add OpenAPI documentation for the AI service.
+Evaluate potential library upgrades rather than claim they are implemented; add OpenAPI documentation and an independently constructed holdout benchmark.

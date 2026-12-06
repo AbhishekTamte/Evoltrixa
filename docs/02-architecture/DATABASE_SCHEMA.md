@@ -2,9 +2,9 @@
 
 Database: MongoDB, accessed through Mongoose. All models are defined in backend/src/models/index.ts. Setup and indexes are created by npm run db:setup. Reference data is inserted by npm run db:seed (safe to run repeatedly, no duplicates).
 
-Last updated: December 2026
+Last updated: 6 December 2026
 
-Important: this document lists collections and main fields from the project design. Before final submission, compare each section with backend/src/models/index.ts and correct any field names that differ.
+This document is a logical schema reference. The full latest local models file was not supplied for this revision; physical collection names (including Mongoose pluralization), complete fields, indexes and TTL settings must be checked against `backend/src/models/index.ts`. Authentication fields below are supported by the supplied route source.
 
 ## Collections
 
@@ -22,10 +22,12 @@ Important: this document lists collections and main fields from the project desi
 | notifications | Reminders and task data |
 | activityLogs | Recent activity shown on the dashboard |
 | passwordResetTokens | One-time, short-lived reset tokens |
+| EmailVerificationToken (model) | One-time email verification token records |
+| Session and persistent rate-limit/login protection records | Session rotation, failed-login tracking and durable throttling; confirm physical names in models |
 
 ## users
 
-Main fields: name, email (unique), password hash (empty for Google-only accounts), Google account link, timestamps. Refresh token data is stored for rotation and logout. Passwords are never stored in plain text.
+Main fields observed in authentication source: `fullName`, `email` (unique), `passwordHash` (absent for Google-only accounts), `emailVerified`, `termsAcceptedAt`, Google account link and timestamps. Session records support refresh rotation and revocation. Passwords are never stored in plain text.
 
 ## profiles
 
@@ -43,7 +45,7 @@ Entries in each section are arrays. Profile completion is calculated from these 
 
 ## resumes
 
-Main fields: owner user ID, original file name, stored file name and location, file type, size, extracted data awaiting review, status (uploaded, extracted, approved), timestamps. The file itself lives in backend/storage/resumes, not in the database.
+Main fields: owner user ID, original file name, stored file name and location, file type, size, extracted data awaiting review, status (uploaded, extracted, approved), timestamps. The file itself lives in private backend storage, not in the database. Upload contents are encrypted at rest with AES-256-GCM; exact storage metadata fields should be confirmed in the models/file service.
 
 ## careerRoles
 
@@ -81,6 +83,10 @@ Per user: an action type (for example Skill Gap Analyzed, Resume Generated, Care
 
 Stores a hashed token, the user ID, an expiry time and a used flag. Tokens are short-lived, single use, and older tokens are invalidated after a successful reset.
 
+## Email verification and durable authentication state
+
+`EmailVerificationToken` records use `userId`, `tokenHash`, `expiresAt` and `usedAt` (observed in the auth route). Verification atomically consumes an unused, unexpired token and sets `User.emailVerified`; resend deletes the previous token records. Verification tokens expire after 24 hours. Persistent login protection and request rate limiting store state in the database; session rotation and account deletion revoke associated sessions. Exact model fields and indexes for these stores require a current model-file check.
+
 ## Relationships
 
     users 1 --- 1 profiles
@@ -91,11 +97,13 @@ Stores a hashed token, the user ID, an expiry time and a used flag. Tokens are s
     users 1 --- many notifications
     users 1 --- many activityLogs
     users 1 --- many passwordResetTokens
+    users 1 --- many EmailVerificationToken records
+    users 1 --- many session records
     careerRoles 1 --- many careerRoleSkills many --- 1 skillTaxonomy
 
 ## Rules
 
 - Every user-owned record carries the user ID, and every query is filtered by the logged-in user.
 - Unique email on users. Indexes exist on commonly queried fields such as user ID and timestamps.
-- Timestamps (created and updated) are on all collections.
+- Timestamp and TTL index definitions must follow the actual Mongoose schemas; do not assume every collection uses the same fields.
 - Reference collections are never edited by users.

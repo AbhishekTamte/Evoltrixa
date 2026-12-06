@@ -82,7 +82,7 @@ function Importer({ current }: { current: ProfileDraft }) {
       </Card>
       {extract.isPending && <div role="status" aria-label="Reading resume" className="space-y-3"><Skeleton className="h-24" /><Skeleton className="h-40" /></div>}
       {review && (<>
-        <div className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900"><b>Review everything before saving.</b> Automatic extraction can make mistakes. Only ticked items are added.{info.map((m) => <p key={m}>{m}</p>)}</div>
+        <div className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900"><b>Review everything before saving.</b> Automatic extraction can make mistakes. Only ticked items are added.{info.map((m) => <p key={m}>{m}</p>)}</div>
         {!review.texts.length && !review.skills.length && !review.entries.length && <Empty text="No new information was found in this resume." />}
         {review.texts.length > 0 && <Card title="Personal details"><div className="space-y-3">{review.texts.map((c, i) => (
           <div key={c.key} className="flex gap-3 rounded-xl border border-slate-200 p-3">

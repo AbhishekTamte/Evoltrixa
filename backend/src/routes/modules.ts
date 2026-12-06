@@ -7,6 +7,7 @@ import { ActivityLog, CareerRecommendation, CareerRole, CareerRoleSkill, GithubE
 import { aiJson, aiPdf } from "../services/ai";
 import { keepGenerated } from "../services/files";
 import { aiProfile } from "../services/profile";
+import { MongoRateLimitStore } from "../services/rateLimit";
 
 export const page = z.object({ page: z.coerce.number().int().min(1).default(1), limit: z.coerce.number().int().min(1).max(50).default(10) });
 const preferences = z.object({ roles: z.array(z.string().min(1).max(100)).max(12) });
@@ -31,9 +32,21 @@ const log = (userId: string, action: string, detail = "") => ActivityLog.create(
 export function moduleRouter(): Router {
   const router = Router();
   const auth = requireAuth;
-  const heavy = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true, legacyHeaders: false,
-    message: { error: { code: "rate_limited", message: "Too many requests. Wait a minute." } } });
+  const heavy = rateLimit({
+    windowMs: 60_000,
+    limit: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
 
+    store: new MongoRateLimitStore("modules"),
+
+    message: {
+      error: {
+        code: "rate_limited",
+        message: "Too many requests. Wait a minute.",
+      },
+    },
+  });
   router.post("/career/recommend", auth, heavy, asyncRoute(async (_req, res) => {
     const userId: string = res.locals.userId;
     const result = await aiJson<unknown>("/career/recommend", { profile: await aiProfile(userId), limit: 12 });

@@ -2,17 +2,17 @@
 
 An honest list of what is untested, simplified or limited in the current version. Update it whenever something changes.
 
-Last updated: December 2026
+Last updated: 6 December 2026
 
 ## Not yet verified
 
 - Live GitHub calls. The build environment returned HTTP 403, so the evaluator was tested against a fake GitHub API. Confirm on your machine.
 - Live OSV.dev dependency lookups.
 - The Ollama resume extraction path. It was tested only with simulated replies.
-- Real SMTP email for password reset.
+- Real SMTP email delivery for registration verification, resend and password reset. Local verification and reset flows have passed automated tests.
 - Real Google sign-in. The flow is written but not confirmed with real credentials.
 - start.bat and scripts/start.mjs. The script was rehearsed on Linux with a stand-in npm and needs a full run on Windows.
-- Full frontend build and later frontend pages. Earlier batches were confirmed on the Windows machine, but the latest additions are recorded as not run in the build environment.
+- Complete cross-browser and mobile visual verification after the final homepage spacing adjustment. Frontend build and 76 tests passed after the main UI redesign.
 - Mobile layouts were checked only on selected pages.
 
 ## Substitutions from the original plan
@@ -31,6 +31,8 @@ Last updated: December 2026
 - The reference dataset of roles and skills is curated for this project, not an industry standard.
 - Without sentence embeddings, matching is based on word overlap, so unusual wording may be missed.
 
+The V3 skill-domain benchmark has 60.3% overall accuracy, 85.4% precision when answering and 70.5% coverage (224 examples); 66 abstentions and 23 wrong predictions. The benchmark was used during development, so a fresh independent holdout is needed. Unknown rejection was 11/12, a small sample.
+
 ## Resume handling limits
 
 - Parsing depends on recognisable section headings. Entries without blank lines between them may merge.
@@ -46,14 +48,19 @@ Last updated: December 2026
 - Without a GitHub token the rate limit is low.
 - Detailed fix recommendations are marked Coming Soon.
 
+## Security and deployment limits
+
+- Automated security tests cover selected scenarios, not a penetration test. Actual HTTPS and reverse-proxy deployment have not been verified.
+- Production requires configured ClamAV scanning, protected storage keys and functioning SMTP. Test real external integrations before release.
+- Local console mail links and development logs must never be exposed to end users.
+
 ## Not built yet
 
 - Adaptive Career Roadmap, Study Planner and Job Compatibility Analyzer (Coming Soon pages only).
 - Swagger or OpenAPI documentation.
-- Frontend tests.
-- Remaining root documents beyond this set, and deployment.
+- Production deployment and full external-service integration.
 
 ## Open items
 
-- One high severity npm advisory was reported on the backend and still needs review.
-- Test counts (15 backend, 40 AI service) are the last recorded numbers. Rerun and record fresh results in qa/report.
+- The 6 December audit reported zero npm advisories in backend and frontend. This is a point-in-time result; continue dependency monitoring.
+- Recorded counts: 45 backend, 63 AI service, 76 frontend. Full QA: 58/58 on 6 December at 16:37. These are not a guarantee of production readiness. The frontend build has non-blocking Zod annotation and chunk-size warnings. Optimize bundle size and rerun final regression tests.

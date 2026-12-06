@@ -130,21 +130,175 @@ def call(url, data=None, headers={}):
         with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=20) as r: return r.status, r.read()
     except urllib.error.HTTPError as e: return e.code, e.read()
 
+
+TEST_SERVICE_KEY = "a" * 64
+
+
 def test_http(server, monkeypatch):
-    monkeypatch.delenv("AI_SERVICE_KEY", raising=False)
+    monkeypatch.setenv("AI_SERVICE_KEY", TEST_SERVICE_KEY)
+
+    headers = {"x-service-key": TEST_SERVICE_KEY}
     prof = ME.model_dump()
     j = lambda o: json.dumps(o).encode()
+
     assert call(server + "/health")[0] == 200
-    assert call(server + "/career/recommend", j({"profile": prof}))[0] == 200
-    assert call(server + "/skill-gap/analyze", j({"profile": prof, "roles": []}))[0] == 422
-    assert call(server + "/career/recommend", b"nonsense")[0] == 422
-    assert call(server + "/github/evaluate", j({"url": "x"}))[0] == 422
-    assert call(server + "/resume/extract", docx_bytes())[0] == 200
-    assert call(server + "/resume/extract", b"text")[0] == 422
-    assert call(server + "/resume/generate", j({"profile": prof}))[1].startswith(b"%PDF")
-    monkeypatch.setenv("AI_SERVICE_KEY", "k")
-    assert call(server + "/career/recommend", j({"profile": prof}))[0] == 401
-    assert call(server + "/career/recommend", j({"profile": prof}), {"x-service-key": "k"})[0] == 200
+
+    assert call(
+        server + "/career/recommend",
+        j({"profile": prof}),
+        headers
+    )[0] == 200
+
+    assert call(
+        server + "/skill-gap/analyze",
+        j({"profile": prof, "roles": []}),
+        headers
+    )[0] == 422
+
+    assert call(
+        server + "/career/recommend",
+        b"nonsense",
+        headers
+    )[0] == 422
+
+    assert call(
+        server + "/github/evaluate",
+        j({"url": "x"}),
+        headers
+    )[0] == 422
+
+    assert call(
+        server + "/resume/extract",
+        docx_bytes(),
+        headers
+    )[0] == 200
+
+    assert call(
+        server + "/resume/extract",
+        b"text",
+        headers
+    )[0] == 422
+
+    status, pdf = call(
+        server + "/resume/generate",
+        j({"profile": prof}),
+        headers
+    )
+
+    assert status == 200
+    assert pdf.startswith(b"%PDF")
+
+
+def test_service_key_missing_configuration(server, monkeypatch):
+    monkeypatch.delenv("AI_SERVICE_KEY", raising=False)
+
+    assert call(server + "/health")[0] == 200
+
+    status, response = call(
+        server + "/career/recommend",
+        b"{}"
+    )
+
+    assert status == 503
+    assert json.loads(response)["error"]["code"] == \
+        "service_auth_unconfigured"
+
+
+
+def test_service_key_invalid_configuration(server, monkeypatch):
+    for invalid_key in [
+        "",
+        "invalid-key",
+        "a" * 63,
+        "a" * 65,
+        "z" * 64,
+    ]:
+        monkeypatch.setenv("AI_SERVICE_KEY", invalid_key)
+
+        for payload in [
+            b"{}",
+            json.dumps({
+                "profile": ME.model_dump()
+            }).encode(),
+        ]:
+            status, response = call(
+                server + "/career/recommend",
+                payload,
+                {"x-service-key": invalid_key},
+            )
+
+            assert status == 503
+
+            assert json.loads(response)["error"]["code"] == (
+                "service_auth_unconfigured"
+            )
+
+        assert call(server + "/health")[0] == 200
+
+    # Verify recovery after restoring valid configuration.
+    monkeypatch.setenv(
+        "AI_SERVICE_KEY",
+        TEST_SERVICE_KEY,
+    )
+
+    status, response = call(
+        server + "/career/recommend",
+        json.dumps({
+            "profile": ME.model_dump()
+        }).encode(),
+        {"x-service-key": TEST_SERVICE_KEY},
+    )
+
+    assert status == 200
+    assert "recommendations" in json.loads(response)
+
+
+
+def test_service_key_rejects_unauthorized_requests(server, monkeypatch):
+    monkeypatch.setenv("AI_SERVICE_KEY", TEST_SERVICE_KEY)
+
+    payload = json.dumps({
+        "profile": ME.model_dump()
+    }).encode()
+
+    for headers in [
+        {},
+        {"x-service-key": ""},
+        {"x-service-key": "wrong-key"},
+        {"x-service-key": "b" * 64},
+    ]:
+        status, response = call(
+            server + "/career/recommend",
+            payload,
+            headers
+        )
+
+        assert status == 401
+        assert json.loads(response)["error"]["code"] == \
+            "unauthorized"
+
+
+def test_service_key_protects_all_ai_endpoints(server, monkeypatch):
+    monkeypatch.setenv("AI_SERVICE_KEY", TEST_SERVICE_KEY)
+
+    endpoints = [
+        "/career/recommend",
+        "/skill-gap/analyze",
+        "/skills/categorize",
+        "/github/limit",
+        "/github/evaluate",
+        "/resume/extract",
+        "/resume/generate",
+        "/resume/preview",
+    ]
+
+    for endpoint in endpoints:
+        assert call(
+            server + endpoint,
+            b"{}"
+        )[0] == 401, endpoint
+
+    assert call(server + "/health")[0] == 200
 
 def styled_resume():
     """Fictional resume with bold labels, wrapped bullets and a combined heading."""
@@ -312,3 +466,103 @@ def test_github_cache_and_limit_message(monkeypatch):
     message = engine.limit_message({"x-ratelimit-reset": str(int(time.time()) + 600)})
     assert "minute" in message and "GITHUB_TOKEN" in message
     engine._cache.clear()
+
+
+@pytest.mark.parametrize("filename, code", [
+    (
+        "server.js",
+        "fs.readFile('./files/' + req.query.name, cb);"
+    ),
+    (
+        "server.ts",
+        "fs.readFileSync(req.params.filename);"
+    ),
+    (
+        "upload.js",
+        "fs.writeFile(req.body.path, data, cb);"
+    ),
+    (
+        "download.ts",
+        "res.download(req.query.file);"
+    ),
+    (
+        "routes.js",
+        "res.sendFile(req.params.document);"
+    ),
+    (
+        "server.js",
+        "fs.promises.readFile(req.query.filename);"
+    ),
+    (
+        "app.py",
+        "open(request.args.get('filename'), 'rb')"
+    ),
+    (
+        "app.py",
+        "send_file(request.form['filename'])"
+    ),
+    (
+        "api.py",
+        "FileResponse(request.query_params['file'])"
+    ),
+    (
+        "app.py",
+        "os.remove(request.GET['filename'])"
+    ),
+])
+def test_path_traversal_detection(filename, code):
+    from app.modules.github_evaluator.analysis import analyze_file
+
+    findings = analyze_file(filename, code)["findings"]
+
+    assert any(
+        f["cwe"] == "CWE-22"
+        and f["kind"] == "security"
+        and f["severity"] == "high"
+        for f in findings
+    ), f"Path traversal risk was missed in {filename}"
+
+
+@pytest.mark.parametrize("filename, code", [
+    (
+        "server.js",
+        "fs.readFile('./config/settings.json', cb);"
+    ),
+    (
+        "server.ts",
+        "fs.readFileSync(validatedPath);"
+    ),
+    (
+        "download.js",
+        "res.download(safeFile);"
+    ),
+    (
+        "app.py",
+        "open('config.json', 'r')"
+    ),
+    (
+        "app.py",
+        "open(validated_path, 'rb')"
+    ),
+    (
+        "app.py",
+        "send_file(safe_path)"
+    ),
+    (
+        "server.js",
+        "// fs.readFile(req.query.filename, cb);"
+    ),
+    (
+        "app.py",
+        "# open(request.args.get('filename'))"
+    ),
+])
+def test_path_traversal_false_positives(filename, code):
+    from app.modules.github_evaluator.analysis import analyze_file
+
+    findings = analyze_file(filename, code)["findings"]
+
+    assert not any(
+        f["cwe"] == "CWE-22"
+        for f in findings
+    ), f"Unexpected path traversal finding in {filename}"

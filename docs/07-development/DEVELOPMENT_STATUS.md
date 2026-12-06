@@ -2,11 +2,11 @@
 
 Progress log for Evoltrixa. Updated as the project develops.
 
-Last updated: December 2026
+Last updated: 6 December 2026
 
 ## Summary
 
-The core platform is built and running: authentication, profile, dashboard, three analysis modules, resume auto-fill and the resume builder. Three modules are planned and shown as Coming Soon. Remaining work is mainly real-service testing, documentation, the AI service upgrades, tests for the frontend and deployment.
+The core platform is built and running: authentication, profile, dashboard, three analysis modules, resume auto-fill and the resume builder. Three modules are planned and shown as Coming Soon. Remaining work is the three planned modules, external-service verification, independent ML evaluation, continued UI regression checks, deployment and selected upgrades.
 
 ## Completed
 
@@ -15,6 +15,13 @@ The core platform is built and running: authentication, profile, dashboard, thre
 - Forgot password, reset password and change password
 - Google login using the authorization code flow with PKCE and a state check, with account linking
 - Secure file storage for resumes and profile pictures, with owner-only access and delete
+
+Additional security improvements:
+- Password-based registration creates an unverified account; a one-time email token is required before normal login. Verification links expire after 24 hours, and only the token hash is stored. Resending invalidates older verification tokens; the frontend has a 60-second resend guard and the backend rate-limits the endpoint.
+- Persistent rate limiting and failed-login account protection are implemented. The audit confirmed lockout persistence after restart.
+- Private upload storage uses AES-256-GCM encryption; the encryption key is required outside tests. ClamAV scanning is configurable in development and required in production. The audit exercised encrypted round trips and malware rejection.
+- Authenticated account deletion requires the current password and explicit confirmation, removes associated data and revokes sessions. Google-only users must set a password first through recovery.
+- Backend-to-AI requests use a matching 64-hex-character `AI_SERVICE_KEY` and `x-service-key` header; never expose the key to the frontend. Health checks can remain separate from protected analysis endpoints.
 
 ### Profile
 - Full profile editor (personal details, skills with levels, education, experience, projects, certifications, activities)
@@ -33,7 +40,7 @@ The core platform is built and running: authentication, profile, dashboard, thre
 - Ranking that weights specific skills and the profile's strongest field, and caps the score when defining skills are missing
 - Suitability score, reasons, skills owned and skills required
 - Select, prioritise and save roles, and refresh after profile changes
-- Skills grouped by domain with a curated catalogue and a character n-gram classifier for unlisted names
+- Skills grouped by domain with a curated catalogue and a word/character TF-IDF logistic regression classifier with a 7,000-record supplemental dataset and an Other fallback for uncertain skills
 
 ### Skill Gap Analyzer
 - Matched, partial and missing skills per selected role, with skill levels
@@ -59,25 +66,34 @@ The core platform is built and running: authentication, profile, dashboard, thre
 
 ### Interface
 - Home page, collapsible sidebar, mobile navigation menu and Coming Soon pages for Modules 03, 04 and 06
-- Skeleton loading and a consistent light design with gradient styling
+- Skeleton loading and a restrained light UI: indigo-violet titles/icons, neutral cards, simplified navigation, reduced decoration, consistent form styling and compact homepage preview
 
 ### Setup
 - One-click start with start.bat and scripts/start.mjs
 - db:setup and db:seed scripts that can be run repeatedly without duplicates
 
-## Testing status
+## Recorded validation (6 December 2026)
 
-Last recorded results (rerun and record fresh results in qa/report):
-- AI service: 40 tests passing
-- Backend: 15 tests
+| Check | Result |
+|---|---|
+| AI service tests | 63 passed |
+| Backend tests | 45 passed |
+| Frontend tests | 76 passed across 8 files |
+| Total component tests | 184 passed |
+| Full QA audit, 16:37 IST | 58 passed, 0 failed, 0 warnings, 0 skipped; 258 seconds |
+| Backend and frontend builds | Passed in the full audit |
+| Backend and frontend npm audit | 0 reported advisories each at the time of the audit |
+
+After the UI changes, the frontend build passed again and all 76 frontend tests passed at 17:25 IST. The build reported two non-blocking Zod/Rollup annotation messages and a JavaScript chunk-size warning (678.53 kB minified, 210.33 kB gzip). A subsequent homepage spacing adjustment still needs a final build/browser check. The 58 audit checks include suite checks; they are not 58 additional independent component tests. These are recorded development results, not a production certification or penetration test. Real external services and deployment remain to be verified. See the [known limitations](../06-quality/KNOWN_LIMITATIONS.md).
+
 
 ## Not yet verified
 
-- Real Google sign-in and real SMTP email for password reset
+- Real Google sign-in and real SMTP email for registration verification and password reset
 - Live GitHub API calls and live OSV.dev lookups (the evaluator was tested against a fake GitHub API)
 - The Ollama resume extraction path with a real model
 - Sentence-embedding path (TF-IDF is used when the library is not installed)
-- Full frontend build and the latest backend tests on a clean setup
+- Clean-machine reproducibility and final full regression after the latest homepage spacing change
 - start.bat on a fresh machine
 - Mobile layouts on every page
 
@@ -97,7 +113,7 @@ Last recorded results (rerun and record fresh results in qa/report):
 - Resume parsing depends on recognisable section headings, and entries without blank lines may merge. The student must review the extracted data.
 - Multi-column resumes may be read in the wrong order.
 - Non-Latin names are not detected, and PDF templates support only Latin characters.
-- One high severity npm advisory was reported on the backend and still needs review.
+- The latest audit reported zero npm advisories; continue monitoring dependencies.
 
 Details are in docs/06-quality/KNOWN_LIMITATIONS.md.
 
@@ -107,7 +123,7 @@ Details are in docs/06-quality/KNOWN_LIMITATIONS.md.
 2. Test live GitHub and OSV.dev calls
 3. Swap in FastAPI, spaCy, Sentence Transformers and PyMuPDF, and add OpenAPI docs for the AI service
 4. Swagger documentation for the backend
-5. Frontend tests, and rerunning all tests with recorded results
+5. Continue frontend regression testing, browser checks and bundle optimization
 6. Detailed security fix recommendations (currently Coming Soon)
 7. Module 03: Adaptive Career Roadmap, built on skill gap priorities
 8. Module 04: Study Planner, built on the task list
@@ -132,3 +148,10 @@ Node.js, Python 3.11 or newer and MongoDB (local or Atlas). Optional: Tesseract 
 10. Realistic scoring, skill domains, profile view page, photo upload, resume drive and one-click start
 11. Personalised dashboard, tasks, headline and auto-fitting resumes
 12. Account completion: password reset, Google login, GitHub limit display and mobile fixes
+13. Email verification, persistent rate limiting, encrypted upload storage, malware scanning, account deletion and service-key protection
+14. QA and domain classifier refinement: 7,000-record dataset, V3 benchmark and complete 58-check audit
+15. Shared design system and responsive UI refinement; frontend build and 76 tests passed after the main redesign
+
+## Documentation verification scope
+
+This revision uses the original nine documentation files, README, supplied local authentication/configuration and classifier excerpts, frontend source snapshot, training dataset metadata, and the 16:37 QA report/results. The complete current backend route/model tree was not supplied. Database details and legacy API routes explicitly marked as design references require checking against the local source before publishing an exhaustive schema or API contract. No real credentials are included.

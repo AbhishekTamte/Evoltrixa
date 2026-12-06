@@ -1,56 +1,61 @@
 # Environment Variables
 
-Every service has its own .env file, created from its .env.example. Never commit real .env files or real credentials.
+Last updated: 6 December 2026. Use the checked-out `.env.example` files and configuration validators as the source of truth; values here are descriptions and defaults, never real secrets.
 
-Names below follow the project spec. Check each service's .env.example for the exact final list, as extra variables (for example the optional AI service key or Ollama settings) may exist there.
+## Backend (`backend/.env`)
 
-## Backend (backend/.env)
-
-| Variable | Required | Purpose |
+| Variable | Requirement / default | Purpose |
 |---|---|---|
-| MONGODB_URI | Yes | MongoDB connection string, local or Atlas |
-| JWT_SECRET | Yes | Secret used to sign login tokens. Use a long random value |
-| FRONTEND_URL | Yes | Address of the frontend, used for CORS and email links |
-| AI_SERVICE_URL | Yes | Address of the Python AI service |
-| GOOGLE_CLIENT_ID | Optional | Needed for Google login |
-| GOOGLE_CLIENT_SECRET | Optional | Needed for Google login |
-| SMTP_HOST | Optional | Mail server, needed for password reset emails |
-| SMTP_PORT | Optional | Mail server port |
-| SMTP_USER | Optional | Mail account username |
-| SMTP_PASSWORD | Optional | Mail account password or app password |
-| EMAIL_FROM | Optional | Sender address on reset emails |
-| GITHUB_TOKEN | Optional | Raises the GitHub API rate limit. Public repos work without it |
+| `MONGODB_URI` | Required | MongoDB connection string |
+| `JWT_SECRET` | Required, at least 32 characters | Session signing secret |
+| `FILE_ENCRYPTION_KEY` | Required outside tests, 64 hex characters | AES-256-GCM storage key; preserve for existing files |
+| `AI_SERVICE_URL` | `http://127.0.0.1:8000` | Internal analysis service |
+| `AI_SERVICE_KEY` | Configure matching random 64-hex key | Authenticates internal AI requests |
+| `PORT` | `5000` | Backend listener |
+| `FRONTEND_URL` | `http://localhost:5173` | CORS and email-link origin |
+| `NODE_ENV` | `development` | Development, test or production |
+| `TRUST_PROXY` | `0` | Trusted proxy hop count; configure for actual deployment topology |
+| `SMTP_HOST`, `SMTP_PORT` | External mail configuration | Verification and reset email server |
+| `SMTP_USER`, `SMTP_PASS` | External mail configuration | Mail credentials |
+| `MAIL_FROM` | External mail configuration | Sender address |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional | Google OAuth |
+| `CLAMAV_ENABLED` | `false` in development; `true` in production | Enable malware scanning |
+| `CLAMAV_REQUIRED` | `false` in development; `true` in production | Reject uploads when required scanning cannot complete |
+| `CLAMAV_HOST` | `127.0.0.1` | ClamAV daemon host |
+| `CLAMAV_PORT` | `3310` | ClamAV daemon port |
+| `CLAMAV_TIMEOUT_MS` | `15000` | Scanner timeout |
 
-## Frontend (frontend/.env)
+Run `npm run env:init` inside `backend` to initialize missing secrets. Do not regenerate encryption keys for existing files without a migration. Keep backups of encryption keys securely. Configure production HTTPS and the actual trusted reverse proxy; a passing local configuration check does not validate a deployed topology.
 
-| Variable | Required | Purpose |
-|---|---|---|
-| VITE_API_BASE_URL | Yes | Address of the Node backend |
-| VITE_GOOGLE_CLIENT_ID | Optional | Public Google client ID for the login button |
+## Frontend (`frontend/.env`)
 
-Only public values belong here. Anything in a Vite variable ends up in the browser bundle, so never put secrets in the frontend file.
+The inspected Axios client uses a relative `/api` base URL with credentials. Vite proxies API requests during development; production hosting must route `/api` to the backend. Do not assume `VITE_API_BASE_URL` or `VITE_GOOGLE_CLIENT_ID` is consumed without checking the current source. All Vite-exposed values are public; do not put secrets here.
 
-## AI service (ai-service/.env)
+## AI service (`ai-service/.env`)
 
-| Variable | Required | Purpose |
-|---|---|---|
-| AI_SERVICE_HOST | Yes | Host the service listens on |
-| AI_SERVICE_PORT | Yes | Port the service listens on |
-| MODEL_CACHE_DIR | Optional | Folder for downloaded models (used if embeddings are installed) |
+| Variable | Purpose |
+|---|---|
+| `AI_SERVICE_KEY` | Same random 64-hex value as the backend |
+| `GITHUB_TOKEN` | Optional read-only GitHub API token |
+| `TESSERACT_CMD` | Optional executable path for OCR |
+| `RESUME_LLM_MODEL` | Optional local Ollama resume model |
+| `OLLAMA_URL` | Local Ollama address; example `http://127.0.0.1:11434` |
+| `RESUME_LLM_TIMEOUT` | Local extraction timeout; example 180 seconds |
+| `GITHUB_LLM_MODEL` | Optional local GitHub review model |
+| `OSV_DISABLED` | Set `1` to disable live vulnerability lookup for controlled tests |
 
-The status file mentions an optional service key between backend and AI service, and optional Ollama settings for resume extraction. Document their exact names here once confirmed in ai-service/.env.example.
+The one-click launcher loads the AI environment file. For manual startup, export the corresponding variables in the terminal before launching Uvicorn. Keep the service private; protected requests must carry `x-service-key`. Do not hardcode the key into browser code.
 
-## What works without optional values
+## Missing optional services
 
 | Missing | Effect |
 |---|---|
-| Google credentials | Email and password login still works. Google login is unavailable |
-| SMTP details | Everything works except password reset emails |
-| GITHUB_TOKEN | GitHub evaluation works for public repos with a lower rate limit |
-| Ollama | Resume extraction falls back to rule-based extraction |
-| Sentence embedding libraries | Matching uses TF-IDF instead |
-| Tesseract | Text PDFs and DOCX work. Scanned PDFs do not |
+| SMTP | Development uses console verification/reset links; production registration/resend must not rely on console delivery |
+| Google credentials | Google sign-in is unavailable |
+| GitHub token | Lower public API rate limit |
+| Ollama | Rule-based extraction remains available |
+| Sentence embeddings | TF-IDF matching fallback |
+| Tesseract | Text documents still work; scanned resumes need OCR |
+| ClamAV | Development can disable scanning; production must enable and require it |
 
-## Setting up the optional services
-
-Google login uses OAuth 2.0 with PKCE. Create an OAuth client in Google Cloud Console, add the frontend address as an allowed origin and the backend callback as a redirect URI, then copy the client ID and secret. For SMTP, a Gmail account needs an app password, not the normal password. See ACCOUNT_SETUP.md for the step-by-step version.
+See [Account Setup](ACCOUNT_SETUP.md) for external credentials and [Setup Guide](SETUP_GUIDE.md) for startup. Never commit real environment files or keys.

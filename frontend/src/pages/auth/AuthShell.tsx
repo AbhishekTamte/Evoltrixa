@@ -1,16 +1,46 @@
+
 import type { ReactNode } from "react";
 import { Logo } from "../../components/common";
 
-export function AuthShell({ children }: { children: ReactNode }) {
+export function AuthShell({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
-    <div className="relative grid min-h-screen place-items-center overflow-hidden p-4">
-      <div className="blob -left-20 top-10 h-80 w-80 bg-indigo-300/60" />
-      <div className="blob -right-16 bottom-10 h-80 w-80 bg-fuchsia-300/50" style={{ animationDelay: "-4s" }} />
-      <div className="blob bottom-1/3 left-1/4 h-56 w-56 bg-teal-300/40" style={{ animationDelay: "-6s" }} />
-      <div className="relative w-full max-w-md" style={{ animation: "rise .5s backwards" }}>
-        <div className="mb-6 flex justify-center"><Logo /></div>
-        {children}
-      </div>
+    <div className="flex min-h-screen flex-col bg-canvas">
+
+      {/* Authentication content */}
+
+      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
+
+        <div
+          className="w-full max-w-md"
+          style={{
+            animation: "rise .25s ease-out backwards",
+          }}
+        >
+
+          {/* Brand logo */}
+
+          <div className="mb-8 flex justify-center">
+            <Logo />
+          </div>
+
+          {/* Login, signup or recovery form */}
+
+          {children}
+
+        </div>
+
+      </main>
+
+      {/* Authentication footer */}
+
+      <footer className="px-4 py-5 text-center text-xs text-muted">
+        Evoltrixa · Career Guidance and Placement Readiness
+      </footer>
+
     </div>
   );
 }

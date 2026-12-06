@@ -79,16 +79,71 @@ async def health(_):
         return error(503, "dataset_unavailable", str(e))
     return JSONResponse({"status": "ok", "extractor": "layout-2", "analyzer": 3, "scoring": 2, "tailoring": 1, "github_token": bool(os.getenv("GITHUB_TOKEN")), **counts, "templates": list(TEMPLATES)})
 
+
+
 class Auth(BaseHTTPMiddleware):
+    async def reject(self, request, status, code, message):
+        """Consume a bounded request body before rejecting it."""
+        try:
+            await body(request)
+
+        except HTTPException:
+            # Stop reading if the existing body limit is exceeded.
+            return JSONResponse(
+                {
+                    "error": {
+                        "code": "request_too_large",
+                        "message": "Request body is too large.",
+                    }
+                },
+                status_code=413,
+                headers={"Connection": "close"},
+            )
+
+        return error(status, code, message)
+
     async def dispatch(self, request, call_next):
-        key = os.getenv("AI_SERVICE_KEY")
-        if key and request.url.path != "/health" and not hmac.compare_digest(request.headers.get("x-service-key", "").encode(), key.encode()):
-            # Read (and discard) the body first: replying with it unread can abort the connection on Windows.
-            try:
-                await body(request)
-            except HTTPException:
-                pass  # oversized: stop reading at the limit
-            return error(401, "unauthorized", "Missing or invalid service key.")
+        # Health checks remain publicly accessible.
+        if request.url.path == "/health":
+            return await call_next(request)
+
+        key = os.getenv("AI_SERVICE_KEY", "")
+
+        # Fail closed if server authentication is not configured.
+        if (
+            len(key) != 64
+            or any(
+                c not in "0123456789abcdefABCDEF"
+                for c in key
+            )
+        ):
+            log.error(
+                "AI service authentication is not configured correctly."
+            )
+
+            return await self.reject(
+                request,
+                503,
+                "service_auth_unconfigured",
+                "Service authentication is unavailable.",
+            )
+
+        provided_key = request.headers.get(
+            "x-service-key", ""
+        )
+
+        # Use constant-time comparison for authentication.
+        if not hmac.compare_digest(
+            provided_key.encode("utf-8"),
+            key.encode("utf-8"),
+        ):
+            return await self.reject(
+                request,
+                401,
+                "unauthorized",
+                "Missing or invalid service key.",
+            )
+
         return await call_next(request)
 
 def on(exc_type, status, code):

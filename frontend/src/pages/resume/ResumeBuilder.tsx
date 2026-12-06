@@ -92,7 +92,7 @@ function Builder({ initial }: { initial: Draft }) {
         {preview.isError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{errorMessage(preview.error)}</p>}
         {download.isError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{download.error.message}</p>}
         {download.isSuccess && <p role="status" className="text-sm text-emerald-700">Downloaded. A copy is in the resume drive on <Link className="underline" to="/profile">your profile</Link>.</p>}
-        {preview.isPending ? <Skeleton className="h-96" /> : preview.data ? <>{(preview.data.notes?.length ?? 0) > 0 && <div className="rounded-xl bg-indigo-50 p-3 text-sm text-indigo-900"><b>Fitted to this layout.</b><ul className="list-disc pl-5">{preview.data.notes!.map((n) => <li key={n}>{n}</li>)}</ul></div>}<PdfPages pages={preview.data.pages} /></> : <p className="text-sm text-slate-500">Create a preview to check the pages before downloading.</p>}
+        {preview.isPending ? <Skeleton className="h-96" /> : preview.data ? <>{(preview.data.notes?.length ?? 0) > 0 && <div className="rounded-xl bg-brand-50 p-3 text-sm text-brand-700"><b>Fitted to this layout.</b><ul className="list-disc pl-5">{preview.data.notes!.map((n) => <li key={n}>{n}</li>)}</ul></div>}<PdfPages pages={preview.data.pages} /></> : <p className="text-sm text-slate-500">Create a preview to check the pages before downloading.</p>}
       </section>
     </div>
   );

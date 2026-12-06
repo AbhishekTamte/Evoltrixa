@@ -6,7 +6,7 @@
 
 Discover suitable career roles, find your skill gaps, evaluate your projects and build a resume, all from one student profile.
 
-![Status](https://img.shields.io/badge/status-under%20development-orange)
+![Status](https://img.shields.io/badge/status-active%20development-orange)
 ![React](https://img.shields.io/badge/frontend-React%20%2B%20TypeScript-61dafb)
 ![Node](https://img.shields.io/badge/backend-Node.js%20%2B%20Express-339933)
 ![MongoDB](https://img.shields.io/badge/database-MongoDB-47a248)
@@ -50,7 +50,7 @@ The platform is built to run without paid AI services. Analysis uses a curated d
 - **Resume Auto-Fill:** reads PDF, DOCX and scanned PDF resumes, extracts structured data with confidence values, and shows a review screen so only approved data reaches the profile.
 - **Resume Builder:** generates PDF resumes from the saved profile in 3 layouts, including an ATS-friendly one, with a preview and fitting of content to the page.
 - **Personalised Dashboard:** profile completion, placement readiness, prioritised roles, learning focus, tasks with deadlines, recent activity, resume status and project evaluations, all from real saved data.
-- **Accounts:** signup, login, Google login, password reset and change password, with secure cookie-based sessions.
+- **Accounts:** signup with email verification, login, Google login, password recovery, password changes and account deletion, with cookie-based sessions and refresh rotation.
 
 ## Module status
 
@@ -62,12 +62,14 @@ The platform is built to run without paid AI services. Analysis uses a curated d
 | Resume Auto-Fill | Live |
 | Resume Builder | Live |
 | Dashboard, Tasks and Profile | Live |
-| Login, Signup, Google login, Password reset | Built, real Google and email sign-in not yet tested |
+| Login, Signup, Google login, Password reset | Implemented; email verification and recovery tested locally, live Google/SMTP not yet verified |
 | Adaptive Career Roadmap (Module 03) | Coming Soon |
 | Study Planner (Module 04) | Coming Soon |
 | Resume and Job Compatibility Analyzer (Module 06) | Coming Soon |
 
 The three Coming Soon modules have their own pages and disabled navigation entries, but no fake results and no backend APIs, by design.
+
+The interface uses a restrained indigo-violet brand palette, white cards, neutral borders and skeleton loading. The public dashboard preview is illustrative, while the signed-in dashboard uses saved user data.
 
 ## How it works
 
@@ -105,12 +107,12 @@ The browser talks only to the Node backend. The backend owns authentication, dat
 ### Run the project
 
 1. Get the project by cloning the repository or downloading it as a zip.
-2. Check the `.env` files in `backend`, `frontend` and `ai-service` and add your own values where needed. If one is missing, copy its `.env.example` and rename it to `.env`.
+2. Configure local environment files using `.env.example` and `npm run env:init` in `backend` for generated secrets. Set the same random `AI_SERVICE_KEY` in backend and AI service. Never share or commit real credentials.
 3. Double-click `start.bat` in the project root (Windows).
 
 `start.bat` checks the requirements, starts MongoDB if needed, prepares the database, starts all three services and opens http://localhost:5173. The first run takes several minutes because packages are downloaded.
 
-The app works without the optional credentials. Google login, password reset emails and a higher GitHub rate limit need them, as explained in the [Account Setup guide](docs/01-getting-started/ACCOUNT_SETUP.md).
+Development can run without optional external-service credentials. Email verification and reset use local console delivery when SMTP is absent; production requires working email delivery for registration. Google login and a higher GitHub rate limit need optional credentials, as explained in the [Account Setup guide](docs/01-getting-started/ACCOUNT_SETUP.md).
 
 For manual steps, optional features and troubleshooting, see the [Setup Guide](docs/01-getting-started/SETUP_GUIDE.md).
 
@@ -148,7 +150,9 @@ Each part has its own tests.
 
 - AI service: run `python -m pytest -q -rs` inside `ai-service` (with the virtual environment active).
 - Backend: run `npm test` inside `backend`. MongoDB must be running.
-- Frontend: no automated tests yet. Use `npm run build` inside `frontend` to check that it builds.
+- Frontend: run `npm --prefix frontend test` and `npm --prefix frontend run build` from the project root.
+
+Recorded on 6 December 2026: 63 AI tests, 45 backend tests and 76 frontend tests passed (184 total); the 16:37 full audit passed all 58 checks with no failures, warnings or skips. Frontend build and tests were rerun successfully at 17:25 after UI updates. These results are not a deployment guarantee. See [Development Status](docs/07-development/DEVELOPMENT_STATUS.md).
 
 The `qa` folder holds an audit script and the test cases. Exact commands are in the [Setup Guide](docs/01-getting-started/SETUP_GUIDE.md).
 
@@ -163,10 +167,16 @@ The `qa` folder holds an audit script and the test cases. Exact commands are in 
 - Repository code from GitHub is treated as untrusted and is never executed.
 - Secrets live only in environment files, which must never be committed.
 
+- Password-based registration creates an unverified account; a one-time email token is required before normal login. Verification links expire after 24 hours, and only the token hash is stored. Resending invalidates older verification tokens; the frontend has a 60-second resend guard and the backend rate-limits the endpoint.
+- Persistent rate limiting and failed-login account protection are implemented. The audit confirmed lockout persistence after restart.
+- Private upload storage uses AES-256-GCM encryption; the encryption key is required outside tests. ClamAV scanning is configurable in development and required in production. The audit exercised encrypted round trips and malware rejection.
+- Authenticated account deletion requires the current password and explicit confirmation, removes associated data and revokes sessions. Google-only users must set a password first through recovery.
+- Backend-to-AI requests use a matching 64-hex-character `AI_SERVICE_KEY` and `x-service-key` header; never expose the key to the frontend. Health checks can remain separate from protected analysis endpoints.
+
 ## Known limitations
 
 - Scores (role suitability, placement readiness, project scores) come from a hand-designed rubric. They are guidance, not hiring predictions, and have not been validated against real hiring outcomes.
-- Live GitHub and vulnerability lookups, real Google sign-in, real email sending and the local-model resume path still need testing with real services.
+- Live GitHub and vulnerability lookups, real Google sign-in, real SMTP verification and reset email delivery and the local-model resume path still need testing with real services.
 - Resume parsing needs recognisable section headings, multi-column layouts may be read in the wrong order, and non-Latin names are not supported.
 - Semantic matching falls back to TF-IDF similarity when sentence embeddings are not installed.
 
@@ -174,13 +184,13 @@ The complete list is in [Known Limitations](docs/06-quality/KNOWN_LIMITATIONS.md
 
 ## Roadmap
 
-- Forgot and reset password, Google login testing with real credentials
+- Verify real SMTP email verification and password recovery, and Google login with real credentials
 - Module 03: Adaptive Career Roadmap, built on skill gap priorities
 - Module 04: Study Planner, built on the task list
 - Module 06: Resume and Job Compatibility Analyzer
 - Detailed security fix recommendations
-- Swagger and OpenAPI documentation, frontend tests and deployment
-- Moving the AI service to FastAPI, spaCy, Sentence Transformers and PyMuPDF
+- Swagger/OpenAPI documentation, continued regression testing, bundle optimization and deployment
+- Evaluate optional AI service/library upgrades; the current implementation remains Starlette, Pydantic and scikit-learn
 
 ## Author
 

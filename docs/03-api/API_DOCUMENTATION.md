@@ -2,9 +2,9 @@
 
 Base path: /api (served by the Node backend). The browser only calls this API. The Python AI service is internal and is not listed here.
 
-Last updated: December 2026
+Last updated: 6 December 2026
 
-Important: this list follows the project design and the changes recorded in DEVELOPMENT_STATUS.md. Before final submission, compare every row with backend/src/routes (auth.ts, profile.ts, dashboard.ts, modules.ts) and fix any path or method that differs. Swagger documentation is still pending.
+Authentication routes below were checked against the supplied auth source. Other paths were cross-checked where visible in the supplied frontend; legacy rows not exercised by that client (such as `GET /skill-gap/latest`, `GET /resume/templates`, and `GET /dashboard/activities`) remain design references and require backend route verification. This is not a complete OpenAPI contract.
 
 ## General rules
 
@@ -12,15 +12,21 @@ Important: this list follows the project design and the changes recorded in DEVE
 - A user can only read and change their own data.
 - Request bodies are validated. Invalid input returns 400 with a clear message.
 - Other common codes: 404 not found, 409 duplicate (for example an email already registered), 413 file too large, 429 too many requests, 502 or 503 when the AI service is unavailable.
-- Responses are JSON.
+- Responses are generally JSON; file downloads return binary content and some successful mutations return HTTP 204.
 
 ## Authentication
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| POST | /api/auth/register | No | Create an account |
+| POST | /api/auth/register | No | Create unverified account; 201 with `verificationRequired`, `email`, `delivery`, `message` |
+| POST | /api/auth/verify-email | No | Consume one-time token; returns `verified`, `message` |
+| POST | /api/auth/resend-verification | No | Request new verification email using `email`; generic response |
 | POST | /api/auth/login | No | Login with email and password |
-| POST | /api/auth/google | No | Login with Google (authorization code with PKCE) |
+| GET | /api/auth/google | No | Begin Google OAuth |
+| GET | /api/auth/google/callback | OAuth state | Finish Google OAuth |
+| GET | /api/auth/google/link | Yes | Begin linking Google account |
+| GET | /api/auth/providers | No | Return enabled auth providers |
+| GET | /api/auth/session | Session-dependent | Session status |
 | POST | /api/auth/forgot-password | No | Send a password reset link |
 | POST | /api/auth/reset-password | No | Set a new password using a valid token |
 | POST | /api/auth/refresh | Refresh cookie | Rotate the refresh token and issue a new session |
@@ -28,7 +34,7 @@ Important: this list follows the project design and the changes recorded in DEVE
 | GET | /api/auth/me | Yes | Get the current user |
 | POST | /api/auth/change-password | Yes | Change password while logged in |
 
-The status file also mentions a session endpoint and account linking for Google. Add their exact paths after checking auth.ts.
+Additional authenticated endpoint: `DELETE /api/auth/account` with JSON `{ "currentPassword": "<password>", "confirmation": "DELETE" }`. On success returns 204 and clears cookies. Unverified password login is rejected; registration does not create a login session. Verification tokens are valid for 24 hours, reset tokens for 30 minutes. Resend and authentication routes are rate-limited.
 
 ## Profile
 
@@ -41,7 +47,17 @@ The status file also mentions a session endpoint and account linking for Google.
 | POST | /api/profile/resume-upload | Yes | Upload a PDF or DOCX resume |
 | POST | /api/profile/resume-extract | Yes | Extract data from an uploaded resume for review |
 
-Related endpoints exist for profile picture upload, listing uploaded resumes (resume drive), previewing a resume as images, and deleting a resume. Add their exact paths after checking profile.ts.
+Additional client-observed endpoints (authenticated):
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET/POST/DELETE | /api/profile/picture | Retrieve/upload/remove profile image |
+| GET | /api/profile/resumes | List resume drive |
+| GET | /api/profile/resumes/:id/file | Download stored resume |
+| DELETE | /api/profile/resumes/:id | Delete stored resume |
+| GET | /api/profile/skill-groups | Get domain-grouped skills |
+
+Preview image routes beyond these require checking `profile.ts`.
 
 ## Career Role Discovery
 
@@ -52,7 +68,7 @@ Related endpoints exist for profile picture upload, listing uploaded resumes (re
 | POST | /api/career/preferences | Yes | Save selected and prioritised roles |
 | GET | /api/career/preferences | Yes | Get saved roles |
 
-The role browser (all 44 roles) is also served by the backend. Add its path after checking modules.ts.
+The role browser uses `GET /api/career/roles` (authenticated).
 
 ## Skill Gap Analyzer
 
@@ -79,6 +95,8 @@ Errors to expect: invalid URL, private or missing repository (explains that auth
 | GET | /api/resume/templates | Yes | List the 3 layouts |
 | POST | /api/resume/generate | Yes | Generate a PDF from the chosen layout, sections and edited content |
 
+Additional client-observed routes: `GET /api/resume/draft` for profile-based draft and `POST /api/resume/preview` for page images. `POST /api/resume/generate` returns a PDF blob.
+
 ## Dashboard and tasks
 
 | Method | Path | Auth | Purpose |
@@ -86,11 +104,20 @@ Errors to expect: invalid URL, private or missing repository (explains that auth
 | GET | /api/dashboard/overview | Yes | Everything the dashboard needs: completion, readiness, roles, learning focus, evaluations, resume status |
 | GET | /api/dashboard/activities | Yes | Recent activity |
 
-Tasks (with description, date and time, status, midnight reset) replaced the earlier /api/dashboard/notifications routes. Add the task endpoints (list, create, update status, delete) after checking dashboard.ts.
+Tasks replaced the earlier notification routes. Client-observed endpoints (authenticated):
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /api/dashboard/tasks | List tasks |
+| POST | /api/dashboard/tasks | Create with `title`, `body`, `dueAt` |
+| PATCH | /api/dashboard/tasks/:id | Edit fields or set `done` |
+| DELETE | /api/dashboard/tasks/:id | Delete task |
+
+Task status and midnight behavior are derived by the application; see dashboard documentation.
 
 ## Health
 
-A health endpoint exists on the backend. Add its path after checking app.ts. The AI service has its own health check, used by the backend.
+`GET /api/health` reports backend/database health. The internal Python service exposes `GET /health`; protected analysis calls require the service key.
 
 ## Inactive modules
 

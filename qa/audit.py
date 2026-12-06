@@ -163,6 +163,9 @@ class World:
         self._ai = self._api = self._web = None
         self.failed = {}
         self.db = f"evoltrixa_qa_{secrets.token_hex(4)}"
+        self.ai_key = secrets.token_hex(32)
+        self.jwt_key = secrets.token_hex(32)
+        self.file_key = secrets.token_hex(32)
         self.ai_port = free_port()
         self.api_port = free_port()
 
@@ -181,14 +184,14 @@ class World:
                 self._ai.start()  # it crashed in an earlier test
             if not self._ai:
                 python_modules()
-                env = {**os.environ, "OSV_DISABLED": "1", "AI_SERVICE_KEY": "", "GITHUB_TOKEN": "", "RESUME_LLM_MODEL": "", "GITHUB_LLM_MODEL": ""}
+                env = {**os.environ, "OSV_DISABLED": "1", "AI_SERVICE_KEY": self.ai_key, "GITHUB_TOKEN": "", "RESUME_LLM_MODEL": "", "GITHUB_LLM_MODEL": ""}
                 self._ai = Server([sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(self.ai_port), "--log-level", "warning"], AI, env, self.ai_port, "/health").start()
             return self._ai
         return self.once("ai", make)
 
     def node_env(self):
-        return {**os.environ, "MONGODB_URI": f"mongodb://127.0.0.1:27017/{self.db}", "JWT_SECRET": secrets.token_hex(32), "PORT": str(self.api_port),
-                "AI_SERVICE_URL": f"http://127.0.0.1:{self.ai_port}", "AI_SERVICE_KEY": "", "FRONTEND_URL": "http://localhost:5173",
+        return {**os.environ, "MONGODB_URI": f"mongodb://127.0.0.1:27017/{self.db}", "JWT_SECRET": self.jwt_key, "FILE_ENCRYPTION_KEY": self.file_key, "PORT": str(self.api_port),
+                "AI_SERVICE_URL": f"http://127.0.0.1:{self.ai_port}", "AI_SERVICE_KEY": self.ai_key, "TRUST_PROXY": "0", "CLAMAV_ENABLED": "true", "CLAMAV_REQUIRED": "true", "CLAMAV_HOST": "127.0.0.1", "CLAMAV_PORT": "3310", "FRONTEND_URL": "http://localhost:5173",
                 "NODE_ENV": "development", "SMTP_HOST": "", "SMTP_USER": "", "SMTP_PASS": "", "GOOGLE_CLIENT_ID": "", "GOOGLE_CLIENT_SECRET": ""}
 
     def tsx(self):
@@ -198,7 +201,7 @@ class World:
         return [shutil.which("node"), str(cli)]
 
     def api(self, fresh=False):
-        """fresh=True restarts the backend, which resets its in-memory rate limiters."""
+        """fresh=True isolates counters between independent scenarios in the QA database."""
         def make():
             tsx = self.tsx()
             with socket.socket() as s:
@@ -211,23 +214,70 @@ class World:
                 if code:
                     raise Skip("could not prepare the QA database: " + tail(out))
                 self._api = Server([*tsx, "src/server.ts"], BACKEND, env, self.api_port, "/api/health")
+                if fresh:
+                    self.reset_limits()
                 self._api.start()
             elif fresh or self._api.proc.poll() is not None:
                 self._api.stop()
+                if fresh:
+                    self.reset_limits()
                 self._api.start()
             return self._api
         return self.once("api", make)
 
+    def reset_limits(self, include_accounts=True):
+        # Use the actual Mongoose models, not guessed collection names.
+        # Only the disposable QA database may be modified.
+        need(re.fullmatch(r"evoltrixa_qa_[a-f0-9]{8}", self.db), "invalid QA database")
+        js = """const m=require('mongoose');
+const {RateLimitCounter,LoginAttempt}=require('./src/models');
+(async()=>{
+const n=process.env.QA_RESET_DB;
+if(!/^evoltrixa_qa_[a-f0-9]{8}$/.test(n||''))throw Error('invalid QA database');
+await m.connect('mongodb://127.0.0.1:27017/'+n);
+try {
+const models=[RateLimitCounter];
+if(process.env.QA_RESET_ACCOUNTS==='1')models.push(LoginAttempt);
+for(const model of models){
+if(model.db.name!==n)throw Error('wrong database');
+await model.deleteMany({});
+if(await model.countDocuments({})!==0)throw Error('counter reset failed');
+}
+} finally {await m.disconnect();}
+})().catch(e=>{console.error(e.message);process.exitCode=1})"""
+        env = {**self.node_env(), "QA_RESET_DB": self.db,
+               "QA_RESET_ACCOUNTS": "1" if include_accounts else "0"}
+        code, out = run([*self.tsx(), "-e", js], BACKEND, 30, env)
+        need(code == 0, "could not isolate QA rate limit counters: " + tail(out, 5))
+
+    def verification_token(self, start):
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            found = re.search(r"/verify-email[#?]token=([\w-]+)", "".join(self._api.log[start:]))
+            if found:
+                return found[1]
+            time.sleep(.05)
+        raise AssertionError("verification link missing from isolated backend console")
+
     def client(self):
         return Client(self.api().url + "/api")
 
-    def user(self):
+    def register(self):
         c = self.client()
         email = f"qa_{secrets.token_hex(6)}@example.com"
         password = "Qa" + secrets.token_hex(6) + "9x"
+        start = len(self._api.log)
         r = c.call("POST", "/auth/register", {"fullName": "Qa Tester", "email": email, "password": password, "confirmPassword": password, "acceptTerms": True})
         need(r.status == 201, f"could not create a test user: {r}")
+        need(r.json().get("verificationRequired") is True and not c.cookies, "signup bypassed verification")
         c.email, c.password = email, password
+        return c, self.verification_token(start)
+
+    def user(self):
+        c, token = self.register()
+        expect(c.call("POST", "/auth/verify-email", {"token": token}), 200)
+        expect(c.call("POST", "/auth/login", {"email": c.email, "password": c.password}), 200)
+        need(bool(c.cookies), "verified login did not issue cookies")
         return c
 
     def close(self):
@@ -341,12 +391,12 @@ def _():
 def _(): return npm_script(FRONTEND, "build")
 
 
-@check("SUITE-05", "suite", "medium", "Frontend has automated tests", "at least one *.test.ts(x) file", "Add component and flow tests.")
+@check("SUITE-05", "suite", "medium", "Frontend automated tests", "test files exist and npm test exits 0", "Fix component and flow tests.", slow=True)
 def _():
     found = list((FRONTEND / "src").rglob("*.test.ts*"))
     if not found:
         raise Warn("no frontend tests exist; UI regressions are only caught by hand")
-    return f"{len(found)} test files"
+    return f"{len(found)} test files\n" + npm_script(FRONTEND, "test")
 
 
 def npm_audit(folder):
@@ -375,19 +425,85 @@ def _(): return npm_audit(FRONTEND)
 
 
 # ---------------------------------------------------------------- labelled data (fictional)
-DOMAIN_SET = {
-    "Programming Languages": "OCaml, F#, Zig, Nim, Prolog, Pascal, Bash scripting, PowerShell scripting",
-    "Web Development": "Remix, Astro, Ember.js, Backbone.js, Gatsby, Fastify, Koa, HTMX",
-    "Databases": "Amazon Aurora, Memcached, RethinkDB, TimescaleDB, ScyllaDB, SQL Server, H2 database, Realm DB",
-    "AI and Machine Learning": "Gradient Boosting, Support Vector Machines, Autoencoders, Object Detection, LangGraph, Stable Diffusion, MLflow, Naive Bayes",
-    "Data Analytics": "Metabase, Apache Superset, MicroStrategy, Google Sheets analysis, Statistical Reporting, Alteryx",
-    "Cloud and DevOps": "Prometheus, Grafana, Helm charts, DigitalOcean, CircleCI, Pulumi, Azure Functions, Cloudflare Workers",
-    "Tools and Platforms": "WebStorm, Insomnia API client, Yarn, Asana, GitKraken, Android Studio",
-    "Security and Networking": "OWASP ZAP, Firewall configuration, Splunk SIEM, Nessus, OSINT, TCP/IP",
-    "Embedded and IoT": "Raspberry Pi, STM32, MQTT, ESP32 programming, RTOS",
-    "Design": "CorelDRAW, Wireframing tools, Motion graphics, Lightroom, Affinity Designer",
-    "Soft Skills": "Time management, Public speaking, Critical thinking, Collaboration",
+# Benchmark v2: hand-labelled, frozen before evaluation. Do not train on these names.
+# Some technologies span multiple domains; labels reflect their primary use here.
+DOMAIN_SET_V2 = {
+    "Programming Languages": "Ada, Racket, Crystal language, D language, Smalltalk, Scheme, Elm language, Standard ML, Tcl, AWK, Idris, Mercury language",
+    "Web Development": "Phoenix framework, Preact, Lit web components, Alpine.js, SolidJS, Qwik, Hono framework, ElysiaJS, StimulusJS, Wicket framework, Play web framework, Web component development",
+    "Databases": "DuckDB, Firebird database, ArangoDB, RavenDB, TiDB, SurrealDB, OrientDB, Percona Server, YugabyteDB, Apache Derby, Columnar databases, Database replication",
+    "AI and Machine Learning": "Contrastive learning, Diffusion models, Semantic segmentation, Image classification, Speech recognition, Model distillation, Gradient descent optimization, Bayesian neural networks, Few shot learning, Multi agent reinforcement learning, Model quantization, Gaussian mixture models",
+    "Data Analytics": "Cohort analysis, Funnel analytics, A/B test analysis, Exploratory statistical analysis, Dimensional modeling, Data profiling, Apache Pig, Pentaho BI, Domo analytics, Sisense, KNIME analytics, Data quality reporting",
+    "Cloud and DevOps": "OpenTofu, Crossplane, FluxCD, Tekton pipelines, Buildkite, OpenShift, Nomad orchestration, Podman, Cloud cost optimization, Container image management, Cloud infrastructure provisioning, Continuous delivery pipelines",
+    "Core Computer Science": "Automata theory, Graph traversal algorithms, Deadlock prevention, Virtual memory management, Cache coherence, Binary search trees, Computational complexity analysis, Compiler optimization, Process scheduling, Software architecture patterns, Recursion, Unit testing",
+    "Tools and Platforms": "Kate editor, Geany IDE, DBeaver client, Fork git client, SourceTree, Mercurial, Fossil version control, JetBrains Rider, CodeLite, Emacs, Vim editor, Team collaboration software",
+    "Mobile Development": "Android ViewBinding, Android Room persistence, iOS UIKit, Android WorkManager, iOS Core Data, Android app localization, Android activity lifecycle, iOS application testing, Android navigation component, Mobile app performance optimization, iOS TestFlight, Mobile app accessibility",
+    "Security and Networking": "Suricata IDS, Snort IDS, YARA rules, Network traffic analysis, Security incident response planning, TLS certificate management, Network packet analysis, Security hardening, Endpoint detection and response, IP subnetting, BGP routing, Security risk assessment",
+    "Embedded and IoT": "Zephyr RTOS, FreeRTOS, LoRaWAN, Modbus protocol, PIC microcontroller programming, MicroPython firmware, Embedded device drivers, Real time embedded systems, Sensor calibration, ARM assembly firmware, Embedded Linux board support, IoT device provisioning",
+    "Design": "Inkscape, GIMP, Penpot, Axure RP, Balsamiq, Krita, Adobe InDesign, Usability design, Information architecture design, Visual hierarchy, Interface prototyping, Accessible interaction design",
+    "Business and Management": "Supply chain management, Procurement planning, Business process mapping, Financial forecasting, Cost accounting, Sales pipeline management, Brand strategy, Product pricing, Inventory management, Business continuity planning, Portfolio management, Customer acquisition strategy",
+    "Soft Skills": "Patience, Resilience, Emotional intelligence, Assertiveness, Giving constructive feedback, Dependability, Accountability, Curiosity, Tact, Self discipline, Stress management, Cross cultural communication",
 }
+
+UNKNOWN_SKILLS_V2 = (
+    "zzqxv", "qrmzpt", "vbnxqj", "plmxzv", "qzxkvr", "tqzvnm",
+    "mivorpex", "zunqelix", "bravonqet", "xelvurniq", "qumzepto", "norbixul",
+)
+
+
+
+# Frozen v3 holdout, authored after training was frozen. Do not train on these names.
+DOMAIN_SET = {'Programming Languages': 'ALGOL, Modula-2, Oberon, BASIC, QBasic, Nimrod language, Haxe, Dylan, Fantom, J '
+                          'programming language, APL, Red language, Io language, Squirrel language, Vala, Nix '
+                          'expression language',
+ 'Web Development': 'CakePHP, Symfony, CodeIgniter, Yii framework, Strapi CMS, Drupal, Eleventy, Hugo static site '
+                    'generator, SvelteKit, Deno Fresh, Tornado web framework, Zustand state management, browser '
+                    'cookies, web push notifications, HTML forms, CSS selectors',
+ 'Databases': 'IBM Db2, Informix, Teradata, SingleStore, VoltDB, HSQLDB, Berkeley DB, LevelDB, RocksDB, Apache '
+              'Ignite, ClickHouse, SQL window functions, database locking, database sharding, SQL views, database '
+              'constraints',
+ 'AI and Machine Learning': 'Perceptron, Hopfield networks, Boltzmann machines, Q learning, Policy gradient '
+                            'methods, Beam search decoding, Tokenization, Word embeddings, Named entity '
+                            'recognition, Semantic similarity, Anomaly detection models, Image captioning, Neural '
+                            'style transfer, Model pruning, Knowledge distillation, Multi label classification',
+ 'Data Analytics': 'Apache NiFi, Talend, Informatica PowerCenter, IBM DataStage, Google Looker Studio, Dundas BI, '
+                   'Zoho Analytics, SAS Visual Analytics, RFM analysis, Basket analysis, Frequency distributions, '
+                   'Descriptive statistics, Data reconciliation, Data lineage tracking, ETL workflows, Analytical '
+                   'data marts',
+ 'Cloud and DevOps': 'AWS CodePipeline, AWS CodeBuild, Azure Pipelines, Google Cloud Build, Google Cloud Run, '
+                     'Amazon ECS, Amazon EKS, OpenStack, Cloud Foundry, LXC containers, Kustomize, Istio service '
+                     'mesh, Linkerd service mesh, Blue green deployments, Canary deployments, Cloud autoscaling',
+ 'Core Computer Science': 'AVL trees, Red black trees, B trees, Dijkstra shortest path, Bellman Ford algorithm, '
+                          'Topological sorting, Amortized analysis, Pumping lemma, Context free grammars, Lexical '
+                          'analysis, Instruction pipelining, CPU interrupts, Page replacement, Semaphore '
+                          'synchronization, Race conditions, Formal verification',
+ 'Tools and Platforms': 'GNU Make, CMake, Meson build system, Bazel build tool, SCons, Ninja build tool, GNU '
+                        'debugger, Valgrind, WiX toolset, JupyterLab, Spyder IDE, Eclipse Che, Apache Ant, JFrog '
+                        'Artifactory, SonarQube, Redmine',
+ 'Mobile Development': 'Android RecyclerView, Android LiveData, Android ViewModel, Android DataStore, Android '
+                       'intents, Android content providers, Android broadcast receivers, Android app widgets, iOS '
+                       'Combine framework, iOS Core Animation, iOS Core Location, iOS WidgetKit, iOS StoreKit, '
+                       'iOS MapKit, iOS background tasks, Mobile deep linking',
+ 'Security and Networking': 'IPsec tunnels, WireGuard VPN, Kerberos authentication, RADIUS authentication, SAML '
+                            'federation, Network address translation, OSPF routing, VLAN trunking, Packet '
+                            'filtering, Public key cryptography, Security log correlation, Certificate pinning, '
+                            'DNSSEC validation, Network access control, Password hashing, Secure socket protocols',
+ 'Embedded and IoT': 'ARM TrustZone, 8051 microcontroller, MSP430 microcontroller, AVR assembly, RP2040 '
+                     'microcontroller, JTAG debugging, SWD debugging, PWM control, ADC interfacing, DAC '
+                     'interfacing, I2S audio protocol, One Wire protocol, Zigbee mesh networks, CoAP protocol, '
+                     'Embedded bootloaders, Watchdog timers',
+ 'Design': 'Adobe Animate, Adobe Audition, Adobe Substance Painter, Affinity Photo, Affinity Publisher, SketchUp '
+           'modeling, Rhino 3D, Figma component variants, Design tokens, Grid composition, Iconography, Color '
+           'palettes, Typeface pairing, Storyboarding, Accessibility contrast design, User journey mapping',
+ 'Business and Management': 'Break even analysis, Cash flow forecasting, Balance sheet analysis, Working capital '
+                            'management, Demand planning, Supplier evaluation, Contract negotiation, Customer '
+                            'retention strategy, Competitor analysis, Market positioning, Sales forecasting, '
+                            'Business model canvas, Lean operations, OKR planning, Cost benefit analysis, Change '
+                            'management',
+ 'Soft Skills': 'Diplomacy, Humility, Tolerance, Compassion, Honesty, Trustworthiness, Optimism, Self confidence, '
+                'Self reflection, Listening attentively, Expressing ideas clearly, Receiving feedback, Building '
+                'rapport, Supporting colleagues, Managing emotions, Resolving disagreements'}
+
+UNKNOWN_SKILLS = ('zafqmir', 'qxvotal', 'nexqvub', 'pralxoq', 'jivqzun', 'wexqplim', 'qovzetr', 'vramqix', 'xuqnelo', 'ziptavq', 'krelqox', 'mavzqit')
 
 
 def persona(skills, *projects):
@@ -463,24 +579,63 @@ def _():
     return f"{acc:.1%} of {len(rows)} (this is lookup, not learning)"
 
 
-@check("ML-02", "ml", "medium", "Skill domain classifier: unseen skill names", "accuracy >= 60% (WARN 40-60%) on names absent from catalogue and training examples",
-       "Add far more labelled examples, or use embeddings; keep a held-out test set.")
+@check("ML-02", "ml", "medium", "Skill domain classifier: unseen skill names",
+       "accuracy >= 60% (WARN 40-60%) on >= 150 unseen names, >= 10 per domain; unknown rejection >= 80%",
+       "Improve training on separate development examples; keep this benchmark frozen and use a new independent test set after tuning.")
 def _():
     python_modules()
     from app.shared import domains, taxonomy
-    seen = {n.lower() for n in domains.model()[1]} | {a.lower() for n, s in taxonomy.skills().items() for a in [n, *s["synonyms"]]}
-    rows = [(n.strip(), d) for d, names in DOMAIN_SET.items() for n in names.split(",") if n.strip().lower() not in seen]
-    results = [(n, d, domains.classify(n)["domain"]) for n, d in rows]
-    right = sum(d == got for _, d, got in results)
-    unsure = sum(got == "Other" for *_, got in results)
-    wrong = len(results) - right - unsure
-    acc = right / len(results)
-    METRICS["domain_unseen"] = dict(tested=len(results), accuracy=round(acc, 3), left_as_other=unsure, confidently_wrong=wrong,
-                                    precision_when_answering=round(right / max(1, right + wrong), 3))
-    examples = "; ".join(f"{n}: expected {d}, got {got}" for n, d, got in results if got not in (d, "Other"))[:600]
-    evidence = f"accuracy {acc:.1%} on {len(results)}; {unsure} left as Other; {wrong} wrong. {examples}"
-    if acc < 0.4:
-        raise AssertionError(evidence)
+    normalize = domains.normalize_key
+    catalogue = taxonomy.skills()
+    seen = {normalize(n) for n in domains.model()[1]} | {
+        normalize(a) for n, skill in catalogue.items() for a in [n, *skill["synonyms"]]
+    }
+    expected_domains = set(domains.DOMAINS) - {"Other"}
+    need(set(DOMAIN_SET) == expected_domains, "benchmark domain coverage mismatch")
+    candidates = [(n.strip(), d) for d, names in DOMAIN_SET.items() for n in names.split(",")]
+    need(len({normalize(n) for n, _ in candidates}) == len(candidates), "duplicate benchmark names")
+    def overlaps(name):
+        return normalize(name) in seen or normalize(taxonomy.normalize(name)) in seen
+    excluded = [n for n, _ in candidates if overlaps(n)]
+    rows = [(n, d) for n, d in candidates if not overlaps(n)]
+    counts = {d: sum(label == d for _, label in rows) for d in DOMAIN_SET}
+    METRICS["domain_benchmark_coverage"] = dict(version=3, candidates=len(candidates), tested=len(rows), excluded=excluded, by_domain=counts)
+    need(not excluded and len(rows) >= 150 and min(counts.values()) >= 10,
+         f"held-out set contaminated or too small: {len(rows)} samples; per-domain counts {counts}; excluded {excluded}")
+    results = []
+    for name, expected in rows:
+        prediction = domains.classify(name)
+        results.append(dict(name=name, expected=expected, predicted=prediction["domain"],
+                            method=prediction["method"], confidence=prediction["confidence"]))
+    need(not any(r["method"] == "catalogue" for r in results), "catalogue leakage into unseen benchmark")
+    def stats(items):
+        total = len(items)
+        right = sum(r["expected"] == r["predicted"] for r in items)
+        unsure = sum(r["predicted"] == "Other" for r in items)
+        wrong = total - right - unsure
+        return dict(tested=total, accuracy=round(right / total, 3) if total else None,
+                    left_as_other=unsure, confidently_wrong=wrong,
+                    precision_when_answering=round(right / (right + wrong), 3) if right + wrong else None,
+                    coverage=round((right + wrong) / total, 3) if total else None)
+    overall = stats(results)
+    # Non-rule subset includes low-confidence ML abstentions, not just accepted predictions.
+    ml_rows = [r for r in results if r["method"] in ("model", "unknown")]
+    rule_rows = [r for r in results if r["method"] == "rule"]
+    need(len(ml_rows) >= 100, "too few non-rule samples for meaningful ML evaluation")
+    unknown = [domains.classify(n) for n in UNKNOWN_SKILLS]
+    need(not any(overlaps(n) for n in UNKNOWN_SKILLS), "unknown-name benchmark overlaps training")
+    rejected = sum(r["domain"] == "Other" for r in unknown)
+    unknown_rate = rejected / len(unknown)
+    METRICS["domain_unseen"] = dict(**overall,
+        by_domain={d: stats([r for r in results if r["expected"] == d]) for d in DOMAIN_SET},
+        rule_subset=stats(rule_rows), ml_subset=stats(ml_rows),
+        unknown_rejection=dict(tested=len(unknown), rejected=rejected, rate=round(unknown_rate, 3), predictions=unknown),
+        incorrect=[r for r in results if r["expected"] != r["predicted"]])
+    acc = sum(r["expected"] == r["predicted"] for r in results) / len(results)
+    evidence = (f"accuracy {acc:.1%} on {len(results)}; {overall['left_as_other']} left as Other; "
+                f"{overall['confidently_wrong']} wrong; ML subset {stats(ml_rows)}; "
+                f"unknown rejection {rejected}/{len(unknown)}; excluded {len(excluded)} overlaps")
+    need(acc >= 0.4 and unknown_rate >= 0.8, evidence)
     if acc < 0.6:
         raise Warn(evidence)
     return evidence
@@ -699,7 +854,7 @@ def _():
 
 # ---------------------------------------------------------------- AI service over HTTP
 def ai(method, path, data=None, raw=None, timeout=60):
-    return Client(W.ai().url).call(method, path, data, raw, timeout=timeout)
+    return Client(W.ai().url).call(method, path, data, raw, headers={"x-service-key": W.ai_key}, timeout=timeout)
 
 
 SIMPLE = {"profile": {"full_name": "Asha", "skills": [{"name": "Python", "level": 3}, {"name": "SQL"}]}}
@@ -775,12 +930,20 @@ def _():
     return "10 URLs refused"
 
 
-@check("AI-06", "ai", "medium", "AI service requires a shared key", "AI_SERVICE_KEY is set for both services", "Set the same random AI_SERVICE_KEY in ai-service/.env and backend/.env, especially before deployment.")
+@check("AI-06", "ai", "medium", "AI service requires a shared key", "matching 64-hex keys; missing/wrong key denied; correct key accepted", "Set the same random AI_SERVICE_KEY in ai-service/.env and backend/.env, especially before deployment.")
 def _():
-    read = lambda p: re.search(r"(?m)^AI_SERVICE_KEY=(\S+)", p.read_text()) if p.exists() else None
-    if not (read(AI / ".env") and read(BACKEND / ".env")):
-        raise Warn("no key configured: any program on this computer can call the AI service directly")
-    return "configured"
+    def read(p):
+        if not p.exists(): return ""
+        matches = re.findall(r"(?m)^AI_SERVICE_KEY=([^\r\n]*)", p.read_text("utf-8-sig"))
+        return matches[0].strip().strip("\"'") if len(matches) == 1 else ""
+    a, b = read(AI / ".env"), read(BACKEND / ".env")
+    need(bool(re.fullmatch(r"[a-fA-F0-9]{64}", a)) and a == b, "missing, invalid or mismatched service keys")
+    c = Client(W.ai().url)
+    expect(c.call("GET", "/health"), 200)
+    for headers in ({}, {"x-service-key": "invalid"}):
+        expect(c.call("POST", "/career/recommend", SIMPLE, headers=headers), 401)
+    expect(ai("POST", "/career/recommend", SIMPLE), 200)
+    return "configuration matches; unauthorized requests denied"
 
 
 @check("AI-07", "ai", "medium", "Large but valid profile stays responsive", "a 200 KB profile renders in under 15s", "Limit list lengths and description sizes in the schema.")
@@ -822,7 +985,7 @@ def _():
     u = W.user()
     c = W.client()
     r = expect(c.call("POST", "/auth/login", {"email": u.email, "password": u.password}), 200)
-    need(len(c.set_cookie) >= 2 and all("HttpOnly" in x and "SameSite=Strict" in x for x in c.set_cookie), str(c.set_cookie)[:200])
+    need(len(c.set_cookie) >= 2 and all("HttpOnly" in x and "SameSite=Strict" in x for x in c.set_cookie), "authentication cookie security attributes missing")
     need("token" not in r.body.decode().lower() and "password" not in r.body.decode().lower(), "secrets in response body")
     stolen = dict(c.cookies)
     expect(c.call("POST", "/auth/logout"), 204)
@@ -844,10 +1007,11 @@ def _():
               ("POST", "/profile/resume-extract"), ("POST", "/auth/change-password"), ("GET", "/auth/google/link")]
     open_ = []
     for cookie in ({}, {"access": forged}):
+        W.reset_limits()
         for method, path in routes:
             c = W.client(); c.cookies = dict(cookie)
             r = c.call(method, path, {} if method != "GET" else None)
-            if r.status not in (401, 429):
+            if r.status != 401:
                 open_.append(f"{method} {path} -> {r.status}")
     need(not open_, "; ".join(open_))
     return f"{len(routes)} routes protected"
@@ -969,12 +1133,19 @@ def _():
 @check("API-12", "api", "critical", "Brute-force protection", "repeated wrong logins reach 429 within 40 attempts", "Rate limit by IP and account.")
 def _():
     W.api(fresh=True)
-    codes = [W.client().call("POST", "/auth/login", {"email": "x@example.com", "password": "Wrong1234"}).status for _ in range(40)]
+    codes = [W.client().call("POST", "/auth/login", {"email": f"qa_brute_{i}@example.com", "password": "Wrong1234"}).status for i in range(40)]
+    need(all(c in (401, 429) for c in codes), f"unexpected login status: {sorted(set(codes))}")
+    need(codes[0] == 401, "brute-force scenario started with an exhausted limiter")
     need(429 in codes, f"never limited: {sorted(set(codes))}")
+    first_limited = codes.index(429)
+    need(all(c == 401 for c in codes[:first_limited]) and all(c == 429 for c in codes[first_limited:]), "inconsistent rate-limit sequence")
     spoof = W.client().call("POST", "/auth/login", {"email": "x@example.com", "password": "Wrong1234"}, headers={"x-forwarded-for": "8.8.8.8"})
     need(spoof.status == 429, "X-Forwarded-For bypasses the limit")
-    W.api(fresh=True)
-    return f"limited after {codes.index(429)} attempts (counter is in memory and resets on restart)"
+    server = W.api()
+    server.stop()
+    server.start()
+    expect(W.client().call("POST", "/auth/login", {"email": "x@example.com", "password": "Wrong1234"}), 429)
+    return f"limited on attempt {codes.index(429) + 1}; persisted across restart"
 
 
 @check("API-13", "api", "high", "Security headers and error hygiene", "nosniff, CSP present, no X-Powered-By, 404 without stack trace", "Keep helmet; never return stacks.")
@@ -1020,42 +1191,78 @@ def _():
     return "clean"
 
 
-@check("SEC-03", "sec", "medium", "Email ownership is verified at signup", "new password accounts confirm their address", "Send a verification link before trusting the email.")
+@check("SEC-03", "sec", "high", "Email ownership is verified at signup", "unverified login denied; token works once", "Require email verification.")
 def _():
-    if not re.search(r"emailVerified|verify-email", "".join(t for _, t in sources(BACKEND / "src"))):
-        raise Warn("anyone can register with another person's email address")
-    return "present"
+    W.api(fresh=True)
+    c, token = W.register()
+    credentials = {"email": c.email, "password": c.password}
+    expect(c.call("POST", "/auth/login", credentials), 403)
+    expect(c.call("POST", "/auth/verify-email", {"token": token}), 200)
+    expect(c.call("POST", "/auth/verify-email", {"token": token}), 400)
+    expect(c.call("POST", "/auth/login", credentials), 200)
+    return "verification enforced"
 
 
-@check("SEC-04", "sec", "medium", "Users can delete their account and data", "an account deletion route exists", "Add deletion that removes records and stored files (privacy).")
+@check("SEC-04", "sec", "high", "Users can delete their account and data", "authenticated deletion revokes session and removes account", "Remove associated records and files.")
 def _():
-    if not re.search(r"delete\([\"']/(account|me)\b", "".join(t for _, t in sources(BACKEND / "src"))):
-        raise Warn("no account deletion; uploaded resumes and profiles cannot be erased by the user")
-    return "present"
+    W.api(fresh=True)
+    c = W.user()
+    expect(c.call("DELETE", "/auth/account", {"currentPassword": c.password, "confirmation": "NO"}), 422)
+    expect(c.call("DELETE", "/auth/account", {"currentPassword": c.password, "confirmation": "DELETE"}), 204)
+    expect(c.call("GET", "/auth/me"), 401)
+    expect(c.call("POST", "/auth/login", {"email": c.email, "password": c.password}), 401)
+    return "account and session removed; associated-record cleanup covered by backend suite"
 
 
-@check("SEC-05", "sec", "medium", "Files are protected at rest and scanned", "uploads are encrypted or malware scanned", "Before public deployment, add scanning and encrypted storage.")
+@check("SEC-05", "sec", "high", "Files are protected at rest and scanned", "encrypted upload round trip; scanner rejects standard test signature", "Enable encryption and required ClamAV scanning.")
 def _():
-    if not re.search(r"createCipheriv|clamav|virus", "".join(t for _, t in sources(BACKEND / "src")), re.I):
-        raise Warn("uploads are stored unencrypted on local disk without malware scanning")
-    return "present"
+    W.api(fresh=True)
+    c = W.user()
+    data = next(resumes())[1]
+    rid = expect(c.upload("/profile/resume-upload", "resume", "qa.pdf", data), 201).json()["resume"]["id"]
+    need(expect(c.call("GET", f"/profile/resumes/{rid}/file"), 200).body == data, "download differs from upload")
+    js = """const m=require('mongoose'),fs=require('fs'),p=require('path');(async()=>{
+await m.connect('mongodb://127.0.0.1:27017/'+process.argv[1]);
+const r=await m.connection.db.collection('resumes').findOne({_id:new m.Types.ObjectId(process.argv[2])});
+if(!r||!r.storedFile)throw Error('missing record');
+const b=fs.readFileSync(p.join('storage','resumes',p.basename(r.storedFile)));
+if(b.subarray(0,8).toString()!=='EVOLENC1')throw Error('not encrypted');await m.disconnect()})().catch(()=>process.exit(1))"""
+    code, _ = run(["node", "-e", js, W.db, rid], BACKEND, 30)
+    need(code == 0, "stored resume lacks encrypted header")
+    # Direct scanner test uses the exact standard signature, not an invalid PDF.
+    js = """(async()=>{const {scanFile}=require('./src/services/malware');
+const b=Buffer.from('X5O!P%@AP[4'+String.fromCharCode(92)+'PZX54(P^)7CC)7}$'+'EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*');
+try{await scanFile(b)}catch(e){if(e.message.includes('failed the security scan'))return;throw e}throw Error('scanner accepted signature')})().catch(()=>process.exit(1))"""
+    code, _ = run([*W.tsx(), "-e", js], BACKEND, 60, W.node_env())
+    need(code == 0, "standard antivirus test signature was not rejected")
+    return "encrypted round trip and malware rejection"
 
 
-@check("SEC-06", "sec", "medium", "Rate limits survive restarts and multiple servers", "limiter uses a shared store", "Use a Redis or Mongo store in production.")
+@check("SEC-06", "sec", "high", "Rate limits survive restarts and multiple servers", "account lockout persists after restart; shared store tests pass in backend suite", "Use a persistent store and account protection.")
 def _():
-    text = "".join(t for _, t in sources(BACKEND / "src"))
-    if "rateLimit(" in text and not re.search(r"store\s*:", text):
-        raise Warn("rate limit counters live in memory; also no per-account lockout")
-    return "shared store"
+    server = W.api(fresh=True)
+    c = W.user()
+    for _ in range(4):
+        expect(W.client().call("POST", "/auth/login", {"email": c.email, "password": "Wrong1234"}), 401)
+    expect(W.client().call("POST", "/auth/login", {"email": c.email, "password": "Wrong1234"}), 401, 429)
+    credentials = {"email": c.email, "password": c.password}
+    # Isolate account lockout from the IP limiter, retaining login attempts.
+    W.reset_limits(include_accounts=False)
+    r = expect(W.client().call("POST", "/auth/login", credentials), 429)
+    need(r.json().get("error", {}).get("code") == "account_locked", "blocked by something other than account lockout")
+    server.stop(); server.start()
+    W.reset_limits(include_accounts=False)
+    r = expect(W.client().call("POST", "/auth/login", credentials), 429)
+    need(r.json().get("error", {}).get("code") == "account_locked", "account lock did not persist")
+    return "account lock persisted across restart"
 
 
-@check("SEC-07", "sec", "medium", "Production configuration", "proxy trust and HTTPS cookies are configured for deployment", "Set 'trust proxy' correctly and serve over HTTPS before deploying.")
+@check("SEC-07", "sec", "medium", "Production configuration", "proxy trust and HTTPS cookies are configured for deployment", "Set trust proxy correctly and serve over HTTPS.")
 def _():
     text = "".join(t for _, t in sources(BACKEND / "src"))
     need("secure: env.NODE_ENV" in text, "cookies are never marked Secure")
-    if "trust proxy" not in text:
-        raise Warn("behind a reverse proxy all users would share one rate limit (trust proxy is not set)")
-    return "set"
+    need("trust proxy" in text and "TRUST_PROXY" in text, "proxy configuration missing")
+    return "configuration present; actual deployment topology and HTTPS not tested"
 
 
 # ---------------------------------------------------------------- frontend
@@ -1065,7 +1272,7 @@ def _():
     if not dist.exists():
         raise Skip("frontend/dist does not exist (build first)")
     text = "".join(t for p, t in ((p, p.read_text("utf-8", "replace")) for p in dist.rglob("*.js")))
-    hits = [n for n in ("JWT_SECRET", "SMTP_PASS", "GOOGLE_CLIENT_SECRET", "MONGODB_URI") if n in text]
+    hits = [n for n in ("JWT_SECRET", "SMTP_PASS", "GOOGLE_CLIENT_SECRET", "MONGODB_URI", "AI_SERVICE_KEY", "FILE_ENCRYPTION_KEY") if n in text]
     need(not hits, ", ".join(hits))
     size = sum(p.stat().st_size for p in dist.rglob("*") if p.suffix in (".js", ".css")) / 1024
     METRICS["bundle_kb"] = round(size)
@@ -1096,7 +1303,7 @@ def _():
         except Exception as e:
             raise Skip(f"no browser available: {str(e)[:150]}")
         for width in (320, 375, 1280):
-            for path in ("/", "/login", "/signup", "/forgot-password", "/reset-password", "/dashboard", "/no-such-page"):
+            for path in ("/", "/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/dashboard", "/no-such-page"):
                 page = browser.new_page(viewport={"width": width, "height": 800})
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
@@ -1113,7 +1320,7 @@ def _():
         browser.close()
     METRICS["dev_page_load_ms_median"] = round(statistics.median(timings))
     need(not problems, " | ".join(problems[:8]))
-    return "21 page loads clean (logged-out pages, mocked API)"
+    return "24 page loads clean (logged-out pages, mocked API)"
 
 
 # ---------------------------------------------------------------- performance
@@ -1138,8 +1345,8 @@ def load(name, call, total, workers, p95_limit):
 
 def ai_load(name, path, body, total, workers, limit):
     url = W.ai().url
-    Client(url).call("POST", path, body)  # warm up (the first call trains or loads models)
-    return load(name, lambda: Client(url).call("POST", path, body, timeout=120), total, workers, limit)
+    Client(url).call("POST", path, body, headers={"x-service-key": W.ai_key})  # warm up (the first call trains or loads models)
+    return load(name, lambda: Client(url).call("POST", path, body, headers={"x-service-key": W.ai_key}, timeout=120), total, workers, limit)
 
 
 @check("PERF-00", "perf", "critical", "AI service survives simultaneous resume previews", "10 rounds of 40 previews (8 at once): the process never exits",
@@ -1148,7 +1355,7 @@ def _():
     server = W.ai()
     for round_ in range(1, 11):
         with futures.ThreadPoolExecutor(8) as pool:
-            replies = list(pool.map(lambda _: Client(server.url).call("POST", "/resume/preview", SIMPLE, timeout=120), range(40)))
+            replies = list(pool.map(lambda _: Client(server.url).call("POST", "/resume/preview", SIMPLE, headers={"x-service-key": W.ai_key}, timeout=120), range(40)))
         time.sleep(0.5)
         code = server.proc.poll()
         if code is not None:
@@ -1176,8 +1383,8 @@ def _(): return ai_load("resume_preview", "/resume/preview", SIMPLE, 40, 8, 5000
 @check("PERF-04", "perf", "medium", "Resume extraction under load", "40 uploads, 8 at once: no errors, p95 <= 5000 ms", "Queue heavy parsing.", slow=True)
 def _():
     url, data = W.ai().url, next(resumes())[1]
-    Client(url).call("POST", "/resume/extract", raw=data)
-    return load("resume_extract", lambda: Client(url).call("POST", "/resume/extract", raw=data, timeout=120), 40, 8, 5000)
+    Client(url).call("POST", "/resume/extract", raw=data, headers={"x-service-key": W.ai_key})
+    return load("resume_extract", lambda: Client(url).call("POST", "/resume/extract", raw=data, headers={"x-service-key": W.ai_key}, timeout=120), 40, 8, 5000)
 
 
 @check("PERF-05", "perf", "medium", "Backend reads under load", "300 profile reads, 25 at once: no errors, p95 <= 800 ms", "Add indexes; avoid repeated queries.", slow=True)

@@ -12,6 +12,12 @@ import { dashboardRouter } from "./routes/dashboard";
 
 export function createApp(): express.Express {
   const app = express();
+
+  app.set(
+    "trust proxy",
+    env.TRUST_PROXY === 0 ? false : env.TRUST_PROXY
+  );
+
   app.use(helmet());
   app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
   app.use(express.json({ limit: "200kb" }));

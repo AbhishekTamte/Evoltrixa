@@ -71,9 +71,9 @@ export function ProfilePreview({ draft, email, groups: detected, action }: { dra
   const interests = [...draft.interests, ...draft.preferredDomains];
 
   return (
-    <div className="mx-auto max-w-3xl overflow-hidden break-words rounded-2xl border border-slate-200 bg-white shadow-card">
+    <div className="mx-auto max-w-3xl overflow-hidden break-words rounded-xl border border-slate-200 bg-white shadow-card">
       <header>
-        <div aria-hidden className="brand-gradient h-28 sm:h-36" />
+        <div aria-hidden className="bg-brand-50 h-28 sm:h-36" />
         <div className="px-5 pb-6 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="-mt-12 rounded-full bg-white p-1 sm:-mt-14"><Avatar name={draft.fullName} className="h-24 w-24 text-3xl sm:h-28 sm:w-28" /></div>
