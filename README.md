@@ -38,7 +38,7 @@ Discover suitable career roles, find your skill gaps, evaluate your projects and
 - [Security](#security)
 - [Known limitations](#known-limitations)
 - [Roadmap](#roadmap)
-- [Author](#author)
+- [Project Team](#project-team)
 
 ---
 
@@ -199,13 +199,6 @@ The complete list is in [Known Limitations](docs/06-quality/KNOWN_LIMITATIONS.md
 - Detailed security fix recommendations
 - Swagger/OpenAPI documentation, continued regression testing, bundle optimization and deployment
 - Evaluate optional AI service/library upgrades; the current implementation remains Starlette, Pydantic and scikit-learn
-
-- [Project Team](#project-team)
-
-## Project Team
-
-Evoltrixa is collaboratively developed by a team
-of Information Technology engineering students.
 
 ## Project Team
 
