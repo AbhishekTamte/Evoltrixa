@@ -16,6 +16,14 @@ Discover suitable career roles, find your skill gaps, evaluate your projects and
 
 ---
 
+<br/>
+
+<img src="docs/assets/screenshots/HomePage.png"
+     alt="Evoltrixa Homepage"
+     width="100%"/>
+
+## </div>
+
 ## Table of contents
 
 - [Overview](#overview)
@@ -54,18 +62,18 @@ The platform is built to run without paid AI services. Analysis uses a curated d
 
 ## Module status
 
-| Module | Status |
-|---|---|
-| Career Role Discovery | Live |
-| Skill Gap Analyzer | Live |
-| GitHub and Project Evaluator | Live |
-| Resume Auto-Fill | Live |
-| Resume Builder | Live |
-| Dashboard, Tasks and Profile | Live |
-| Login, Signup, Google login, Password reset | Implemented; email verification and recovery tested locally, live Google/SMTP not yet verified |
-| Adaptive Career Roadmap (Module 03) | Coming Soon |
-| Study Planner (Module 04) | Coming Soon |
-| Resume and Job Compatibility Analyzer (Module 06) | Coming Soon |
+| Module                                            | Status                                                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Career Role Discovery                             | Live                                                                                           |
+| Skill Gap Analyzer                                | Live                                                                                           |
+| GitHub and Project Evaluator                      | Live                                                                                           |
+| Resume Auto-Fill                                  | Live                                                                                           |
+| Resume Builder                                    | Live                                                                                           |
+| Dashboard, Tasks and Profile                      | Live                                                                                           |
+| Login, Signup, Google login, Password reset       | Implemented; email verification and recovery tested locally, live Google/SMTP not yet verified |
+| Adaptive Career Roadmap (Module 03)               | Coming Soon                                                                                    |
+| Study Planner (Module 04)                         | Coming Soon                                                                                    |
+| Resume and Job Compatibility Analyzer (Module 06) | Coming Soon                                                                                    |
 
 The three Coming Soon modules have their own pages and disabled navigation entries, but no fake results and no backend APIs, by design.
 
@@ -87,13 +95,13 @@ The browser talks only to the Node backend. The backend owns authentication, dat
 
 ## Tech stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React, TypeScript, Vite, Tailwind CSS |
-| Backend | Node.js, Express, TypeScript, Mongoose |
-| Database | MongoDB (local or Atlas) |
-| AI service | Python, Pydantic, scikit-learn, pdfplumber, pypdfium2, python-docx, Tesseract OCR |
-| Optional | Ollama for local model-based resume extraction, sentence-transformer embeddings for semantic matching |
+| Layer      | Technologies                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------- |
+| Frontend   | React, TypeScript, Vite, Tailwind CSS                                                                 |
+| Backend    | Node.js, Express, TypeScript, Mongoose                                                                |
+| Database   | MongoDB (local or Atlas)                                                                              |
+| AI service | Python, Pydantic, scikit-learn, pdfplumber, pypdfium2, python-docx, Tesseract OCR                     |
+| Optional   | Ollama for local model-based resume extraction, sentence-transformer embeddings for semantic matching |
 
 ## Getting started
 
@@ -132,17 +140,17 @@ evoltrixa/
 
 ## Documentation
 
-| Document | What it covers |
-|---|---|
-| [Setup Guide](docs/01-getting-started/SETUP_GUIDE.md) | Install, run, test and troubleshoot |
-| [Account Setup](docs/01-getting-started/ACCOUNT_SETUP.md) | Google login, password reset email and GitHub token |
+| Document                                                                  | What it covers                                        |
+| ------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [Setup Guide](docs/01-getting-started/SETUP_GUIDE.md)                     | Install, run, test and troubleshoot                   |
+| [Account Setup](docs/01-getting-started/ACCOUNT_SETUP.md)                 | Google login, password reset email and GitHub token   |
 | [Environment Variables](docs/01-getting-started/ENVIRONMENT_VARIABLES.md) | Every configuration value and what happens without it |
-| [Project Architecture](docs/02-architecture/PROJECT_ARCHITECTURE.md) | System design, services and request flows |
-| [Database Schema](docs/02-architecture/DATABASE_SCHEMA.md) | Collections, fields and relationships |
-| [API Documentation](docs/03-api/API_DOCUMENTATION.md) | Backend endpoints |
-| [AI and ML Documentation](docs/04-ai-ml/AI_ML_DOCUMENTATION.md) | How scoring and analysis work, and the datasets used |
-| [Known Limitations](docs/06-quality/KNOWN_LIMITATIONS.md) | What is untested, simplified or limited |
-| [Development Status](docs/07-development/DEVELOPMENT_STATUS.md) | Progress log and remaining work |
+| [Project Architecture](docs/02-architecture/PROJECT_ARCHITECTURE.md)      | System design, services and request flows             |
+| [Database Schema](docs/02-architecture/DATABASE_SCHEMA.md)                | Collections, fields and relationships                 |
+| [API Documentation](docs/03-api/API_DOCUMENTATION.md)                     | Backend endpoints                                     |
+| [AI and ML Documentation](docs/04-ai-ml/AI_ML_DOCUMENTATION.md)           | How scoring and analysis work, and the datasets used  |
+| [Known Limitations](docs/06-quality/KNOWN_LIMITATIONS.md)                 | What is untested, simplified or limited               |
+| [Development Status](docs/07-development/DEVELOPMENT_STATUS.md)           | Progress log and remaining work                       |
 
 ## Testing
 
@@ -192,8 +200,23 @@ The complete list is in [Known Limitations](docs/06-quality/KNOWN_LIMITATIONS.md
 - Swagger/OpenAPI documentation, continued regression testing, bundle optimization and deployment
 - Evaluate optional AI service/library upgrades; the current implementation remains Starlette, Pydantic and scikit-learn
 
-## Author
+- [Project Team](#project-team)
 
-Abhishek Tamte
+## Project Team
+
+Evoltrixa is collaboratively developed by a team
+of Information Technology engineering students.
+
+## Project Team
+
+Evoltrixa is collaboratively developed by a team of
+Information Technology engineering students.
+
+| Sr. No. | Team Member        |
+| :-----: | ------------------ |
+|    1    | Abhishek Tamte     |
+|    2    | Priyank Sharma     |
+|    3    | Supriya Bharsavade |
+|    4    | Vedashri Karekar   |
 
 > Important: scores shown in the app are indicators to guide preparation. They do not predict hiring outcomes.
